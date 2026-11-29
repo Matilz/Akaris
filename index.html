@@ -2401,15 +2401,15 @@
         .hp-btn:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(192,132,252,.85); }
         .hp-code { display:inline-flex; align-items:center; gap:12px; max-width:100%; padding: 6px 6px 6px 18px; border-radius:999px; border:1px solid rgba(192,132,252,.5); background: rgba(20,8,34,.8); box-shadow: 0 0 18px rgba(147,51,234,.35); }
         .hp-code code { font: 12.5px 'JetBrains Mono',monospace; color:#c4b5fd; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .hp-code code b { color:#fff; text-shadow:0 0 8px #c084fc; }
-        .hp-code code.hp-name { display:inline-flex; align-items:center; gap:10px; font: 700 15px 'Plus Jakarta Sans',sans-serif; padding-right: 18px; } .hp-bin { font: 700 15px 'JetBrains Mono',monospace; letter-spacing: .14em; color:#f5d0fe; text-shadow: 0 0 10px rgba(192,132,252,.9); }
+        .hp-code code.hp-name { display:inline-flex; align-items:center; gap:10px; font: 700 15px 'Plus Jakarta Sans',sans-serif; padding-right: 18px; } .hp-bits { font: 700 15px 'JetBrains Mono',monospace; letter-spacing: .14em; color:#f5d0fe; text-shadow: 0 0 10px rgba(192,132,252,.9); }
         @keyframes hpScan { 0% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
         @keyframes hpBlink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
-        .hp-bin { background: linear-gradient(100deg, #a855f7 0%, #e9d5ff 25%, #fff 40%, #e9d5ff 55%, #a855f7 75%); background-size: 250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent !important; animation: hpScan 2.4s linear infinite; text-shadow:none !important; filter: drop-shadow(0 0 8px rgba(192,132,252,.95)); font-variant-ligatures:none; }
-        .hp-bin .f { display:inline-block; -webkit-text-fill-color:#fff; color:#fff; animation: hpFlip .35s ease-out; }
+        .hp-bits { background: linear-gradient(100deg, #a855f7 0%, #e9d5ff 25%, #fff 40%, #e9d5ff 55%, #a855f7 75%); background-size: 250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent !important; animation: hpScan 2.4s linear infinite; text-shadow:none !important; filter: drop-shadow(0 0 8px rgba(192,132,252,.95)); font-variant-ligatures:none; }
+        .hp-bits .f { display:inline-block; -webkit-text-fill-color:#fff; color:#fff; animation: hpFlip .35s ease-out; }
         @keyframes hpFlip { 0% { transform: translateY(-5px) scale(1.5); filter: brightness(2.2); } 100% { transform:none; filter:none; } }
         .hp-cur { display:inline-block; width:8px; height:17px; margin-left:-8px; border-radius:2px; background: linear-gradient(180deg,#f5d0fe,#c084fc); box-shadow: 0 0 12px #c084fc; animation: hpBlink 1s steps(1) infinite; }
-        .hp-code:hover .hp-bin { animation-duration: .8s; }
-        @media (prefers-reduced-motion: reduce) { .hp-bin, .hp-cur, .hp-bin .f { animation:none; } }
+        .hp-code:hover .hp-bits { animation-duration: .8s; }
+        @media (prefers-reduced-motion: reduce) { .hp-bits, .hp-cur, .hp-bits .f { animation:none; } }
         .hp-name svg { width:17px; height:17px; color:#d8b4fe; filter: drop-shadow(0 0 6px #c084fc); }
         .hp-copy-btn { position:relative; overflow:visible; flex:none; display:inline-flex; align-items:center; gap:6px; padding: 8px 16px; border-radius:999px; border:1px solid rgba(250,232,255,.85); cursor:pointer; font: 700 12.5px 'Plus Jakarta Sans',sans-serif; color:#2e0a4f; background: linear-gradient(160deg,#f5d0fe,#c084fc 60%,#9333ea); box-shadow: 0 0 14px rgba(168,85,247,.6); } .hp-copy-btn svg { width:14px; height:14px; }
         .hp-copy-btn.done { animation: osPop .45s ease; }
@@ -3439,7 +3439,96 @@
 
         @media (max-width: 720px) and (pointer: coarse) { html body #topNav .tn-links { display: none !important; } }
         @media (max-width: 720px) { html body #topNav .tn-links .theme-btn { padding: 0 9px !important; font-size: 11.5px; } }
+
+        /* brand letters bob up and down in a wave */
+        html body #topNav .tn-brand .tb-ch, html body #topNav .tn-brand .tb-sp { display: inline-block; font-style: normal; }
+        html body #topNav .tn-brand .tb-sp { width: .32em; }
+        html body #topNav .tn-brand .tb-ch { animation: tbWave 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * -.14s); }
+        @keyframes tbWave { 0%,100% { transform: translateY(3px); } 50% { transform: translateY(-4px); } }
+        @media (prefers-reduced-motion: reduce) { html body #topNav .tn-brand .tb-ch { animation: none; } }
+
+        html body #topNav .tn-brand .tb-ch { background: linear-gradient(180deg, #fff 0%, #e9d5ff 35%, #c084fc 75%, #a855f7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; text-shadow: none; }
+
+        /* ===== language switch EN / TH ===== */
+        html body #topNav .tn-lang { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 12px; margin-right: 8px; border: 0; border-radius: 999px; cursor: pointer; color: #f5d0fe; font: 800 14px 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; background: linear-gradient(145deg, rgba(88,28,135,.7), rgba(20,6,40,.9)); box-shadow: 0 0 18px rgba(168,85,247,.5), inset 0 0 12px rgba(192,132,252,.3); isolation: isolate; transition: transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; }
+        html body #topNav .tn-lang::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--lgA), #f5d0fe, #7e22ce 30%, #e879f9 60%, #fff 80%, #f5d0fe); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: lgRim 4s linear infinite; }
+        html body #topNav .tn-lang:hover { transform: translateY(-2px) scale(1.07); box-shadow: 0 0 30px rgba(232,121,249,.9), inset 0 0 14px rgba(192,132,252,.5); }
+        html body #topNav .tn-lang:active { transform: scale(.93); }
+        .tn-lang .ln-globe { width: 20px; height: 20px; color: #e9d5ff; filter: drop-shadow(0 0 6px rgba(232,121,249,.9)); transition: transform .8s cubic-bezier(.34,1.3,.5,1); }
+        .tn-lang.spin .ln-globe { transform: rotate(360deg) scale(1.2); }
+        .tn-lang .ln-roll { position: relative; display: block; height: 18px; width: 22px; overflow: hidden; }
+        .tn-lang .ln-roll b { display: block; height: 18px; line-height: 18px; font-weight: 800; text-align: center; background: linear-gradient(110deg, #fff, #f0abfc 50%, #fff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transition: transform .6s cubic-bezier(.34,1.45,.5,1); }
+        .tn-lang[data-l="th"] .ln-roll b { transform: translateY(-18px); }
+        .tn-lang .ln-ring { position: absolute; inset: 0; border-radius: inherit; border: 2px solid #e879f9; opacity: 0; pointer-events: none; }
+        .tn-lang.spin .ln-ring { animation: lnPing .8s ease-out; }
+        @keyframes lnPing { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.7, 2); } }
+        html body #topNav .tn-lang::after { content: attr(data-name); position: absolute; left: 50%; top: calc(100% + 10px); transform: translate(-50%, -6px); padding: 5px 12px; border-radius: 999px; white-space: nowrap; font: 700 12px 'Plus Jakarta Sans', sans-serif; letter-spacing: .04em; color: #2e1065; background: linear-gradient(135deg, #f3e8ff, #c084fc); box-shadow: 0 0 18px rgba(192,132,252,.7); opacity: 0; pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+        html body #topNav .tn-lang:hover::after { opacity: 1; transform: translate(-50%, 0); }
+        #langFlash { position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0; background: linear-gradient(100deg, transparent 30%, rgba(168,85,247,.55) 45%, rgba(240,171,252,.8) 50%, rgba(168,85,247,.55) 55%, transparent 70%); transform: translateX(-100%); }
+        #langFlash.go { animation: lnSweep .85s cubic-bezier(.6,0,.3,1); }
+        @keyframes lnSweep { 0% { opacity: 1; transform: translateX(-100%); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(100%); } }
+        html[lang="th"] body, html[lang="th"] button, html[lang="th"] input { font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', 'Sarabun', system-ui, sans-serif; }
+        @media (max-width: 720px) { html body #topNav .tn-lang { height: 38px; padding: 0 12px 0 9px; margin-right: 4px; } }
+        @media (prefers-reduced-motion: reduce) { html body #topNav .tn-lang::before, #langFlash.go, .tn-lang.spin .ln-ring { animation: none !important; } }
+
+        /* ===== Mapping page (purple sparkle) ===== */
+        #statusModal .mp-card { background: radial-gradient(70% 30% at 50% -8%, rgba(147,51,234,.4), transparent 70%), linear-gradient(180deg, #100620, #05020b) !important; border: 1px solid rgba(168,85,247,.45) !important; border-radius: 28px !important; }
+        .mp-eye { display: flex; align-items: center; gap: 12px; color: #d8b4fe; font: 600 12px 'Fira Code', monospace; letter-spacing: .3em; } .mp-eye i { width: 34px; height: 1px; background: linear-gradient(90deg, transparent, #c084fc); box-shadow: 0 0 8px #c084fc; }
+        .mp-title { margin: 14px 0 0; font: 800 clamp(2.2rem, 5vw, 3.6rem)/1.05 'Plus Jakarta Sans', sans-serif; letter-spacing: -.03em; background: linear-gradient(110deg, #fff 0%, #e9d5ff 28%, #c084fc 52%, #fff 74%, #e9d5ff 100%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: uxShine2 6s linear infinite; filter: drop-shadow(0 0 22px rgba(168,85,247,.5)); }
+        .mp-sub { margin: 12px 0 0; color: rgba(216,180,254,.72); font: 500 16px 'Plus Jakarta Sans', sans-serif; }
+        .mp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 28px 0 24px; }
+        .mp-search { position: relative; display: flex; align-items: center; flex: 1 1 300px; max-width: 480px; height: 54px; border-radius: 999px; background: linear-gradient(180deg, rgba(8,3,18,.9), rgba(40,14,70,.5)); border: 1px solid rgba(168,85,247,.45); box-shadow: inset 0 2px 10px rgba(0,0,0,.5); transition: border-color .3s, box-shadow .3s; }
+        .mp-search:focus-within { border-color: #e879f9; box-shadow: 0 0 28px rgba(192,38,211,.5), inset 0 2px 10px rgba(0,0,0,.45); }
+        .mp-search svg { width: 19px; height: 19px; margin-left: 20px; color: #d8b4fe; flex: none; } .mp-search input { flex: 1; min-width: 0; height: 100%; padding: 0 12px; background: none; border: 0; outline: none; color: #fff; font: 600 15px 'Plus Jakarta Sans', sans-serif; } .mp-search input::placeholder { color: rgba(216,180,254,.5); }
+        .mp-search kbd { margin-right: 14px; padding: 2px 9px; border-radius: 7px; border: 1px solid rgba(192,132,252,.5); color: #d8b4fe; font: 600 12px 'Fira Code', monospace; }
+        .mp-pills { position: relative; display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(8,3,18,.8); border: 1px solid rgba(168,85,247,.4); }
+        .mp-ind { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: linear-gradient(135deg, #faf5ff, #d8b4fe 50%, #a855f7); box-shadow: 0 0 20px rgba(192,132,252,.8), inset 0 1px 0 #fff; transition: transform .5s cubic-bezier(.34,1.4,.5,1), width .5s cubic-bezier(.34,1.4,.5,1); }
+        .mp-pills button { position: relative; z-index: 1; height: 42px; padding: 0 20px; border-radius: 999px; background: transparent !important; border: 0 !important; box-shadow: none !important; cursor: pointer; color: #d8b4fe; font: 700 14px 'Plus Jakarta Sans', sans-serif; transition: color .3s; } .mp-pills button.on { color: #2e1065; } .mp-pills button:not(.on):hover { color: #fff; }
+        .mp-count { margin-left: auto; color: rgba(216,180,254,.65); font: 600 13px 'Fira Code', monospace; }
+        .mp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+        .mp-item { position: relative; overflow: hidden; border-radius: 24px; cursor: pointer; background: linear-gradient(180deg, rgba(30,10,55,.6), rgba(8,3,18,.95)); border: 1px solid rgba(168,85,247,.35); animation: nxRise .7s cubic-bezier(.22,1,.36,1) backwards; transition: transform .5s cubic-bezier(.34,1.4,.5,1), border-color .3s, box-shadow .4s; }
+        .mp-item[hidden] { display: none; }
+        .mp-item::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(232,121,249,.22), transparent 70%); }
+        .mp-item:hover { transform: translateY(-8px) scale(1.015); border-color: rgba(232,121,249,.85); box-shadow: 0 0 40px rgba(168,85,247,.5), 0 22px 40px rgba(0,0,0,.5); } .mp-item:hover::before { opacity: 1; }
+        .mp-art { position: relative; height: 210px; overflow: hidden; background: linear-gradient(135deg, var(--c1), var(--c2)); }
+        .mp-grid-bg { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px); background-size: 30px 30px; -webkit-mask: radial-gradient(circle at 50% 55%, #000, transparent 75%); mask: radial-gradient(circle at 50% 55%, #000, transparent 75%); transition: transform 1.2s ease; }
+        .mp-item:hover .mp-grid-bg { transform: scale(1.15) translateY(-6px); }
+        .mp-orb { position: absolute; border-radius: 50%; filter: blur(2px); } .mp-orb.o1 { width: 150px; height: 150px; right: -40px; top: -50px; background: radial-gradient(circle, rgba(240,171,252,.7), transparent 70%); animation: uxFloat 6s ease-in-out infinite; } .mp-orb.o2 { width: 120px; height: 120px; left: -30px; bottom: -40px; background: radial-gradient(circle, rgba(167,139,250,.65), transparent 70%); animation: uxFloat 7s ease-in-out infinite reverse; }
+        .mp-big { position: absolute; left: 50%; top: 54%; width: 112px; height: 112px; margin: -56px 0 0 -56px; color: #fff; filter: drop-shadow(0 0 18px rgba(255,255,255,.7)) drop-shadow(0 0 40px rgba(232,121,249,.8)); transition: transform .6s cubic-bezier(.34,1.56,.64,1); animation: uxFloat 5s ease-in-out infinite; }
+        .mp-item:hover .mp-big { transform: scale(1.18) rotate(-6deg); }
+        .mp-shine { position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-20deg); transition: left .8s ease; pointer-events: none; } .mp-item:hover .mp-shine { left: 130%; }
+        .mp-badge { position: absolute; top: 14px; left: 14px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 12px; border-radius: 999px; color: #fff; font: 700 13px 'Plus Jakarta Sans', sans-serif; background: rgba(10,4,22,.78); border: 1px solid rgba(192,132,252,.5); backdrop-filter: blur(8px); box-shadow: 0 0 16px rgba(168,85,247,.4); }
+        .mp-badge i { width: 9px; height: 9px; border-radius: 50%; background: #e879f9; box-shadow: 0 0 10px #e879f9; animation: uxBlink 2s ease-in-out infinite; } .mp-badge.mt { border-color: rgba(251,113,133,.6); } .mp-badge.mt i { background: #fb7185; box-shadow: 0 0 10px #fb7185; }
+        .mp-item.mt .mp-art { filter: saturate(.7); }
+        .mp-body { padding: 22px 24px 20px; } .mp-body h3 { margin: 0; color: #fff; font: 800 21px/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: -.01em; } .mp-body p { margin: 10px 0 18px; color: rgba(216,180,254,.62); font: 500 14.5px/1.5 'Plus Jakarta Sans', sans-serif; }
+        .mp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(147,51,234,.3); color: rgba(216,180,254,.7); font: 600 13px 'Plus Jakarta Sans', sans-serif; } .mp-foot span:first-child { display: inline-flex; align-items: center; gap: 7px; color: #e9d5ff; } .mp-foot svg { width: 15px; height: 15px; color: #e879f9; }
+        .mp-spk { position: absolute; left: 50%; top: 54%; width: 7px; height: 7px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px #e879f9; pointer-events: none; z-index: 4; animation: mpSpk .9s ease-out forwards; }
+        @keyframes mpSpk { from { transform: translate(0,0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+        .mp-item.pop .mp-big { animation: mpPop .6s cubic-bezier(.34,1.56,.64,1); } @keyframes mpPop { 0% { transform: scale(.7) rotate(-14deg); } 100% { transform: scale(1); } }
+        .mp-empty { grid-column: 1 / -1; padding: 50px 0; text-align: center; color: rgba(216,180,254,.6); font: 600 16px 'Plus Jakarta Sans', sans-serif; } .mp-empty[hidden] { display: none; }
+        @media (max-width: 720px) { #statusModal .mp-card { padding: 26px 18px !important; } .mp-count { margin-left: 0; } .mp-grid { grid-template-columns: 1fr; } .mp-pills button { padding: 0 14px; } }
+        @media (prefers-reduced-motion: reduce) { .mp-title, .mp-orb, .mp-big, .mp-badge i, .mp-item { animation: none !important; } }
+
+        /* nav turns see-through once the page is scrolled */
+        html body #topNav .tn-in { transition: background .45s ease, box-shadow .45s ease, backdrop-filter .45s ease, border-color .45s; }
+        html body #topNav.tn-scrolled .tn-in { background: linear-gradient(180deg, rgba(24,8,48,.28), rgba(6,2,14,.22)) !important; -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 8px 30px rgba(88,28,135,.25), inset 0 1px 0 rgba(255,255,255,.08) !important; }
+        html body #topNav.tn-scrolled .tn-links { background: rgba(4,1,10,.28); box-shadow: inset 0 2px 8px rgba(0,0,0,.25); }
+        html body #topNav.tn-scrolled .tn-lang, html body #topNav.tn-scrolled .tn-dl { background: rgba(40,14,70,.3); }
+
+        
+        .hp-code code.hp-name, .hp-code .hp-bits { white-space: nowrap !important; flex-wrap: nowrap !important; }
+        .hp-code .hp-bits { display: inline-block; flex: 0 0 auto; line-height: 1.3; letter-spacing: .12em; }
+        .hp-code code.hp-name { flex: 0 0 auto; overflow: visible; text-overflow: clip; }
+        .hp-code .hp-copy-btn { flex: 0 0 auto; }
+
+        /* nav tabs: plain solid purple highlight, no motion/shine */
+        html body #topNav .tn-glide { transition: transform .25s ease, width .25s ease, opacity .2s !important; }
+        html body #topNav .tn-glide b { background: linear-gradient(180deg, #d8b4fe, #a855f7) !important; box-shadow: none !important; animation: none !important; }
+        html body #topNav .tn-glide b::before, html body #topNav .tn-glide b::after { display: none !important; }
+        html body #topNav .tn-links .theme-btn:hover, html body #topNav .tn-links .theme-btn:active { transform: none !important; text-shadow: none !important; }
+        html body #topNav .tn-links .theme-btn:hover svg, html body #topNav .tn-links .theme-btn.tn-active svg { transform: none !important; animation: none !important; }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body class="relative flex flex-col items-center justify-center p-4 bg-grid" style="justify-content: safe center;">
     <div id="akariSplash" role="status" aria-label="Akari">
@@ -3800,7 +3889,7 @@
                 <canvas id="pyramidCanvas" style="position:absolute;inset:0;width:150px;height:144px"></canvas>
                 <canvas id="hatCanvas" class="keep-color" style="position:absolute;inset:0;width:150px;height:144px"></canvas>
                 </span></span>
-                <span class="tn-brand" role="button" tabindex="0" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}">𝒜𝓀𝒶𝓇𝒾 𝐻𝓊𝒷</span>
+                <span class="tn-brand" role="button" tabindex="0" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}"><i class="tb-ch" style="--i:0">𝒜</i><i class="tb-ch" style="--i:1">𝓀</i><i class="tb-ch" style="--i:2">𝒶</i><i class="tb-ch" style="--i:3">𝓇</i><i class="tb-ch" style="--i:4">𝒾</i><i class="tb-sp"> </i><i class="tb-ch" style="--i:5">𝐻</i><i class="tb-ch" style="--i:6">𝓊</i><i class="tb-ch" style="--i:7">𝒷</i></span>
                 <div class="tn-links"><i class="tn-glide" aria-hidden="true"><b></b></i>
                 <button id="ourScriptBtn" type="button" class="theme-btn" onclick="openOurScript(event)" aria-haspopup="dialog">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
@@ -3811,8 +3900,8 @@
             <span>Get Key</span>
         </button>
                 <button id="statusBtn" type="button" class="theme-btn" onclick="openStatus(event)" aria-haspopup="dialog">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>Status</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.5 2V6L9 4m0 16l6 2m-6-2V4m6 18l5.5-2V4L15 6m0 16V6M9 4l6 2"/></svg>
+            <span>Mapping</span>
         </button>
                 <button id="productBtn" type="button" class="theme-btn" onclick="openProduct(event)">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
@@ -3825,10 +3914,12 @@
                 </div>
 
             </div>
+            <button id="langBtn" type="button" class="tn-lang" data-l="en" data-name="English" aria-label="Language" onclick="toggleLang(event)"><svg class="ln-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="ln-roll"><b>EN</b><b>TH</b></span><i class="ln-ring"></i></button>
             <button id="dlBtn" type="button" class="tn-dl" data-label="Download" aria-label="Download website" title="Download website" onclick="openDownload(event)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg></button>
             <button id="tnMenuBtn" type="button" class="tn-menu" aria-label="Menu" aria-expanded="false" aria-controls="tnSheet" onclick="tnMenu()"><i></i><i></i><i></i></button>
         </div>
     </nav>
+        <div id="langFlash" aria-hidden="true"></div>
         <div id="tnSheet" class="tn-sheet" role="dialog" aria-label="Menu" aria-hidden="true">
         <i class="tn-spk" style="left:12%;top:20%"></i><i class="tn-spk" style="left:86%;top:12%;animation-delay:.9s"></i><i class="tn-spk" style="left:70%;top:64%;animation-delay:1.7s"></i><i class="tn-spk" style="left:8%;top:78%;animation-delay:2.4s"></i>
         <div class="tn-sheet-in">
@@ -3855,7 +3946,7 @@
                     <button type="button" class="hp-btn primary" onclick="openFreeKey()"><span class="hp-fx"></span>Get a free key <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                     <button type="button" class="hp-btn" onclick="document.getElementById('productBtn').click()">Visit the shop</button>
                 </div>
-                <div class="hp-code"><code class="hp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg><b class="hp-bin" id="hpBin" aria-label="Akari script">0101101010111</b><i class="hp-cur"></i></code><button type="button" id="hpCopy" class="hp-copy-btn" onclick="copyHomeScript(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span id="hpCopyTxt">Copy</span></button></div>
+                <div class="hp-code"><code class="hp-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg><b class="hp-bits" id="hpBin" aria-label="Akari script">0101101010111</b><i class="hp-cur"></i></code><button type="button" id="hpCopy" class="hp-copy-btn" onclick="copyHomeScript(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span id="hpCopyTxt">Copy</span></button></div>
                 <p class="hp-note">A key is required to activate the script. <a href="#" onclick="openOurScript(event);return false">Read the setup guide</a></p>
             </div>
             <div class="hp-art" aria-hidden="true">
@@ -3927,20 +4018,11 @@
     </div>
 
 
-    <div id="statusModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Status" onclick="if(event.target===this)closeStatus()">
-        <div class="themed modal-card" style="max-width:940px;padding:40px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto">
+    <div id="statusModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Mapping" onclick="if(event.target===this)closeStatus()">
+        <div class="themed modal-card mp-card" style="max-width:1120px;padding:44px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto">
             <button type="button" class="modal-close" onclick="closeStatus()" aria-label="Close">&times;</button>
             <div class="glow-line"></div>
-            <div class="flex flex-col gap-4">
-                <div class="sc-head translate-z-lift">
-                    <div class="sc-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-                    <div class="sc-titles">
-                        <h2 class="sc-title" id="statusTitle">Status</h2>
-                        <p class="sc-desc" id="statusDesc">Maps our script supports right now.</p>
-                    </div>
-                </div>
-                <div id="statusList" class="flex flex-col gap-4 translate-z-lift"></div>
-            </div>
+            <div id="statusList"></div>
         </div>
     </div>
 
@@ -4009,7 +4091,7 @@
                 </div>
                 <div class="os-side">
                     <section class="os-box"><h3>Requirements</h3><ul class="os-ck"><li>An executor that supports HttpGet and loadstring</li><li>Be in a map from the supported list</li><li>A working internet connection</li></ul></section>
-                    <section class="os-box"><h3>Need a key?</h3><p>Get a free key by finishing a few short tasks, or buy a longer one in the shop.</p><div class="os-btns"><button type="button" class="os-pill white" onclick="closeOurScript();openFreeKey()">Get a free key</button><button type="button" class="os-pill" onclick="closeOurScript();openStatus()">Status</button><button type="button" class="os-pill" onclick="closeOurScript();document.getElementById('productBtn').click()">Shop</button></div></section>
+                    <section class="os-box"><h3>Need a key?</h3><p>Get a free key by finishing a few short tasks, or buy a longer one in the shop.</p><div class="os-btns"><button type="button" class="os-pill white" onclick="closeOurScript();openFreeKey()">Get a free key</button><button type="button" class="os-pill" onclick="closeOurScript();openStatus()">Mapping</button><button type="button" class="os-pill" onclick="closeOurScript();document.getElementById('productBtn').click()">Shop</button></div></section>
                     <section class="os-box"><h3>Troubleshooting</h3><ul class="os-tr"><li>Nothing happens: check that your executor supports HttpGet and that you copied the whole line.</li><li>"Map not supported" window: see the Universal script list.</li><li>"Updating" notice: that map is being worked on, try again later.</li></ul></section>
                 </div>
             </div>
@@ -4621,56 +4703,53 @@
         ];
         /* status: 'ok' (default) or 'maint'. Optional: updated: 'Updated 2 days ago' */
         function renderStatus() {
-            const list = document.getElementById('statusList'); if (!list) return;
-            list.innerHTML = '';
-            const ok = SUPPORT_MAPS.filter(m => m.status !== 'maint'), mt = SUPPORT_MAPS.filter(m => m.status === 'maint');
-            const all = !mt.length;
-            const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
-            const eye = el('div', 'ss-eye', '<i></i>STATUS'), h1 = el('h2', 'ss-title', 'System status');
-            list.appendChild(eye); list.appendChild(h1);
-            /* banner */
-            const ic = all ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/>';
-            const ban = el('section', 'ss-card ss-banner' + (all ? '' : ' warn'),
-                '<span class="ss-ban-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg></span>'
-                + '<span class="ss-ban-txt"><b>' + (all ? 'All maps are supported' : 'Some maps are under maintenance') + '</b><small>'
-                + (all ? ok.length + ' maps supported' : mt.length + ' ' + (mt.length > 1 ? 'maps' : 'map') + ' under maintenance (everything else works)') + ' · Last checked <em class="ss-ago">just now</em></small></span>');
-            list.appendChild(ban);
-            const ago = ban.querySelector('.ss-ago'), t0 = Date.now();
+            const host = document.getElementById('statusList'); if (!host) return;
             clearInterval(window._ssT);
-            window._ssT = setInterval(() => { if (!ago.isConnected) { clearInterval(window._ssT); return; } const sec = Math.floor((Date.now() - t0) / 1000); ago.textContent = sec < 10 ? 'just now' : sec < 60 ? sec + 's ago' : Math.floor(sec / 60) + 'm ago'; }, 1000);
-            /* one segment per map */
-            const strip = el('section', 'ss-card ss-strip');
-            strip.appendChild(el('div', 'ss-strip-top', '<span>Support map</span><span><b>' + ok.length + '</b> / ' + SUPPORT_MAPS.length + ' available</span>'));
-            const bars = el('div', 'ss-bars');
-            SUPPORT_MAPS.forEach((m, i) => { const b = el('i', 'ss-bar' + (m.status === 'maint' ? ' mt' : '')); b.style.animationDelay = (i * 60) + 'ms'; b.title = m.name + ' - ' + (m.status === 'maint' ? 'Maintenance' : 'Available'); bars.appendChild(b); });
-            strip.appendChild(bars); list.appendChild(strip);
-            /* maps list */
-            const card = el('section', 'ss-card ss-maps'); card.appendChild(el('h3', 'ss-h', 'Maps'));
-            const ECG = '<svg class="ss-ecg" viewBox="0 0 160 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14H34l5-9 7 18 6-9h26l5-10 7 20 6-10h58" pathLength="100"/></svg>';
-            const row = (m) => { const mtn = m.status === 'maint'; const r = el('div', 'ss-row');
-                r.appendChild(el('span', 'ss-hex', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + m.icon + '</svg>'));
-                const n = el('div', 'ss-rn'); const b = el('b'); b.textContent = m.name; n.appendChild(b); n.appendChild(el('small', '', m.updated || (mtn ? 'Under maintenance' : 'Script supported')));
-                r.appendChild(n); r.appendChild(el('span', 'ss-wave' + (mtn ? ' mt' : ''), ECG));
-                r.appendChild(el('span', 'ss-st' + (mtn ? ' mt' : ''), '<i></i>' + (mtn ? 'Maintenance' : 'Available')));
-                r.addEventListener('pointermove', (ev) => { const bb = r.getBoundingClientRect(); r.style.setProperty('--mx', (ev.clientX - bb.left) + 'px'); });
-                r.addEventListener('click', () => {
-                    const hx = r.querySelector('.ss-hex'); hx.classList.remove('pop'); void hx.offsetWidth; hx.classList.add('pop');
+            const total = SUPPORT_MAPS.length;
+            const ART = [['#4c1d95', '#a21caf'], ['#312e81', '#7e22ce'], ['#581c87', '#c026d3'], ['#3b0764', '#6d28d9'], ['#701a75', '#7c3aed'], ['#4a044e', '#9333ea']];
+            host.innerHTML = '<div class="mp-eye"><i></i>MAPS</div><h2 class="mp-title">Supported maps</h2><p class="mp-sub">See which maps are ready or under maintenance.</p>'
+                + '<div class="mp-bar"><label class="mp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mpQ" type="text" placeholder="Search maps" autocomplete="off" spellcheck="false" aria-label="Search maps"><kbd>/</kbd></label>'
+                + '<div class="mp-pills" role="tablist"><i class="mp-ind"></i><button type="button" class="on" data-f="all">All</button><button type="button" data-f="ok">Available</button><button type="button" data-f="maint">Maintenance</button></div>'
+                + '<span class="mp-count" id="mpCount"></span></div><div class="mp-grid" id="mpGrid"></div>';
+            const grid = host.querySelector('#mpGrid'), q = host.querySelector('#mpQ'), pills = host.querySelector('.mp-pills'), ind = pills.querySelector('.mp-ind'), cnt = host.querySelector('#mpCount');
+            let filter = 'all';
+            SUPPORT_MAPS.forEach((m, i) => {
+                const mtn = m.status === 'maint', c = ART[i % ART.length];
+                const card = document.createElement('article'); card.className = 'mp-item' + (mtn ? ' mt' : ''); card.dataset.name = m.name.toLowerCase(); card.dataset.s = mtn ? 'maint' : 'ok';
+                card.style.setProperty('--c1', c[0]); card.style.setProperty('--c2', c[1]); card.style.animationDelay = (i * 70) + 'ms';
+                card.innerHTML = '<div class="mp-art"><span class="mp-grid-bg"></span><i class="mp-orb o1"></i><i class="mp-orb o2"></i>'
+                    + '<svg class="mp-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">' + m.icon + '</svg>'
+                    + '<span class="mp-badge' + (mtn ? ' mt' : '') + '"><i></i>' + (mtn ? 'Maintenance' : 'Available') + '</span><i class="mp-shine"></i></div>'
+                    + '<div class="mp-body"><h3></h3><p>' + (mtn ? 'Temporarily under maintenance.' : 'Script supported on this map.') + '</p>'
+                    + '<div class="mp-foot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' + (mtn ? 'Coming back soon' : 'Supported') + '</span><span>' + (m.updated || 'Up to date') + '</span></div></div>';
+                card.querySelector('h3').textContent = m.name;
+                card.addEventListener('pointermove', ev => { const bb = card.getBoundingClientRect(); card.style.setProperty('--mx', ((ev.clientX - bb.left) / bb.width * 100) + '%'); card.style.setProperty('--my', ((ev.clientY - bb.top) / bb.height * 100) + '%'); });
+                card.addEventListener('click', () => {
+                    card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
                     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                    for (let k = 0; k < 12; k++) { const p = document.createElement('i'); p.className = 'ss-spk'; const a = k / 12 * Math.PI * 2, d = 34 + Math.random() * 26;
-                        p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px'); p.style.animationDelay = (Math.random() * 60) + 'ms'; hx.appendChild(p); setTimeout(() => p.remove(), 900); }
+                    const art = card.querySelector('.mp-art');
+                    for (let k = 0; k < 14; k++) { const p = document.createElement('i'); p.className = 'mp-spk'; const a = k / 14 * Math.PI * 2, d = 50 + Math.random() * 50;
+                        p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px'); p.style.animationDelay = (Math.random() * 80) + 'ms'; art.appendChild(p); setTimeout(() => p.remove(), 1100); }
                 });
-                return r; };
-            ok.forEach((m, i) => { const r = row(m); r.style.animationDelay = (i * 55) + 'ms'; card.appendChild(r); });
-            if (mt.length) {
-                const d = el('details', 'ss-more'); d.appendChild(el('summary', '', mt.length + ' ' + (mt.length > 1 ? 'maps' : 'map') + ' under maintenance'));
-                mt.forEach(m => d.appendChild(row(m))); card.appendChild(d);
+                grid.appendChild(card);
+            });
+            const empty = document.createElement('div'); empty.className = 'mp-empty'; empty.textContent = 'No maps found'; empty.hidden = true; grid.appendChild(empty);
+            function apply() {
+                const t = q.value.trim().toLowerCase(); let n = 0;
+                grid.querySelectorAll('.mp-item').forEach(c => { const show = (filter === 'all' || c.dataset.s === filter) && (!t || c.dataset.name.includes(t)); c.hidden = !show; if (show) n++; });
+                empty.hidden = n > 0; cnt.textContent = n + (n === 1 ? ' map' : ' maps');
             }
-            list.appendChild(card);
+            function place() { const on = pills.querySelector('button.on'); if (on && on.offsetWidth) { ind.style.width = on.offsetWidth + 'px'; ind.style.transform = 'translateX(' + on.offsetLeft + 'px)'; } }
+            pills.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pills.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); filter = b.dataset.f; place(); apply(); });
+            q.addEventListener('input', apply);
+            q.addEventListener('keydown', e => { if (e.key === 'Escape' && q.value) { e.stopPropagation(); q.value = ''; apply(); } });
+            window._mpPlace = place; apply(); requestAnimationFrame(place); setTimeout(place, 350);
         }
+        document.addEventListener('keydown', e => { const m = document.getElementById('statusModal'); const q = document.getElementById('mpQ'); if (e.key === '/' && m && m.classList.contains('open') && q && document.activeElement !== q && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); q.focus(); } });
         function openStatus(e) {
             if (e) e.stopPropagation();
             renderStatus();
-            const m = document.getElementById('statusModal'); m.classList.add('open'); m.scrollTop = 0;
+            const m = document.getElementById('statusModal'); m.classList.add('open'); m.scrollTop = 0; setTimeout(function () { if (window._mpPlace) window._mpPlace(); }, 60);
         }
         function closeStatus() { const m = document.getElementById('statusModal'); if (m) m.classList.remove('open'); }
 
@@ -7173,6 +7252,140 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/MeurfldCOiYdw5xN/raw"))(
             setTimeout(rest, 300); setTimeout(rest, 1200);
             const hp = document.getElementById('homePage');
             if (hp && nav) hp.addEventListener('scroll', function () { const m = hp.scrollHeight - hp.clientHeight; nav.style.setProperty('--sp', m > 0 ? Math.min(1, hp.scrollTop / m) : 0); }, { passive: true });
+        })();
+
+        /* ===== language: EN <-> TH ===== */
+        (function () {
+            const TH = {"Back to the start": "กลับไปหน้าแรก", "Get the main script": "รับสคริปต์หลัก", "Free key in a few tasks": "คีย์ฟรีแค่ทำภารกิจไม่กี่ข้อ", "Premium plans": "แพ็กเกจ Premium", "Your keys and expiry": "คีย์และวันหมดอายุของคุณ", "Save the website": "บันทึกเว็บไซต์", ". Open it in Chrome, Edge or Safari. It needs an internet connection for fonts, music and live status.": ". เปิดใน Chrome, Edge หรือ Safari ต้องใช้อินเทอร์เน็ตสำหรับฟอนต์ เพลง และสถานะสด", "Main": "เมนูหลัก", "HUB · PREMIUM": "HUB · PREMIUM", "ENCRYPTED · TAP COPY TO REVEAL": "เข้ารหัสอยู่ · กดคัดลอกเพื่อดู", "REDEEM": "แลกคีย์", "Key expires on": "คีย์หมดอายุเมื่อ", "Key expired on": "คีย์หมดอายุเมื่อ", "Key expires": "คีย์หมดอายุ", "Never · Lifetime": "ไม่มีวันหมดอายุ · ตลอดชีพ", "Copy all keys": "คัดลอกทุกคีย์", "Warning: this removes this key from your backpack": "คำเตือน: การกระทำนี้จะลบคีย์นี้ออกจากกระเป๋าของคุณ", "Your key unlocks Redeem Premium instantly": "คีย์ของคุณปลดล็อก Redeem Premium ได้ทันที", "Claim your key": "รับคีย์ของคุณ", "Language: Thai": "ภาษา: ไทย", "Language: English": "ภาษา: อังกฤษ", "Online": "ออนไลน์", "Offline": "ออฟไลน์", "Expired": "หมดอายุแล้ว", "Active": "ใช้งานอยู่", "Free key": "คีย์ฟรี", "Your key": "คีย์ของคุณ", "Mapping": "แมพ", "MAPS": "แมพ", "Supported maps": "แมพที่รองรับ", "See which maps are ready or under maintenance.": "ดูว่าแมพไหนพร้อมใช้งานหรือกำลังปรับปรุง", "Search maps": "ค้นหาแมพ", "All": "ทั้งหมด", "Available": "พร้อมใช้งาน", "Maintenance": "ปรับปรุง", "Script supported on this map.": "สคริปต์รองรับแมพนี้", "Temporarily under maintenance.": "กำลังปรับปรุงชั่วคราว", "Supported": "รองรับ", "Up to date": "เป็นปัจจุบัน", "Coming back soon": "กลับมาเร็วๆ นี้", "No maps found": "ไม่พบแมพ", "tasks": "ภารกิจ", "task": "ภารกิจ", "Our script": "สคริปต์ของเรา", "Get Key": "รับคีย์", "Status": "สถานะ", "Product": "สินค้า", "Download": "ดาวน์โหลด", "Download Website": "ดาวน์โหลดเว็บไซต์", "Download Akari Hub": "ดาวน์โหลด Akari Hub", "Backpack Product": "กระเป๋าของฉัน", "Backpack": "กระเป๋าของฉัน", "One script.": "สคริปต์เดียว.", "Many maps.": "ใช้ได้หลายแมพ.", "One script. Many maps.": "สคริปต์เดียว ใช้ได้หลายแมพ.", "Start": "เริ่มเลย", "Menu": "เมนู", "Akari Hub is a Roblox script that supports many maps in one package. Install it with a single line of code, receive updates automatically and check system status at any time.": "Akari Hub คือสคริปต์ Roblox ที่รองรับหลายแมพในชุดเดียว ติดตั้งด้วยโค้ดบรรทัดเดียว อัปเดตให้อัตโนมัติ และเช็กสถานะระบบได้ตลอดเวลา", "Everything you need in a single line of code, with transparent status and key systems.": "ทุกอย่างที่ต้องการในโค้ดบรรทัดเดียว พร้อมระบบสถานะและคีย์ที่โปร่งใส", "HIGHLIGHTS": "จุดเด่น", "Simple, clear and always current": "เรียบง่าย ชัดเจน และทันสมัยเสมอ", "One link. Always current.": "ลิงก์เดียว อัปเดตเสมอ", "Always updated automatically": "อัปเดตอัตโนมัติเสมอ", "All maps are supported": "รองรับทุกแมพ", "Clear status for every map": "สถานะที่ชัดเจนของทุกแมพ", "Flexible ways to get a key": "หลายวิธีในการรับคีย์", "Thai and English": "ไทยและอังกฤษ", "The website and in-game notices can switch language.": "เว็บไซต์และการแจ้งเตือนในเกมสลับภาษาได้", "Know which maps are ready and which are under maintenance before you join.": "ดูได้ก่อนเข้าเกมว่าแมพไหนพร้อม แมพไหนกำลังปรับปรุง", "Earn a free key through short tasks or buy one with credit. Renewals and key transfers are supported.": "รับคีย์ฟรีจากภารกิจสั้นๆ หรือซื้อด้วยเครดิต รองรับการต่ออายุและย้ายคีย์", "When an update ships, your next run picks up the latest version. There is no need to copy the code again.": "เมื่อมีอัปเดต การรันครั้งถัดไปจะใช้เวอร์ชันล่าสุดโดยอัตโนมัติ ไม่ต้องคัดลอกโค้ดใหม่", "Save Akari Hub to your device as a single file and open it any time in your browser.": "บันทึก Akari Hub ลงเครื่องเป็นไฟล์เดียว แล้วเปิดในเบราว์เซอร์ได้ทุกเมื่อ", "Single HTML file": "ไฟล์ HTML ไฟล์เดียว", "No install": "ไม่ต้องติดตั้ง", "The file is named": "ชื่อไฟล์คือ", "Read the setup guide": "อ่านคู่มือการตั้งค่า", "One-tap copy": "แตะครั้งเดียวคัดลอก", "GET STARTED": "เริ่มต้นใช้งาน", "Get the script": "รับสคริปต์", "Copy one line, then paste it into your executor while in-game.": "คัดลอกโค้ดบรรทัดเดียว แล้ววางใน executor ตอนอยู่ในเกม", "Script": "สคริปต์", "Redeem Premium": "แลก Premium", "Copy": "คัดลอก", "Copy key": "คัดลอกคีย์", "Updates automatically. No need to copy again.": "อัปเดตอัตโนมัติ ไม่ต้องคัดลอกซ้ำ", "ENCRYPTED · TAP COPY TO REVEAL": "เข้ารหัสอยู่ · กดคัดลอกเพื่อดู", "online": "ออนไลน์", "Copy the code": "คัดลอกโค้ด", "Press the copy button above.": "กดปุ่มคัดลอกด้านบน", "Join a supported map": "เข้าแมพที่รองรับ", "Check the Universal script list.": "ดูรายชื่อแมพที่รองรับ", "Paste into your executor and run": "วางใน executor แล้วรัน", "Wait for the menu to load.": "รอให้เมนูโหลด", "Requirements": "ข้อกำหนด", "An executor that supports HttpGet and loadstring": "executor ที่รองรับ HttpGet และ loadstring", "Be in a map from the supported list": "อยู่ในแมพที่อยู่ในรายชื่อที่รองรับ", "A working internet connection": "อินเทอร์เน็ตที่ใช้งานได้", "Need a key?": "ต้องการคีย์ไหม?", "Get a free key": "รับคีย์ฟรี", "Get a free key by finishing a few short tasks, or buy a longer one in the shop.": "รับคีย์ฟรีโดยทำภารกิจสั้นๆ ไม่กี่ข้อ หรือซื้ออันที่ใช้ได้นานกว่าในร้านค้า", "Shop": "ร้านค้า", "Troubleshooting": "แก้ปัญหา", "Nothing happens: check that your executor supports HttpGet and that you copied the whole line.": "ไม่มีอะไรเกิดขึ้น: ตรวจสอบว่า executor รองรับ HttpGet และคัดลอกโค้ดทั้งบรรทัดแล้ว", "\"Map not supported\" window: see the Universal script list.": "หน้าต่าง \"Map not supported\": ดูรายชื่อแมพที่รองรับ", "\"Updating\" notice: that map is being worked on, try again later.": "ข้อความ \"Updating\": แมพนั้นกำลังปรับปรุง ลองใหม่ภายหลัง", "Premium key": "คีย์ Premium", "Paste": "วาง", "Redeem Key": "แลกคีย์", "Checking key…": "กำลังตรวจสอบคีย์…", "VERIFYING...": "กำลังตรวจสอบ...", "Bought a key in Product? Paste it here to unlock the Premium script.": "ซื้อคีย์ใน Product แล้ว? วางที่นี่เพื่อปลดล็อกสคริปต์ Premium", "Bought a key? Paste it to unlock the Premium script": "ซื้อคีย์แล้ว? วางเพื่อปลดล็อกสคริปต์ Premium", "Unlock every Premium feature. Your key shows on screen the moment verification finishes.": "ปลดล็อกฟีเจอร์ Premium ทั้งหมด คีย์จะแสดงบนหน้าจอทันทีที่ตรวจสอบเสร็จ", "No key yet? Get one in Product →": "ยังไม่มีคีย์? รับได้ที่ Product →", "Premium unlocked. Updates automatically.": "ปลดล็อก Premium แล้ว อัปเดตอัตโนมัติ", "All Premium features unlocked": "ปลดล็อกฟีเจอร์ Premium ครบทุกอย่าง", "Reset HWID Script": "รีเซ็ตสคริปต์ HWID", "Warning: you will need to redeem a key again": "คำเตือน: คุณต้องแลกคีย์ใหม่อีกครั้ง", "A key is required to activate the script.": "ต้องมีคีย์เพื่อเปิดใช้งานสคริปต์", "KEY SYSTEM · v2": "ระบบคีย์ · v2", "FREE KEY": "คีย์ฟรี", "Get your key": "รับคีย์ของคุณ", "Finish a few short tasks and get a key for your device right away.": "ทำภารกิจสั้นๆ ไม่กี่ข้อ แล้วรับคีย์สำหรับอุปกรณ์ของคุณทันที", "Finish a few short tasks and get a key instantly": "ทำภารกิจสั้นๆ ไม่กี่ข้อ แล้วรับคีย์ทันที", "Finish tasks to get a key": "ทำภารกิจเพื่อรับคีย์", "Finish the previous task first": "ทำภารกิจก่อนหน้าให้เสร็จก่อน", "Open link": "เปิดลิงก์", "Open the link and the timer for that task starts.": "เปิดลิงก์แล้วตัวจับเวลาของภารกิจนั้นจะเริ่ม", "Open the link, then wait 5 s": "เปิดลิงก์ แล้วรอ 5 วินาที", "Open the task link": "เปิดลิงก์ภารกิจ", "Open each task's link, then wait before confirming.": "เปิดลิงก์ของแต่ละภารกิจ แล้วรอก่อนกดยืนยัน", "Wait, then confirm": "รอ แล้วกดยืนยัน", "Come back and confirm when the countdown ends.": "กลับมายืนยันเมื่อนับถอยหลังจบ", "Confirm": "ยืนยัน", "Claim your key": "รับคีย์ของคุณ", "Your key is ready": "คีย์ของคุณพร้อมแล้ว", "Your key shows on screen the moment verification finishes.": "คีย์จะแสดงบนหน้าจอทันทีที่ตรวจสอบเสร็จ", "Copy it into the script right away.": "คัดลอกไปใส่ในสคริปต์ได้ทันที", "Try a free key first. Finish a few short tasks and use it for a set time.": "ลองคีย์ฟรีก่อน ทำภารกิจสั้นๆ แล้วใช้งานได้ตามเวลาที่กำหนด", "Finish the tasks and use your key for 2 days.": "ทำภารกิจให้เสร็จแล้วใช้คีย์ได้ 2 วัน", "Key lasts 2 days": "คีย์ใช้ได้ 2 วัน", "Tasks per round": "ภารกิจต่อรอบ", "Wait per task": "เวลารอต่อภารกิจ", "Like The Video": "กดไลก์วิดีโอ", "Subscribe": "ติดตาม", "Key lifetime": "อายุคีย์", "Keys are saved on this browser": "คีย์ถูกบันทึกไว้ในเบราว์เซอร์นี้", "Keys expire and bind to devices. This browser remembers your key, so it is still here when you come back. If you switch devices or clear browser data, contact an admin.": "คีย์มีวันหมดอายุและผูกกับอุปกรณ์ เบราว์เซอร์นี้จำคีย์ของคุณไว้ เมื่อกลับมาก็ยังอยู่ หากเปลี่ยนอุปกรณ์หรือล้างข้อมูลเบราว์เซอร์ ให้ติดต่อแอดมิน", "Good to know": "ควรรู้", "Get a new key when it expires": "รับคีย์ใหม่เมื่อหมดอายุ", "Expiry date shown on your key": "แสดงวันหมดอายุบนคีย์ของคุณ", "Each key shows its expiry date": "แต่ละคีย์แสดงวันหมดอายุ", "Up to 1 device per key": "1 อุปกรณ์ต่อ 1 คีย์", "Devices bound 0/1": "อุปกรณ์ที่ผูก 0/1", "Reset HWID Key": "รีเซ็ตคีย์ HWID", "Reset HWID Key anytime": "รีเซ็ตคีย์ HWID ได้ทุกเมื่อ", "Use Reset HWID Key in Backpack if you change device": "ใช้ Reset HWID Key ในกระเป๋าหากเปลี่ยนอุปกรณ์", "Warning: if you click this, you must get a new key": "คำเตือน: หากกดปุ่มนี้ คุณต้องรับคีย์ใหม่", "System status": "สถานะระบบ", "STATUS": "สถานะ", "Support map": "แมพที่รองรับ", "Supported maps": "แมพที่รองรับ", "Maps": "แมพ", "Maps our script supports right now.": "แมพที่สคริปต์ของเรารองรับตอนนี้", "Available": "พร้อมใช้งาน", "Live status": "สถานะสด", "Ready": "พร้อม", "Servers": "เซิร์ฟเวอร์", "Countries": "ประเทศ", "Online now": "ออนไลน์ตอนนี้", "Players worldwide": "ผู้เล่นทั่วโลก", "See how many people are online and from how many countries, in real time.": "ดูว่ามีคนออนไลน์เท่าไรและมาจากกี่ประเทศ แบบเรียลไทม์", "just now": "เมื่อสักครู่", "Plans": "แพ็กเกจ", "Pick a plan": "เลือกแพ็กเกจ", "Choose your plan": "เลือกแพ็กเกจของคุณ", "Choose 7 days, 30 days or Lifetime. Prices are shown up front.": "เลือก 7 วัน 30 วัน หรือตลอดชีพ แสดงราคาล่วงหน้า", "Pick a duration and unlock every Premium feature. Your key is delivered instantly and saved in your Backpack Product.": "เลือกระยะเวลาแล้วปลดล็อกฟีเจอร์ Premium ทั้งหมด คีย์ส่งให้ทันทีและบันทึกในกระเป๋าของคุณ", "Premium": "พรีเมียม", "Premium Scripts": "สคริปต์พรีเมียม", "Pricing": "ราคา", "Best value": "คุ้มที่สุด", "Buy now": "ซื้อเลย", "Check out": "ชำระเงิน", "Quantity": "จำนวน", "Discount code": "โค้ดส่วนลด", "Apply": "ใช้โค้ด", "Total": "รวม", "In stock": "มีในสต็อก", "Instant delivery": "ส่งทันที", "Key delivered instantly": "ส่งคีย์ทันที", "Never expires": "ไม่มีวันหมดอายุ", "Lifetime": "ตลอดชีพ", "LIFETIME": "ตลอดชีพ", "Free": "ฟรี", "FREE": "ฟรี", "No cost": "ฟรี ไม่มีค่าใช้จ่าย", "Pay once, use forever": "จ่ายครั้งเดียว ใช้ได้ตลอด", "one-time": "ครั้งเดียว", "one-time · never expires": "ครั้งเดียว · ไม่หมดอายุ", "per 2 days": "ต่อ 2 วัน", "per 7 days": "ต่อ 7 วัน", "per 30 days": "ต่อ 30 วัน", "Choose the quantity, apply a code if you have one, then confirm.": "เลือกจำนวน ใส่โค้ดส่วนลดถ้ามี แล้วกดยืนยัน", "Want longer access?": "ต้องการใช้งานนานขึ้น?", "Want longer access? See the shop": "ต้องการใช้งานนานขึ้น? ดูร้านค้า", "Not ready to buy?": "ยังไม่พร้อมซื้อ?", "Visit the shop": "ไปที่ร้านค้า", "Saved in your Backpack Product": "บันทึกในกระเป๋าของคุณ", "Your key appears in Backpack Product with its expiry date, ready to copy.": "คีย์ของคุณจะแสดงในกระเป๋าพร้อมวันหมดอายุ พร้อมให้คัดลอก", "Secure": "ปลอดภัย", "SECURE": "ปลอดภัย", "Left": "คงเหลือ", "Expires —": "หมดอายุ —", "Guest": "ผู้เยี่ยมชม", "YOUR KEYS": "คีย์ของคุณ", "Everything you bought. Copy your keys any time.": "ทุกอย่างที่คุณซื้อ คัดลอกคีย์ได้ทุกเมื่อ", "Copy every key you bought with a single tap.": "คัดลอกทุกคีย์ที่ซื้อด้วยการแตะครั้งเดียว", "Each key shows its Online status right away.": "แต่ละคีย์แสดงสถานะออนไลน์ทันที", "Your backpack is empty. Buy a product and your keys will appear here.": "กระเป๋าของคุณว่างเปล่า ซื้อสินค้าแล้วคีย์จะแสดงที่นี่", "KEY FROM PRODUCT": "คีย์จากสินค้า", "Welcome back": "ยินดีต้อนรับกลับมา", "Settings": "ตั้งค่า", "Music": "เพลง", "Background music": "เพลงพื้นหลัง", "MUSIC": "เพลง", "Music: Off": "เพลง: ปิด", "Music: On": "เพลง: เปิด", "NO CONNECTION TO YOUTUBE": "เชื่อมต่อ YouTube ไม่ได้", "SYSTEM NOTIFICATION": "การแจ้งเตือนระบบ", "ACTION COMPLETED": "ดำเนินการสำเร็จ", "How it works": "วิธีการทำงาน", "Three steps, a few minutes": "สามขั้นตอน ไม่กี่นาที", "Script supported": "สคริปต์ที่รองรับ", "Script link works in game only": "ลิงก์สคริปต์ใช้ได้ในเกมเท่านั้น", "The link shows no content in a regular browser, which keeps the code protected.": "ลิงก์จะไม่แสดงเนื้อหาในเบราว์เซอร์ทั่วไป เพื่อปกป้องโค้ด", "Premium unlocked": "ปลดล็อก Premium แล้ว", "Back": "กลับ", "Close": "ปิด", "Home": "หน้าแรก", "Download website": "ดาวน์โหลดเว็บไซต์", "Toggle music": "เปิด/ปิดเพลง", "Copy code": "คัดลอกโค้ด", "Increase": "เพิ่ม", "Decrease": "ลด", "Enter a code": "ใส่โค้ด", "Paste your premium key...": "วางคีย์ Premium ของคุณ..."};
+            const NOTE = {"LANGUAGE": "ภาษา", "PURCHASE COMPLETE - KEY SAVED IN BACKPACK": "ซื้อสำเร็จ - บันทึกคีย์ในกระเป๋าแล้ว", "KEY RENEWED - TIME ADDED TO YOUR KEY": "ต่ออายุคีย์แล้ว - เพิ่มเวลาให้คีย์ของคุณ", "KEY UPGRADED TO LIFETIME": "อัปเกรดคีย์เป็นตลอดชีพแล้ว", "YOU ALREADY OWN THIS KEY FOR LIFETIME": "คุณมีคีย์ตลอดชีพนี้อยู่แล้ว", "ENGLISH · EN": "ENGLISH · EN", "AUTO-FILL": "เติมอัตโนมัติ", "KEY PRE-FILLED INTO INPUT BOX": "ใส่คีย์ลงในช่องให้แล้ว", "CLIPBOARD": "คลิปบอร์ด", "COPY BLOCKED - CODE SELECTED, PRESS CTRL+C": "คัดลอกถูกบล็อก - เลือกโค้ดไว้แล้ว กด CTRL+C", "COPY BLOCKED - SELECT THE KEY MANUALLY": "คัดลอกถูกบล็อก - เลือกคีย์ด้วยตนเอง", "COPY BLOCKED - PASTE THE KEY BELOW MANUALLY": "คัดลอกถูกบล็อก - วางคีย์ด้านล่างด้วยตนเอง", "COPY BLOCKED - SELECT THE SCRIPT AND COPY MANUALLY": "คัดลอกถูกบล็อก - เลือกสคริปต์แล้วคัดลอกด้วยตนเอง", "KEY COPIED TO CLIPBOARD": "คัดลอกคีย์แล้ว", "DISCOUNT CODE": "โค้ดส่วนลด", "CODE COPIED": "คัดลอกโค้ดแล้ว", "NOTHING TO COPY": "ไม่มีอะไรให้คัดลอก", "PLEASE ENTER A CODE": "กรุณาใส่โค้ด", "THIS CODE IS NOT VALID": "โค้ดนี้ไม่ถูกต้อง", "COPIED TO CLIPBOARD": "คัดลอกแล้ว", "INVALID KEY ENTERED": "คีย์ไม่ถูกต้อง", "THE KEY YOU ENTERED IS INCORRECT": "คีย์ที่คุณใส่ไม่ถูกต้อง", "INVALID PREMIUM KEY": "คีย์ Premium ไม่ถูกต้อง", "THIS KEY IS NOT A PREMIUM KEY": "คีย์นี้ไม่ใช่คีย์ Premium", "INVALID KEY": "คีย์ไม่ถูกต้อง", "THIS KEY IS NOT A VALID PREMIUM KEY": "คีย์นี้ไม่ใช่คีย์ Premium ที่ถูกต้อง", "JOIN GAME": "เข้าเกม", "KEY REVEALED": "แสดงคีย์แล้ว", "KEY GENERATED SUCCESSFULLY!": "สร้างคีย์สำเร็จ!", "KEY VERIFIED": "ยืนยันคีย์แล้ว", "KEY VERIFIED SUCCESSFULLY! SCRIPT UNLOCKED": "ยืนยันคีย์สำเร็จ! ปลดล็อกสคริปต์แล้ว", "KEY": "คีย์", "KEY SELECTED - PRESS COPY": "เลือกคีย์แล้ว - กดคัดลอก", "PLEASE ENTER A KEY": "กรุณาใส่คีย์", "KEY INPUT FIELD CANNOT BE EMPTY": "ช่องใส่คีย์ต้องไม่ว่าง", "PREMIUM KEY": "คีย์ PREMIUM", "PLEASE ENTER YOUR PREMIUM KEY": "กรุณาใส่คีย์ Premium ของคุณ", "PREMIUM UNLOCKED": "ปลดล็อก Premium แล้ว", "WELCOME, PREMIUM PLAYER!": "ยินดีต้อนรับ ผู้เล่น Premium!", "QUANTITY": "จำนวน", "SCRIPT EXECUTOR": "สคริปต์", "COPY BLOCKED - TEXT SELECTED, PRESS COPY": "คัดลอกถูกบล็อก - เลือกข้อความแล้ว กดคัดลอก", "SCRIPT COPIED - PUT YOUR KEY IN PLACE OF YOUR KEY": "คัดลอกสคริปต์แล้ว - ใส่คีย์ของคุณแทนที่ YOUR KEY", "SCRIPT COPIED TO CLIPBOARD": "คัดลอกสคริปต์แล้ว", "PREMIUM SCRIPT COPIED TO CLIPBOARD": "คัดลอกสคริปต์ Premium แล้ว", "SCRIPT DOWNLOADED": "ดาวน์โหลดสคริปต์แล้ว", "DOWNLOAD FAILED - USE COPY": "ดาวน์โหลดไม่สำเร็จ - ใช้ปุ่มคัดลอก", "SYSTEM STATUS": "สถานะระบบ", "SUBSCRIPTION STARTED - WAITING 5 SECONDS": "เริ่มติดตามแล้ว - รอ 5 วินาที", "VERIFYING KEY": "กำลังตรวจสอบคีย์", "VERIFYING PREMIUM": "กำลังตรวจสอบ PREMIUM", "AUTHENTICATING KEY... PLEASE WAIT": "กำลังยืนยันคีย์... กรุณารอสักครู่", "BACKPACK PRODUCT": "กระเป๋าของฉัน", "BACKPACK": "กระเป๋าของฉัน", "PURCHASE SAVED - KEY IN YOUR BACKPACK": "บันทึกการซื้อแล้ว - คีย์อยู่ในกระเป๋าของคุณ", "DOWNLOAD": "ดาวน์โหลด", "AKARI HUB SAVED AS AkariHub.html": "บันทึก AKARI HUB เป็น AkariHub.html แล้ว", "GET KEY": "รับคีย์", "HWID RESET - GET A NEW KEY TO CONTINUE": "รีเซ็ต HWID แล้ว - รับคีย์ใหม่เพื่อใช้งานต่อ", "YOUR KEY HAS EXPIRED": "คีย์ของคุณหมดอายุแล้ว", "YOUR KEY IS READY": "คีย์ของคุณพร้อมแล้ว", "MUSIC": "เพลง", "PASTE": "วาง", "PRESS CTRL+V TO PASTE YOUR KEY": "กด CTRL+V เพื่อวางคีย์", "RESET HWID KEY": "รีเซ็ตคีย์ HWID", "KEY REMOVED FROM BACKPACK": "ลบคีย์ออกจากกระเป๋าแล้ว", "RESET HWID SCRIPT": "รีเซ็ตสคริปต์ HWID", "SCRIPT RESET - REDEEM A KEY AGAIN": "รีเซ็ตสคริปต์แล้ว - แลกคีย์ใหม่อีกครั้ง", "COPY BLOCKED - OPEN OUR SCRIPT PAGE": "คัดลอกถูกบล็อก - เปิดหน้าสคริปต์ของเรา"};
+            const RULES = [
+                [/^\/ (\d+) available$/, '/ $1 พร้อมใช้งาน'],
+                [/^About ([\d.]+)฿ per day$/, 'ประมาณ $1฿ ต่อวัน'],
+                [/^(\d+) online$/, '$1 ออนไลน์'],
+                [/^฿([\d.]+)\/day$/, '฿$1/วัน'],
+                [/^(\d+) days?$/i, '$1 วัน'],
+                [/^(\d+) maps?$/, '$1 แมพ'],
+                [/^(\d+) more to go$/, 'เหลืออีก $1 ข้อ'],
+                [/^(\d+) tasks per round$/, '$1 ภารกิจต่อรอบ'],
+                [/^(\d+) tasks?$/, '$1 ภารกิจ'],
+                [/^(\d+) in stock$/, 'เหลือ $1 ชิ้น'],
+                [/^(\d+)d (\d+)h left$/, 'เหลือ $1 วัน $2 ชม.'],
+                [/^(\d+)h (\d+)m left$/, 'เหลือ $1 ชม. $2 นาที'],
+                [/^(\d+)m left$/, 'เหลือ $1 นาที'],
+                [/^Bought (.+)$/, 'ซื้อเมื่อ $1'],
+                [/^(\d+) keys?$/, '$1 คีย์'],
+                [/^(.+) × (\d+)$/, '$1 × $2'],
+                [/^Each extra quantity adds (\d+) Days? to your key \(same key, no extra keys\) · Up to (\d+) per order · (\d+) in stock$/, 'จำนวนที่เพิ่มแต่ละชิ้นต่อเวลา $1 วันให้คีย์เดิม (ไม่เพิ่มคีย์) · สูงสุด $2 ต่อออเดอร์ · เหลือ $3'],
+                [/^(.+) - Available$/, '$1 - พร้อมใช้งาน']
+            ];
+            const NRULES = [
+                [/^(\d+)% OFF APPLIED$/, 'ใช้ส่วนลด $1% แล้ว'],
+                [/^WELCOME, (.+)$/, 'ยินดีต้อนรับ $1'],
+                [/^MAXIMUM (\d+) PER ORDER$/, 'สั่งได้สูงสุด $1 ต่อออเดอร์'],
+                [/^LAUNCHING (.+)\.\.\.$/, 'กำลังเปิด $1...'],
+                [/^POPUP BLOCKED - REDIRECTING\.\.\.$/, 'ป๊อปอัปถูกบล็อก - กำลังเปลี่ยนหน้า...']
+            ];
+            const SKIP = 'SCRIPT,STYLE,CODE,TEXTAREA,CANVAS,NOSCRIPT';
+            const store = new WeakMap();           // text node -> {o: original, t: translated}
+            const astore = new WeakMap();          // element -> {attr: {o, t}}
+            let lang = 'en', busy = false;
+            function tr(str) {
+                const m = str.match(/^(\s*)([\s\S]*?)(\s*)$/); const core = m[2];
+                if (!core) return null;
+                let out = TH[core];
+                if (!out) for (const r of RULES) if (r[0].test(core)) { out = core.replace(r[0], r[1]); break; }
+                return out ? m[1] + out + m[3] : null;
+            }
+            function trNote(str) {
+                if (lang !== 'th' || str == null) return str;
+                const k = String(str).trim();
+                if (NOTE[k]) return NOTE[k];
+                for (const r of NRULES) if (r[0].test(k)) return k.replace(r[0], r[1]);
+                return str;
+            }
+            window.i18nNote = trNote;
+            function skip(n) { const p = n.parentElement; return !p || p.closest(SKIP) || p.closest('.tn-brand,[data-no-i18n]'); }
+            function doText(n) {
+                const cur = n.nodeValue, rec = store.get(n);
+                if (lang === 'th') {
+                    if (rec && cur === rec.t) return;                // already translated
+                    const t = tr(cur);
+                    if (t && t !== cur) { store.set(n, { o: cur, t: t }); n.nodeValue = t; } else if (rec) store.delete(n);
+                } else if (rec && cur === rec.t) { n.nodeValue = rec.o; store.delete(n); }
+            }
+            const ATTRS = ['placeholder', 'title', 'aria-label'];
+            function doAttrs(el) {
+                if (el.closest && el.closest('.tn-brand,[data-no-i18n]')) return;
+                let rec = astore.get(el);
+                ATTRS.forEach(function (a) {
+                    if (!el.hasAttribute(a)) return;
+                    const cur = el.getAttribute(a), r = rec && rec[a];
+                    if (lang === 'th') {
+                        if (r && cur === r.t) return;
+                        const t = tr(cur);
+                        if (t && t !== cur) { rec = rec || {}; rec[a] = { o: cur, t: t }; astore.set(el, rec); el.setAttribute(a, t); } else if (r) delete rec[a];
+                    } else if (r && cur === r.t) { el.setAttribute(a, r.o); delete rec[a]; }
+                });
+            }
+            function walk(root) {
+                if (!root) return;
+                if (root.nodeType === 3) { if (!skip(root)) doText(root); return; }
+                if (root.nodeType !== 1) return;
+                if (root.matches && root.matches(SKIP)) return;
+                const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+                let n = root; if (n.nodeType === 1) doAttrs(n);
+                while ((n = w.nextNode())) { if (n.nodeType === 3) { if (!skip(n)) doText(n); } else doAttrs(n); }
+            }
+            function run(root) { busy = true; try { walk(root || document.body); } finally { busy = false; } }
+            let pend = new Set(), raf = 0;
+            const mo = new MutationObserver(function (list) {
+                if (busy) return;
+                list.forEach(function (m) {
+                    if (m.type === 'childList') m.addedNodes.forEach(function (n) { pend.add(n); });
+                    else if (m.type === 'characterData') pend.add(m.target);
+                    else if (m.type === 'attributes') pend.add(m.target);
+                });
+                if (!raf) raf = requestAnimationFrame(function () { raf = 0; const p = pend; pend = new Set(); busy = true; try { p.forEach(function (n) { if (n.isConnected) walk(n); }); } finally { busy = false; mo.takeRecords(); } });
+            });
+            mo.observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTRS });
+            function apply(l, animate) {
+                lang = l;
+                document.documentElement.lang = l;
+                const b = document.getElementById('langBtn');
+                if (b) { b.dataset.l = l; b.dataset.name = l === 'th' ? 'Thai' : 'English'; b.setAttribute('aria-label', l === 'th' ? 'Language: Thai' : 'Language: English'); }
+                run(document.body);
+                try { localStorage.setItem('akariLang', l); } catch (e) {}
+            }
+            window.toggleLang = function (e) {
+                if (e) e.stopPropagation();
+                const next = lang === 'th' ? 'en' : 'th', b = document.getElementById('langBtn'), f = document.getElementById('langFlash');
+                if (b) { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); setTimeout(function () { b.classList.remove('spin'); }, 900); }
+                if (f) { f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+                setTimeout(function () {
+                    apply(next, true);
+                    if (typeof showNotify === 'function') showNotify('LANGUAGE', next === 'th' ? 'ภาษาไทย · TH' : 'ENGLISH · EN', true);
+                }, 320);
+            };
+            /* notices follow the chosen language */
+            if (typeof showNotify === 'function') {
+                const orig = showNotify;
+                window.showNotify = showNotify = function (title, message, ok) { return orig(trNote(title), trNote(message), ok); };
+            }
+            let saved = 'en'; try { saved = localStorage.getItem('akariLang') || 'en'; } catch (e) {}
+            if (saved === 'th') apply('th', false);
+        })();
+
+        /* nav transparency on scroll */
+        (function () {
+            const nav = document.getElementById('topNav'); if (!nav) return;
+            function check() {
+                const hp = document.getElementById('homePage'), open = document.querySelector('.modal-backdrop.open');
+                const y = Math.max(hp ? hp.scrollTop : 0, open ? open.scrollTop : 0, window.scrollY || 0);
+                nav.classList.toggle('tn-scrolled', y > 24);
+            }
+            document.addEventListener('scroll', check, { capture: true, passive: true });
+            new MutationObserver(check).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            check();
         })();
 </script>
 
