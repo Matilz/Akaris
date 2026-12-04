@@ -4413,6 +4413,42 @@ html body #scriptModal > .modal-card,html body #freeKeyModal > .modal-card,html 
 @keyframes jgDrift{to{--cy:-300px}}
 @keyframes jgSway{from{--sx:-14px}to{--sx:14px}}
 @media (prefers-reduced-motion:reduce){html body #scriptModal > .modal-card,html body #freeKeyModal > .modal-card,html body #universalModal > .modal-card,html body #statusModal > .modal-card,html body #productModal > .modal-card,html body #backpackModal > .modal-card,html body #productModal .pd-frame{animation:none!important}}
+
+/* Mapping cards: Terraria item-slot / chest look */
+html body .mp-item{border-radius:0!important;border:4px solid #050824!important;background:#0c1148!important;box-shadow:0 0 0 3px var(--c2,#60a02b),0 0 0 6px #050824,0 10px 0 6px rgba(0,0,0,.35)!important;overflow:visible!important;transition:transform .25s steps(4),box-shadow .25s!important}
+html body .mp-item:hover{transform:translateY(-8px)!important;box-shadow:0 0 0 3px #ffd84a,0 0 0 6px #050824,0 18px 0 6px rgba(0,0,0,.3),0 0 40px var(--c2,#60a02b)!important}
+html body .mp-item::before,html body .mp-item::after{content:'';position:absolute;width:12px;height:12px;z-index:6;pointer-events:none;background:#ffd84a;box-shadow:inset 3px 3px 0 #fff3a0,inset -3px -3px 0 #9a6a00,0 0 0 3px #050824}
+html body .mp-item::before{left:-10px;top:-10px;inset:auto;left:-10px;top:-10px}
+html body .mp-item::after{right:-10px;top:-10px;left:auto;bottom:auto}
+html body .mp-art{border-radius:0!important;position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 55%,var(--c2,#60a02b) 0,transparent 75%),linear-gradient(180deg,#07123a,var(--c1,#29892d) 120%)!important;border-bottom:4px solid #050824}
+html body .mp-big{position:relative;z-index:2;box-sizing:content-box;padding:20px!important;width:76px!important;height:76px!important;stroke-width:1.5!important;color:#fff!important;background:rgba(5,8,36,.55);border:4px solid #050824;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),0 0 0 3px var(--c2,#60a02b),0 0 30px var(--c2,#60a02b),0 8px 0 rgba(0,0,0,.4);filter:drop-shadow(0 0 6px rgba(255,255,255,.7));animation:mpFloat 3s ease-in-out infinite}
+@keyframes mpFloat{50%{transform:translateY(-8px)}}
+html body .mp-grid-bg{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 4px,transparent 4px 8px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px)!important;opacity:1!important}
+html body .mp-item:hover .mp-big{animation:mpFloat 1s ease-in-out infinite;transform:scale(1.08) rotate(-4deg)}
+html body .mp-badge{border-radius:0!important;border:3px solid #050824!important;font-family:'Silkscreen','Pixelify Sans',monospace!important;letter-spacing:.06em;text-shadow:2px 2px 0 #050824;z-index:3}
+html body .mp-art[data-n]::marker{content:none}
+html body .mp-body{background:linear-gradient(180deg,#1b2a8a,#0f1a5c)!important;position:relative;box-shadow:inset 0 4px 0 rgba(255,255,255,.14),inset 0 -4px 0 rgba(0,0,0,.3)}
+html body .mp-body h3{font-family:'Silkscreen','Pixelify Sans',monospace!important;letter-spacing:.03em;text-shadow:2px 2px 0 #050824;color:#fff}
+html body .mp-body p{color:#a9c2ff!important}
+html body .mp-foot{border-top:4px dotted #3a56d8!important}
+html body .mp-foot span:first-child{border-radius:0!important;border:3px solid #050824!important;background:linear-gradient(180deg,#4aa12c,#2f7a1c)!important;color:#fff!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.3);text-shadow:2px 2px 0 #050824;font-family:'Silkscreen','Pixelify Sans',monospace}
+html body .mp-item.mt .mp-foot span:first-child{background:linear-gradient(180deg,#e0a02a,#a8641a)!important}
+@media(prefers-reduced-motion:reduce){html body .mp-big{animation:none!important}}
+
+html body .mp-big{margin-top:22px}
+
+/* Backpack: Input Key + Reset HWID pixel buttons */
+html body .bk-reset{gap:10px 12px!important;align-items:center}
+html body .bk-ibtn,html body .bk-rbtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:10px 14px;border-radius:0!important;border:3px solid #050824!important;font:700 12px 'Silkscreen','Pixelify Sans',monospace!important;letter-spacing:.05em;text-shadow:2px 2px 0 #050824;transition:transform .12s steps(2),filter .12s}
+html body .bk-ibtn{color:#2b1c00!important;text-shadow:none;background:linear-gradient(180deg,#ffe36a,#e2a817)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.28),0 4px 0 #050824,0 0 18px rgba(255,216,74,.45)!important;animation:bkPulse 1.8s steps(2) infinite}
+html body .bk-ibtn svg{width:16px;height:16px;animation:bkArrow 1s steps(3) infinite}
+html body .bk-rbtn{color:#fff!important;background:linear-gradient(180deg,#e0505a,#a82430)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.3),0 4px 0 #050824!important}
+html body .bk-ibtn:hover,html body .bk-rbtn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+html body .bk-ibtn:active,html body .bk-rbtn:active{transform:translateY(2px);box-shadow:inset 0 3px 0 rgba(0,0,0,.2)!important}
+@keyframes bkPulse{50%{filter:brightness(1.15)}}
+@keyframes bkArrow{50%{transform:translateX(3px)}}
+html body .bk-reset small{flex-basis:100%;color:#ffb3b8!important;text-shadow:1px 1px 0 #050824}
+@media(prefers-reduced-motion:reduce){html body .bk-ibtn,html body .bk-ibtn svg{animation:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
@@ -6893,13 +6929,14 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
             list.innerHTML = items.map(it => {
                 const keys = [it.key];
                 return '<div class="bk-item' + (it.id === newId ? ' new' : '') + '"><div class="bk-item-top"><span class="bk-name">' + bkEsc(it.name) + '<small>' + bkEsc(it.duration) + (it.qty > 1 ? ' × ' + it.qty : '') + '</small></span><span class="bk-date">Bought ' + bkEsc(it.date) + '</span></div>'
-                    + '<div class="bk-reset"><button type="button" class="bk-rbtn" data-id="' + bkEsc(it.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M5.6 15a8 8 0 1 0 1.4-7"/></svg>Reset HWID Key</button><small>Warning: this removes this key from your backpack</small></div>' + bkExpiry(it)
+                    + '<div class="bk-reset"><button type="button" class="bk-ibtn" data-id="' + bkEsc(it.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M11 6l6 6-6 6"/><path d="M20 4v16"/></svg>Input Key</button><button type="button" class="bk-rbtn" data-id="' + bkEsc(it.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M5.6 15a8 8 0 1 0 1.4-7"/></svg>Reset HWID Key</button><small>Warning: this removes this key from your backpack</small></div>' + bkExpiry(it)
                     + '<div class="bk-keys">' + keys.map(k => '<div class="bk-key"><code>' + bkEsc(k) + '</code><button type="button" class="bk-copy" data-k="' + bkEsc(k) + '">Copy</button></div>').join('') + '</div>'
                     + (keys.length > 1 ? '<button type="button" class="bk-copy bk-all" data-k="' + bkEsc(keys.join('\n')) + '">Copy all keys</button>' : '') + '</div>';
             }).join('');
         }
         document.addEventListener('click', function (e) {
             const r = e.target.closest && e.target.closest('.bk-rbtn'); if (r) { bkReset(r.dataset.id); return; }
+            const ib = e.target.closest && e.target.closest('.bk-ibtn'); if (ib) { bkInputKey(ib.dataset.id); return; }
             const b = e.target.closest && e.target.closest('.bk-copy'); if (!b) return;
             const idle = b.classList.contains('bk-all') ? 'Copy all keys' : 'Copy';
             copyTextRobust(b.dataset.k, function () {
@@ -6908,6 +6945,13 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
                 showNotify('BACKPACK', 'KEY COPIED TO CLIPBOARD', true);
             }, function () { showNotify('CLIPBOARD', 'COPY BLOCKED - SELECT THE KEY MANUALLY', false); });
         });
+        function bkInputKey(id) {
+            const it = bkItems().find(function (x) { return x.id === id; }); if (!it) return;
+            closeBackpack(); openOurScript(); osTab('prem');
+            const i = document.getElementById('osPremInput');
+            if (i) { i.value = String(it.key).replace(/[\s\u200b-\u200d\ufeff]+/g, '').toUpperCase(); i.dispatchEvent(new Event('input', { bubbles: true })); if (typeof osLive === 'function') osLive(); try { i.focus(); } catch (e) {} }
+            showNotify('REDEEM PREMIUM', 'KEY FILLED - PRESS REDEEM', true);
+        }
         function bkReset(id) {
             bkMem = bkItems().filter(function (x) { return x.id !== id; });
             bkSave(bkMem); bkShowTab(false);
