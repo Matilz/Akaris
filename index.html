@@ -9566,5 +9566,9 @@ html body #topNav #musicBtn#musicBtn:not(.on) .mz-eq i { transform: scaleY(.35);
 html body #topNav #musicBtn#musicBtn.on { box-shadow: inset 0 0 0 1px rgba(190,247,187,.9), 0 0 20px rgba(111,231,101,.7) !important; }
 @media (max-width: 1280px) { html body #topNav #musicBtn#musicBtn { padding: 0 !important; width: 38px; justify-content: center; } }
 </style>
+<style>
+/* bug fix: burst stars/ring were forced to position:relative inside .os-win and stretched the window */
+html body .os-win > .os-star, html body .os-win > .os-ring { position: absolute !important; }
+</style>
 </body>
 </html>
