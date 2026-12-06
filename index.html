@@ -5131,7 +5131,7 @@ html body #topNav .tn-in::before{display:none!important}
                             <label for="osPremInput">KEY FROM PRODUCT</label>
                             <div class="rd-field">
                                 <svg class="rd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                                <input id="osPremInput" type="text" placeholder="011001110101" autocomplete="off" spellcheck="false" oninput="this.value=this.value.replace(/[\s\u200b-\u200d\ufeff]+/g,'').replace(/[\u2010-\u2015\u2212]/g,'-').toUpperCase();osLive()" onkeydown="if(event.key==='Enter')osRedeem()" maxlength="64">
+                                <span class="rd-inwrap"><input id="osPremInput" type="text" placeholder=" " aria-label="Premium key" autocomplete="off" spellcheck="false" oninput="this.value=this.value.replace(/[\s\u200b-\u200d\ufeff]+/g,'').replace(/[\u2010-\u2015\u2212]/g,'-').toUpperCase();osLive()" onkeydown="if(event.key==='Enter')osRedeem()" maxlength="64"><span class="rd-bits" id="rdBits" aria-hidden="true"><b style="--i:0">0</b><b style="--i:1">1</b><b style="--i:2">1</b><b style="--i:3">1</b><b style="--i:4">0</b><b style="--i:5">1</b><b style="--i:6">0</b><b style="--i:7">1</b><b style="--i:8">0</b><b style="--i:9">1</b><b style="--i:10">0</b><b style="--i:11">1</b></span></span>
                                 <span class="rd-state" aria-hidden="true"><svg class="rdv-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg><svg class="rdv-bad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
                                 <button type="button" class="rd-paste rd-mine" id="osMine" onclick="osUseMine()" hidden title="Use the key you just bought"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>My key</button><button type="button" class="rd-paste" onclick="osPaste()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h2"/></svg>Paste</button>
                                 <i class="rd-scan"></i>
@@ -5299,11 +5299,14 @@ html body #topNav .tn-in::before{display:none!important}
 
     <script>
         // System Configuration
-        const validKeys = [
+        const FREE_KEYS = [
             "AKARI-04BVC29BD-ZO8HI2LK4-BI2HJ6AVX1",
+            "AKARI-MNBVCX-ZLKJHGF-DSAPOI",
             "AKARI-PEJ189-09JKU7A1"
         ];
-        const targetKey = "AKARI-PEJ189-09JKU7A1";
+        const validKeys = FREE_KEYS;
+        const pickFreeKey = () => FREE_KEYS[Math.floor(Math.random() * FREE_KEYS.length)];
+        let targetKey = pickFreeKey();
         const SCRIPT_URL = "https://api.rubis.app/v2/scrap/0184hHW6KMLHZItv/raw";
 
         let isGeneratingKey = false;
@@ -5402,6 +5405,7 @@ html body #topNav .tn-in::before{display:none!important}
         function revealKey() {
             isKeyUnlocked = true;
             isGeneratingKey = false;
+            targetKey = pickFreeKey();
 
             const keyDisplay = document.getElementById('keyDisplay');
             const keyGlow = document.getElementById('keyGlow');
@@ -6557,9 +6561,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
         const PD_CODES = { 'AKARI-HAPPY': 12 };   /* discount codes: code (UPPERCASE) -> percent off */
         const PRODUCT_CATEGORIES = [
             { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', plain: 'Akari Premium', tag: 'Premium Scripts', sub: 'Unlock every Premium feature. Your key shows on screen the moment verification finishes.', title: 'AKARI', theme: 'purple', items: [
-                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', duration: '7 Day', days: 7, price: 50, stock: 66, key: 'AKARI-JS8AN2-G10K3VC-AMN6UH' },
-                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', duration: '30 Day', days: 30, price: 100, stock: 50, key: 'AKARI-JS8AN2-G10K3VC-AMN6UH' },
-                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', duration: 'Lifetime', days: 0, price: 199, stock: 30, key: 'AKARI-JS8AN2-G10K3VC-AMN6UH' }
+                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', duration: '7 Day', days: 7, price: 50, stock: 66 },
+                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', duration: '30 Day', days: 30, price: 100, stock: 50 },
+                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇𝑒𝓂𝒾𝓊𝓂', duration: 'Lifetime', days: 0, price: 199, stock: 30 }
             ] }
         ];
         const PD_CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>';
@@ -7076,9 +7080,10 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
             showNotify('REDEEM PREMIUM', 'KEY FILLED - PRESS REDEEM', true);
         }
         function bkReset(id) {
+            const gone = bkItems().find(function (x) { return x.id === id; });
             bkMem = bkItems().filter(function (x) { return x.id !== id; });
             bkSave(bkMem); bkShowTab(false);
-            if (typeof osLock === 'function' && !bkMem.some(function (x) { return String(x.key).toUpperCase() === PREMIUM_KEY; })) osLock();
+            if (typeof osLock === 'function' && gone && osCleanKey(gone.key) === osSavedKey()) { osLock(); if (isPremium) setPremiumView(false); }
             showNotify('RESET HWID KEY', 'KEY REMOVED FROM BACKPACK', true);
             if (bkMem.length) { bkRender(); return; }
             closeBackpack(); if (typeof goHome === 'function') goHome();
@@ -7088,7 +7093,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
         function bkAdd(it, qty) {
             const d = new Date(), now = d.getTime(), name = it.game || it.name, stamp = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const items = bkItems(); bkLastRenew = '';
-            const old = items.find(function (x) { return x.name === name && String(x.key) === String(it.key); });
+            const old = items.find(function (x) { return x.name === name && x.key; });   /* renewing keeps your key */
             if (old) {
                 const add = (it.days || 0) * (qty || 1);
                 if (!old.days && old.ts) {
@@ -7106,7 +7111,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
             }
             const id = 'bk' + now;
             const total = (it.days || 0) * (qty || 1);   /* quantity adds time to ONE key, it never adds more keys */
-            items.push({ id: id, name: name, duration: total && qty > 1 ? Math.round(total) + ' Days' : it.duration, days: total, ts: now, qty: 1, key: it.key, date: stamp });
+            items.push({ id: id, name: name, duration: total && qty > 1 ? Math.round(total) + ' Days' : it.duration, days: total, ts: now, qty: 1, key: fkGenKey(), date: stamp });
             bkSave(items); bkShowTab(true); return id;
         }
         function openBackpack(e, newId) {
@@ -7195,10 +7200,26 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
         let isPremium = false;
 
         // ===== Redeem Premium (button next to "online") =====
-        const PREMIUM_KEY = "AKARI-JS8AN2-G10K3VC-AMN6UH";
-        const PREMIUM_SCRIPT = `_G.Premiums_Only  = true
-_G.Script_Keys = "AKARI-JS8AN2-G10K3VC-AMN6UH"
+        /* Premium keys come from Product: each purchase gets its own random key, saved in the Backpack */
+        const premiumScript = key => `_G.Premiums_Only  = true
+_G.Script_Keys = "${key}"
 loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))()`;
+        let PREMIUM_SCRIPT = premiumScript('YOUR KEYS');
+        /* any key that starts with AKARI- is accepted (a Backpack key that has expired is not) */
+        function osCleanKey(v) { return String(v || '').replace(/[\s\u200b-\u200d\ufeff]+/g, '').replace(/[\u2010-\u2015\u2212]/g, '-').toUpperCase(); }
+        function osFindKey(v) {
+            const k = osCleanKey(v); if (!/^AKARI-[A-Z0-9-]*[A-Z0-9]$/.test(k)) return null;
+            const own = bkItems().find(function (x) { return osCleanKey(x.key) === k; });
+            if (own && own.days && own.ts + own.days * 86400000 <= Date.now()) return null;
+            return k;
+        }
+        function osUseKey(v) {
+            const k = osFindKey(v); if (!k) return false;
+            PREMIUM_SCRIPT = premiumScript(k);
+            try { localStorage.setItem('akariPremiumKey', k); } catch (e) {}
+            return true;
+        }
+        function osSavedKey() { try { return localStorage.getItem('akariPremiumKey') || ''; } catch (e) { return ''; } }
         let isVerifyingRedeem = false, normalCodeHtml = '';
 
 
@@ -7283,7 +7304,7 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
             if (!(prem ? osRevealTP : osRevealT)) setT(setTimeout(() => {}, 0));
         }
         function osTab(w) {
-            if (w === 'prem' && !osPremOn) { try { if (localStorage.getItem('akariPremiumOn') === '1') osUnlock(true); } catch (e) {} }
+            if (w === 'prem') { if (!osUseKey(osSavedKey())) { if (osPremOn || osSavedKey()) osLock(); } else if (!osPremOn) osUnlock(true); }
             const prem = w === 'prem';
             const tb = document.getElementById('osTabs'), prevT = tb && tb.dataset.t; if (tb) tb.dataset.t = prem ? 'prem' : 'free';
             if (tb && prevT !== tb.dataset.t && typeof osBurst === 'function' && document.getElementById('scriptModal').classList.contains('open')) { try { osBurst(document.getElementById(prem ? 'osTabPrem' : 'osTabFree')); } catch (e) {} }
@@ -7317,7 +7338,8 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
         function osLock() {
             osResetPremView();
             osPremOn = false;
-            try { localStorage.removeItem('akariPremiumOn'); } catch (e) {}
+            try { localStorage.removeItem('akariPremiumOn'); localStorage.removeItem('akariPremiumKey'); } catch (e) {}
+            PREMIUM_SCRIPT = premiumScript('YOUR KEYS');
             const l = document.getElementById('osLocked'), w = document.getElementById('osWinP');
             if (l) l.hidden = false; if (w) w.hidden = true;
         }
@@ -7333,16 +7355,11 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
         }
         /* ignore case, spaces, zero-width chars, odd dashes and missing hyphens when comparing keys */
         function osNorm(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
-        function osValidKey(v) {
-            v = osNorm(v);
-            if (!v) return false;
-            if (v === osNorm(PREMIUM_KEY)) return true;
-            try { return PRODUCT_CATEGORIES.some(c => c.items.some(it => it.key && osNorm(it.key) === v)); } catch (e) { return false; }
-        }
+        function osValidKey(v) { return !!osFindKey(v); }
         function osLive() {
             const i = document.getElementById('osPremInput'), f = i && i.closest('.rd-field'); if (!f) return;
             const n = osNorm(i.value);
-            f.dataset.s = !n ? '' : osValidKey(n) ? 'ok' : (n.length >= 18 ? 'bad' : 'typing');
+            f.dataset.s = !n ? '' : osValidKey(i.value) ? 'ok' : (n.length >= 18 ? 'bad' : 'typing');
         }
         function osRedeem() {
             if (osRedeeming) return;
@@ -7357,7 +7374,7 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
             showNotify('VERIFYING PREMIUM', 'AUTHENTICATING KEY... PLEASE WAIT', true);
             setTimeout(() => {
                 clearInterval(pv);
-                osRedeeming = false; go.disabled = false; inp.disabled = false; inp.value = ''; osLive(); tx.textContent = 'Redeem Key'; bar.hidden = true; f.style.width = '0%';
+                osRedeeming = false; go.disabled = false; inp.disabled = false; inp.value = ''; osLive(); if (!osUseKey(v)) { tx.textContent = 'Redeem Key'; bar.hidden = true; showNotify('INVALID KEY', 'THIS KEY IS NO LONGER ACTIVE', false); return; } tx.textContent = 'Redeem Key'; bar.hidden = true; f.style.width = '0%';
                 try { localStorage.setItem('akariPremiumOn', '1'); } catch (e) {} osUnlock(false); showNotify('PREMIUM UNLOCKED', 'WELCOME, PREMIUM PLAYER!', true);
             }, 3000);
         }
@@ -7386,7 +7403,7 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
         }
         // ===== Get Key flow =====
         const FK_TASKS = ['https://www.youtube.com/@AkariV.z', 'https://www.youtube.com/watch?v=8S6tIwEPYtQ'];          // put your Subscribe / Like task links here (opened when a task starts)
-        const FK_KEY = 'AKARI-PEJ189-09JKU7A1';   // the key handed out when the tasks are done
+        // the key handed out when the tasks are done is picked at random from FREE_KEYS
         const FK_WAIT = 5, FK_LIFE = 2 * 24 * 3600 * 1000;
         let fkDone = [false, false], fkOpened = [false, false], fkRunning = [false, false], fkTimers = [null, null];
         const fkEl = id => document.getElementById(id);
@@ -7484,7 +7501,7 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
         }
         function fkClaim() {
             if (!(fkDone[0] && fkDone[1])) return;
-            const k = { key: FK_KEY, exp: Date.now() + FK_LIFE };
+            const k = { key: pickFreeKey(), exp: Date.now() + FK_LIFE };
             try { localStorage.setItem('akariFreeKey', JSON.stringify(k)); } catch (e) {}
             fkShowKey(k, true); showNotify('GET KEY', 'YOUR KEY IS READY', true);
         }
@@ -7711,6 +7728,7 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
                 isVerifyingRedeem = false;
                 go.disabled = false; inp.disabled = false; txt.textContent = 'REDEEM'; inp.value = '';
                 clearInterval(rdI); bar.hidden = true; fill.style.transition = 'none'; fill.style.width = '0%';
+                if (!osUseKey(val)) { showNotify("INVALID PREMIUM KEY", "THIS KEY IS NO LONGER ACTIVE", false); return; }
                 document.getElementById('redeemModal').classList.remove('open');
                 switchTab('script');
                 setPremiumView(true);
@@ -9402,6 +9420,84 @@ function osUseMine(pop){var k=osLastKey();if(!k){showNotify('MY KEY','NO KEY IN 
 function copyVer(b){var v=b.dataset.v;function ok(){b.classList.add('done');setTimeout(function(){b.classList.remove('done')},1200);showNotify('VERSION','COPIED '+v,true);}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,ok);return;}}catch(e){}
  var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();ok();}
+</script>
+<style>
+/* Redeem field: animated 011101010101 placeholder */
+.rd-inwrap { position: relative; flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; align-items: center; container-type: inline-size; }
+html body .rd-field .rd-inwrap input { width: 100%; }
+.rd-bits { position: absolute; left: 4px; top: 50%; translate: 0 -50%; display: flex; gap: min(6px, 1cqw); pointer-events: none; font: 700 clamp(7px, 7.4cqw, 18px) 'Fira Code', monospace; line-height: 1; }
+.rd-bits b { display: inline-block; min-width: 1ch; text-align: center; color: #8d9bd6; animation: rdShake 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.17s); }
+.rd-bits b.hit { color: #fff !important; text-shadow: 0 0 6px #96f090, 0 0 14px #6fe765; }
+.rd-inwrap input:not(:placeholder-shown) ~ .rd-bits { display: none; }
+.rd-inwrap input:focus ~ .rd-bits { opacity: .55; }
+@media (max-width: 480px) { html body #osPanePrem .rd-field { gap: 6px; } html body #osPanePrem .rd-field .rd-paste { font-size: 0 !important; gap: 0; padding: 8px 9px !important; } html body #osPanePrem .rd-field .rd-paste svg { width: 18px; height: 18px; } .rd-bits { gap: 1px; } }
+@keyframes rdShake { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 20% { transform: translate(-1px, 1px) rotate(-4deg); color: #b6f58a; } 40% { transform: translate(1px, -1.5px) rotate(3deg); } 60% { transform: translate(-1px, -1px) rotate(-2deg); text-shadow: 0 0 8px #6fe765; } 80% { transform: translate(1px, 1px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .rd-bits b { animation: none; } }
+</style>
+<script>
+/* bits flip at random, then a "decode" sweep settles back to 011101010101 */
+(function () {
+    var box = document.getElementById('rdBits'); if (!box) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bits = box.children, code = '011101010101', busy = false;
+    function flash(b) { b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 220); }
+    function decode() {
+        if (busy) return; busy = true; var f = 0;
+        var t = setInterval(function () {
+            f++;
+            for (var i = 0; i < bits.length; i++) bits[i].textContent = i < f - 6 ? code[i] : (Math.random() < .5 ? '0' : '1');
+            if (f - 7 >= 0 && f - 7 < bits.length) flash(bits[f - 7]);
+            if (f >= bits.length + 6) { clearInterval(t); busy = false; }
+        }, 70);
+    }
+    setInterval(function () { if (busy || !box.offsetParent) return; var i = Math.floor(Math.random() * bits.length); bits[i].textContent = bits[i].textContent === '0' ? '1' : '0'; flash(bits[i]); setTimeout(function () { if (!busy) bits[i].textContent = code[i]; }, 420); }, 650);
+    setInterval(function () { if (box.offsetParent) decode(); }, 4200);
+    var inp = document.getElementById('osPremInput');
+    inp.addEventListener('focus', decode); inp.addEventListener('pointerenter', decode);
+})();
+</script>
+<style>
+/* ===== Redeem Premium: cyber vault look ===== */
+@property --rdA { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+html body #scriptModal #osPanePrem #osLocked#osLocked { position: relative !important; isolation: isolate; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #142a5e 0%, #091033 55%, #030714 100%) !important; animation: rdGlow 3s ease-in-out infinite; }
+#rdRain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; opacity: .45; pointer-events: none; }
+#rdEdge { position: absolute; inset: 0; z-index: 3; pointer-events: none; padding: 3px; border-radius: inherit; background: conic-gradient(from var(--rdA), transparent 0 55%, #6fe765 68%, #fff 74%, #ffd84a 80%, transparent 92%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: rdSpin 3.2s linear infinite; }
+#rdBeam { position: absolute; left: 0; right: 0; top: -80px; height: 80px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(111,231,101,.05), rgba(200,255,190,.22) 98%, transparent); animation: rdBeam 4.5s linear infinite; }
+html body #osLocked h3 { animation: rdGlitch 3.6s steps(1) infinite; }
+html body #osLocked .rd-badge { animation: rdBadge 2s ease-in-out infinite; }
+html body #osLocked .rd-chip i { animation: rdBlink 1s steps(1) infinite; background: #6fe765 !important; box-shadow: 0 0 8px #6fe765; }
+html body #osLocked .rd-ico { animation: rdLock 3.6s ease-in-out infinite; }
+html body #osLocked #osRedeemGo { position: relative; overflow: hidden; }
+html body #osLocked #osRedeemGo::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 28%; transform: skewX(-22deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: rdShine 2.6s ease-in-out infinite; pointer-events: none; }
+html body #osLocked #osRedeemGo:hover { filter: brightness(1.15) drop-shadow(0 0 12px #6fe765); }
+@keyframes rdSpin { to { --rdA: 360deg; } }
+@keyframes rdGlow { 50% { filter: drop-shadow(0 0 14px rgba(111,231,101,.5)); } }
+@keyframes rdBeam { to { transform: translateY(620px); } }
+@keyframes rdGlitch { 0%, 100% { text-shadow: 3px 3px 0 #000; transform: none; } 88% { text-shadow: -3px 0 #ff4d8d, 3px 0 #4dfcff; transform: translateX(2px) skewX(-8deg); } 91% { text-shadow: 3px 0 #ff4d8d, -3px 0 #4dfcff; transform: translateX(-2px); } 94% { text-shadow: 3px 3px 0 #000; transform: none; } 96% { text-shadow: -2px 0 #4dfcff, 2px 0 #ff4d8d; } }
+@keyframes rdBadge { 50% { transform: translateY(-4px) rotate(-6deg); filter: drop-shadow(0 0 10px #6fe765); } }
+@keyframes rdBlink { 50% { opacity: .2; } }
+@keyframes rdLock { 0%, 82%, 100% { transform: none; } 85% { transform: rotate(-12deg); } 88% { transform: rotate(11deg); } 91% { transform: rotate(-7deg); } 94% { transform: rotate(4deg); } }
+@keyframes rdShine { 55%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { html body #osLocked, html body #osLocked *, html body #osLocked *::after { animation: none !important; } #rdBeam { display: none; } }
+</style>
+<script>
+(function () {
+    var box = document.getElementById('osLocked'); if (!box) return;
+    var c = document.createElement('canvas'); c.id = 'rdRain';
+    var beam = document.createElement('i'); beam.id = 'rdBeam';
+    var edge = document.createElement('i'); edge.id = 'rdEdge';
+    [c, beam, edge].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); box.appendChild(e); });
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var g = c.getContext('2d'), drops = [];
+    setInterval(function () {
+        if (!box.offsetParent || document.hidden) return;
+        var w = box.clientWidth, h = box.clientHeight;
+        if (c.width !== w || c.height !== h) { c.width = w; c.height = h; drops = []; for (var n = 0; n < w / 16; n++) drops.push(Math.random() * h / 16); }
+        g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, 0, w, h);
+        g.globalCompositeOperation = 'source-over'; g.font = '13px monospace';
+        drops.forEach(function (y, i) { g.fillStyle = Math.random() < .08 ? '#fff' : '#6fe765'; g.fillText(Math.random() < .5 ? '0' : '1', i * 16 + 3, y * 16); drops[i] = y * 16 > h && Math.random() > .96 ? 0 : y + 1; });
+    }, 75);
+})();
 </script>
 </body>
 </html>
