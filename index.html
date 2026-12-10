@@ -6106,7 +6106,11 @@ loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/97c3f6db55a2cf
                 name: 'Blade Ball',
                 place: '13772394625',          /* Roblox place ID, used for the map picture */
                 label: 'RVX Hub', key: true,
-                script: `loadstring(game:HttpGet("https://www.rvxhub.site/raw/cca31b760609d8fc/main.lua"))()`
+                script: `loadstring(game:HttpGet("https://www.rvxhub.site/raw/cca31b760609d8fc/main.lua"))()`,
+                more: [
+                    { label: 'RobloxScriptBY', key: false, code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/RobloxScriptBY/Blade-Ball/refs/heads/main/Script"))()` },
+                    { label: 'Misty Hub', key: true, code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/ZesMisty/Misty/refs/heads/main/Mist.lua"))()` }
+                ]
             }
             ,{
                 name: '[ FPS ] Flick Shot',
