@@ -4584,7 +4584,7 @@ html body #akariSplash .spt .pt { animation: sakuraFall 3.2s linear infinite; }
         <h1 class="splash-word"><span style="--i:0">A</span><span style="--i:1">K</span><span style="--i:2">A</span><span style="--i:3">R</span><span style="--i:4">I</span></h1>
         <div class="splash-sub" aria-hidden="true">HUB</div>
         <div class="splash-bar" aria-hidden="true"><i></i></div>
-        <div class="sp-pct" id="spPct" aria-hidden="true">Generating world... 0%</div>
+        <div class="sp-pct" id="spPct" aria-hidden="true">Loading... 0%</div>
         <div class="splash-url">https://matilz.github.io/Akaris</div>
     </div>
     <style>
@@ -4620,7 +4620,7 @@ html body #akariSplash .dc-flower::before { content: ''; position: absolute; lef
         (function () {
             var el = document.getElementById('akariSplash');
             if (!el) return;
-            var msgs = ['Generating world', 'Planting trees', 'Digging for ore', 'Spawning slimes', 'Lighting the sun'], t0 = Date.now(), pc = document.getElementById('spPct');
+            var msgs = ['Loading', 'Loading', 'Loading', 'Loading', 'Almost ready'], t0 = Date.now(), pc = document.getElementById('spPct');
             var iv = setInterval(function () {
                 if (!document.getElementById('akariSplash')) { clearInterval(iv); return; }
                 var p = Math.min(1, (Date.now() - t0) / 3000);
@@ -9647,7 +9647,6 @@ html body .hp-shot { border:1px solid #2a2a2a !important; background:#0a0a0a !im
 /* splash: plain black */
 html body #akariSplash { background:#000 !important; animation:none !important; }
 html body #akariSplash > *:not(.splash-word):not(.splash-sub):not(.splash-bar):not(.sp-pct):not(.splash-url) { display:none !important; }
-html body #akariSplash .splash-word, html body #akariSplash .splash-word span { color:#fff !important; -webkit-text-fill-color:#fff !important; }
 html body #akariSplash .splash-sub, html body #akariSplash .sp-pct, html body #akariSplash .splash-url { color:#8a8a8a !important; }
 html body #akariSplash .splash-bar { background:#1a1a1a !important; border:0 !important; }
 html body #akariSplash .splash-bar i { background:#fff !important; }
@@ -9671,6 +9670,23 @@ html { filter:grayscale(1) !important; }
 html body .modal-card, html body .modal-card > *, html body #statusModal .modal-card { background-image:none !important; }
 html body .hp-shot img { height:auto !important; max-height:none !important; object-fit:contain !important; width:100% !important; display:block; }
 html body .hp-shot .hp-bar { display:none !important; }
+
+/* ===== splash (Akari loading page) : minimal black + shimmer ===== */
+html body #akariSplash { background:#000 !important; background-image:none !important; flex-direction:column !important; gap:0 !important; }
+html body #akariSplash::before, html body #akariSplash::after { display:none !important; }
+html body #akariSplash .splash-word { margin:0 !important; font-weight:200 !important; font-size:clamp(3rem,15vw,7.5rem) !important; letter-spacing:.38em !important; padding-left:.38em !important; line-height:1 !important; filter:none !important; background:none !important; }
+html body #akariSplash .splash-word span { font-weight:200 !important; font-family:'Plus Jakarta Sans','Noto Sans Thai',Arial,sans-serif !important; background:linear-gradient(100deg,#6e6e6e 0%,#6e6e6e 38%,#fff 50%,#6e6e6e 62%,#6e6e6e 100%) !important; background-size:300% 100% !important; -webkit-background-clip:text !important; background-clip:text !important; -webkit-text-fill-color:transparent !important; color:transparent !important; filter:none !important; animation:splashIn 1.2s cubic-bezier(.22,1,.36,1) both, clShimmer 2.6s linear infinite !important; animation-delay:calc(var(--i)*.09s), calc(var(--i)*.12s) !important; }
+@keyframes clShimmer { from { background-position:100% 0; } to { background-position:-100% 0; } }
+html body #akariSplash .splash-sub { position:static !important; margin:18px 0 0 !important; font-size:13px !important; font-weight:400 !important; letter-spacing:.9em !important; padding-left:.9em !important; color:#777 !important; -webkit-text-fill-color:#777 !important; background:none !important; animation:none !important; }
+html body #akariSplash .splash-bar { position:static !important; transform:none !important; margin:46px 0 0 !important; width:min(60vw,260px) !important; height:1px !important; background:#222 !important; border:0 !important; box-shadow:none !important; overflow:visible !important; }
+html body #akariSplash .splash-bar i { height:1px !important; background:#fff !important; box-shadow:0 0 10px 1px #fff !important; border-radius:0 !important; }
+html body #akariSplash .sp-pct { position:static !important; margin:16px 0 0 !important; background:none !important; border:0 !important; box-shadow:none !important; width:auto !important; height:auto !important; padding:0 !important; font-size:11px !important; letter-spacing:.2em !important; text-transform:uppercase; color:#666 !important; -webkit-text-fill-color:#666 !important; }
+html body #akariSplash .splash-url { display:none !important; }
+html body #akariSplash #sparkleFx { display:none !important; }
+html body #akariSplash .splash-word span::before, html body #akariSplash .splash-word span::after, html body #akariSplash .splash-word::before, html body #akariSplash .splash-word::after { display:none !important; content:none !important; }
+html body #akariSplash .splash-word, html body #akariSplash .splash-word span { text-shadow:none !important; -webkit-text-stroke:0 !important; }
+html body #akariSplash .sp-pct { text-align:center !important; width:100% !important; left:auto !important; right:auto !important; transform:none !important; }
+html body #akariSplash .splash-word span, html body #akariSplash .splash-word span:nth-child(odd), html body #akariSplash .splash-word span:nth-child(even) { filter:none !important; -webkit-text-fill-color:transparent !important; color:transparent !important; background:linear-gradient(100deg,#6e6e6e 0%,#6e6e6e 38%,#fff 50%,#6e6e6e 62%,#6e6e6e 100%) !important; background-size:300% 100% !important; -webkit-background-clip:text !important; background-clip:text !important; }
 </style>
 <canvas id="sparkleFx" aria-hidden="true"></canvas>
 <script>
