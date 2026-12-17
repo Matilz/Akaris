@@ -4565,12 +4565,12 @@ html body #akariSplash .spt .pt { animation: sakuraFall 3.2s linear infinite; }
 @keyframes sakuraFall { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(-4px, 11px); } 100% { transform: translate(2px, 22px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html body #akariSplash .spt .pt { animation: none; opacity: 0; } }
 </style>
-</head>
+<style>html{animation:akFadeIn .45s ease both}@keyframes akFadeIn{from{opacity:0}}</style></head>
 <body class="relative flex flex-col items-center justify-center p-4 bg-grid" style="justify-content: safe center;">
     <div id="introFx" role="status" aria-label="Loading">
         <div class="cp-wrap" aria-hidden="true">
             <div class="cp-card" id="cpCard">
-                <span class="cp-box" id="cpBox"><i class="cp-ring"></i><svg class="cp-tick" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <span class="cp-box" id="cpBox"><i class="cp-ring"></i><svg class="cp-rl" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.700 5.600"/><path d="M4 12a8 8 0 0 1 13.700-5.600"/><path d="M18 3v4h-4"/><path d="M6 21v-4h4"/></svg><svg class="cp-tick" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
                 <span class="cp-txt"><b id="cpT">Verify you are human</b><small id="cpS">Click to continue</small></span>
                 <span class="cp-sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><em>Secure check</em></span>
                 <i class="cp-cur" id="cpCur"></i>
@@ -4701,6 +4701,7 @@ html body #introFx .in-mark:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f
 #introFx .in-orb2 { inset:4% !important; }
 @media (prefers-reduced-motion: reduce) { #introFx *, #introFx { animation-duration:.01s !important; animation-delay:0s !important; } }
     </style>
+    <script>try{if(sessionStorage.getItem('akariFix')){sessionStorage.removeItem('akariFix');var __i=document.getElementById('introFx');if(__i)__i.remove();}}catch(e){}</script>
     <script>
     (function () {
         var el = document.getElementById('introFx'); if (!el) return;
@@ -4742,10 +4743,12 @@ function fixIssue(e) {
     try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {}); } catch (x) {}
     try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {}); } catch (x) {}
     function hard() {
-        try { location.reload(); } catch (x) {}
+        try { sessionStorage.setItem('akariFix', '1'); } catch (x) {}
+        try { document.documentElement.style.transition = 'opacity .35s ease'; document.documentElement.style.opacity = '0'; } catch (x) {}
+        setTimeout(function () { try { location.reload(); } catch (x) {} }, 380);
         setTimeout(function () {
-            try { var u = location.href.split('#')[0].replace(/([?&])_fx=\d+&?/, '$1').replace(/[?&]$/, ''); location.replace(u + (u.indexOf('?') < 0 ? '?' : '&') + '_fx=' + Date.now()); } catch (x) { try { window.top.location.reload(); } catch (y) {} }
-        }, 600);
+            try { document.documentElement.style.opacity = '1'; var u = location.href.split('#')[0].replace(/([?&])_fx=\d+&?/, '$1').replace(/[?&]$/, ''); location.replace(u + (u.indexOf('?') < 0 ? '?' : '&') + '_fx=' + Date.now()); } catch (x) { try { window.top.location.reload(); } catch (y) {} }
+        }, 4000);
     }
     setTimeout(function () { b.classList.add('ok'); b.querySelector('.fx-lab').textContent = 'Done'; }, 1000);
     setTimeout(hard, 1250);
@@ -5161,6 +5164,18 @@ function fixIssue(e) {
             </div>
         </section>
 
+        <section class="hp-reviews" id="hpReviews">
+            <div class="rv-head"><div><span class="rv-eyebrow">Reviews</span><h2>What users say</h2></div><div class="rv-score" id="rvScore"><b>-</b><span class="rv-stars" id="rvScoreStars"></span><em id="rvCount">No reviews yet</em></div></div>
+            <div class="rv-list" id="rvList"></div>
+            <form class="rv-form" id="rvForm" autocomplete="off" onsubmit="return rvSubmit(event)">
+                <div class="rv-pick" id="rvPick" role="radiogroup" aria-label="Rating"><button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="2 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="3 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></button></div>
+                <input id="rvName" type="text" maxlength="24" placeholder="Your name">
+                <input id="rvText" type="text" maxlength="140" placeholder="Write your review...">
+                <button type="submit" class="rv-send"><span>Post review</span><i class="rv-sh"></i></button>
+            </form>
+            <p class="rv-note" id="rvNote">Be the first to leave a review. Reviews you post are saved on this device only.</p>
+        </section>
+
         <section class="hp-stats">
             <div><strong id="hpOnline">21</strong><span><b></b>Online now</span></div>
             <div><strong>20</strong><span>Supported maps</span></div>
@@ -5216,14 +5231,21 @@ function fixIssue(e) {
             <button type="button" class="modal-close" onclick="closeDownload()" aria-label="Close">&times;</button>
             <div class="glow-line"></div>
             <div class="dl-hero">
-                <span class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg></span>
+                <span class="dl-ico"><svg class="dl-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="dlG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e9e9e9"/><stop offset="1" stop-color="#a9a9a9"/></linearGradient></defs><circle class="dl-ring" cx="24" cy="24" r="22.5"/><path class="dl-w" d="M2 13 L15 19 L12 24 L6 41 L7.5 25 Z"/><path class="dl-w" d="M46 13 L33 19 L36 24 L42 41 L40.5 25 Z"/><path class="dl-a" d="M24 2 L39 45 L32 45 L24 17 L16 45 L9 45 Z"/><path class="dl-bar" d="M16.5 34 L24 25.5 L31.5 34 L24 31.5 Z"/></svg><b class="dl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.500-4.500M12 15l4.500-4.500M5 20h14"/></svg></b></span>
                 <span class="ex-eyebrow">Download</span>
                 <h3 id="dlTitle">Download Website</h3>
                 <p>Save Akari Hub to your device as a single file and open it any time in your browser.</p>
             </div>
             <div class="dl-chips"><span>Single HTML file</span><span>No install</span><span>Free</span></div>
-            <button id="dlGo" type="button" class="pl-buy dl-go" onclick="dlSite(this)"><span id="dlGoTxt">Download Akari Hub</span></button>
-            <p class="dl-note">The file is named <b>AkariHub.html</b>. Open it in Chrome, Edge or Safari. It needs an internet connection for fonts and live status.</p>
+            <button id="dlGo" type="button" class="pl-buy dl-go" onclick="dlSite(this)"><svg class="dl-go-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.500-4.500M12 15l4.500-4.500M5 20h14"/></svg><span id="dlGoTxt">Download Akari Hub</span><i class="dl-go-sh"></i></button>
+            <section class="dl-sec"><div class="dl-sec-h"><i></i><span>Download by file name</span><i></i></div>
+                <div class="dl-step"><b>01</b><span>Copy the file name</span></div>
+                <div class="dl-copy"><svg class="dl-cf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="dl-cn" id="dlBits" data-no-i18n aria-label="AkariHub.html">01000001</span><button type="button" class="dl-cb" id="dlCopyBtn" onclick="dlCopyName(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span><i class="dl-sh"></i></button></div>
+                <div class="dl-step"><b>02</b><span>Paste it and it downloads</span></div>
+                <form class="dl-find" id="dlFind" onsubmit="return dlFindGo(event)" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="dlFindIn" type="text" spellcheck="false" placeholder="Paste the file name here..." oninput="dlFindChk(this)" onpaste="setTimeout(()=>dlFindChk(document.getElementById('dlFindIn')),0)"><button type="button" class="dl-pb" id="dlPaste" onclick="dlPaste(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="3"/><path d="M9 5a3 3 0 0 1 6 0"/><path d="M10 12h4M10 16h4"/></svg><span>Paste</span></button><button type="submit" class="dl-fb"><span>Search</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="dl-sh"></i></button></form>
+                <p class="dl-fs" id="dlFindSt">Copy the file name, paste it above and it downloads by itself.</p>
+                </section>
+                <p class="dl-note">Open it in Chrome, Edge or Safari. Needs internet for fonts and live status.</p>
         </div>
     </div>
 
@@ -5405,14 +5427,14 @@ function fixIssue(e) {
                         <div id="fkReady">
                             <div class="fk-top"><div class="fk-ring"><div class="fk-gems"><i class="fk-gem"></i><span class="fk-link"><i></i></span><i class="fk-gem"></i></div><span>0/2</span></div>
                                 <div><h3>Ready</h3><p>Finish the tasks and use your key for 2 days.</p></div></div>
-                            <button type="button" class="fk-btn ready" onclick="fkStart()"><span class="os-fx"></span><span>Start</span></button>
+                            <button type="button" class="fk-btn ready" id="fkStartBtn2" onclick="fkStart()"><span class="os-fx"></span><span class="fk-st-t">Start</span><i class="fk-load" aria-hidden="true"><u></u></i></button>
                         </div>
                         <div id="fkTasks" hidden>
                             <div class="fk-top"><div class="fk-ring"><div class="fk-gems"><i class="fk-gem" id="fkG0"></i><span class="fk-link"><i id="fkArc"></i></span><i class="fk-gem" id="fkG1"></i></div><span id="fkCount">0/2</span></div>
                                 <div><h3>Finish tasks to get a key</h3><p>Open each task's link, then wait before confirming.</p></div></div>
-                            <div class="fk-task" id="fkTask0"><span class="fk-n">1</span><div class="fk-tinfo"><b>Subscribe</b><p id="fkSub0">Open the link, then wait 5 s</p><i class="fk-bar"><u id="fkBar0"></u></i></div>
+                            <div class="fk-task" id="fkTask0"><span class="fk-n">1</span><div class="fk-tinfo"><b><svg class="fk-yt" viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="17" class="fk-ytb"/><path d="M19.5 10v14l12-7z" class="fk-ytp" stroke-linejoin="round" stroke="#0a0a0a" stroke-width="2"/></svg><span>Subscribe</span></b><p id="fkSub0">Open the link, then wait 5 s</p><i class="fk-bar"><u id="fkBar0"></u></i></div>
                                 <div class="fk-tbtns"><button type="button" class="fk-mini white" id="fkOpen0" onclick="fkOpen(0)">Open link <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button><button type="button" class="fk-mini" id="fkConf0" onclick="fkConfirm(0)" disabled>Confirm</button></div></div>
-                            <div class="fk-task" id="fkTask1"><span class="fk-n">2</span><div class="fk-tinfo"><b>Like The Video</b><p id="fkSub1">Finish the previous task first</p><i class="fk-bar"><u id="fkBar1"></u></i></div>
+                            <div class="fk-task" id="fkTask1"><span class="fk-n">2</span><div class="fk-tinfo"><b><svg class="fk-yt fk-yl" viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="17" class="fk-ytb"/><path class="fk-ytp" d="M15 15.5h4.5v9H15zM21.5 15.5l3.2-6.2c1.9 0 2.9 1.3 2.5 3.1l-.6 2.6h5.4c1.3 0 2.2 1.200 1.900 2.400l-1.700 5.500c-.3.900-1.100 1.500-2 1.500h-8.700z"/></svg><span>Like The Video</span></b><p id="fkSub1">Finish the previous task first</p><i class="fk-bar"><u id="fkBar1"></u></i></div>
                                 <div class="fk-tbtns"><button type="button" class="fk-mini" id="fkOpen1" onclick="fkOpen(1)" disabled>Open link <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button><button type="button" class="fk-mini" id="fkConf1" onclick="fkConfirm(1)" disabled>Confirm</button></div></div>
                             <button type="button" id="fkClaim" class="fk-btn" onclick="fkClaim()" disabled><span class="os-fx"></span><span id="fkClaimTxt">2 more to go</span></button>
                         </div>
@@ -6720,6 +6742,26 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
             document.getElementById('universalModal').classList.add('open');
             document.getElementById('universalModal').scrollTop = 0;
         }
+        function dlCopyName(btn) {
+            const t = btn.querySelector('span');
+            const done = () => { t.textContent = 'Copied!'; btn.classList.add('done'); try { showNotify('DOWNLOAD', 'FILE NAME COPIED', true); } catch (er) {} setTimeout(() => { t.textContent = 'Copy'; btn.classList.remove('done'); }, 1800); };
+            try { if (typeof copyTextRobust === 'function') copyTextRobust('AkariHub.html', done); else navigator.clipboard.writeText('AkariHub.html').then(done); } catch (er) { done(); }
+        }
+        function dlFindChk(inp) {
+            const v = inp.value.trim().toLowerCase(), st = document.getElementById('dlFindSt'), f = document.getElementById('dlFind');
+            f.classList.remove('ok', 'bad');
+            if (!v) { st.textContent = 'Copy the file name, paste it above and it downloads by itself.'; return; }
+            if (v === 'akarihub.html') { f.classList.add('ok'); st.textContent = 'Found AkariHub.html - downloading...'; if (!inp._busy) { inp._busy = true; setTimeout(() => { dlSite(document.getElementById('dlGo')); setTimeout(() => { inp.value = ''; inp._busy = false; f.classList.remove('ok'); st.textContent = 'Downloaded! Check your downloads.'; }, 900); }, 700); } }
+            else if ('akarihub.html'.indexOf(v) === 0) { st.textContent = 'Keep typing...'; }
+            else { f.classList.add('bad'); st.textContent = 'File not found'; }
+        }
+        function dlFindGo(e) { e.preventDefault(); const i = document.getElementById('dlFindIn'); if (!i.value.trim()) { i.focus(); return false; } dlFindChk(i); return false; }
+        function dlPaste(btn) {
+            const inp = document.getElementById('dlFindIn'), t = btn.querySelector('span');
+            const put = (v) => { inp.value = (v || '').trim(); t.textContent = 'Pasted'; btn.classList.add('done'); setTimeout(() => { t.textContent = 'Paste'; btn.classList.remove('done'); }, 1400); dlFindChk(inp); };
+            const fail = () => { inp.focus(); const st = document.getElementById('dlFindSt'); if (st) st.textContent = 'Your browser blocked clipboard access - press Ctrl+V (or long-press) in the box.'; };
+            try { if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(put, fail); else fail(); } catch (er) { fail(); }
+        }
         function closeUniversal() { document.getElementById('universalModal').classList.remove('open'); }
         function copyUniversal(e, i, btn) {
             if (e) e.stopPropagation();
@@ -7661,7 +7703,19 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
             fkEl('freeKeyModal').classList.add('open');
         }
         function closeFreeKey() { fkEl('freeKeyModal').classList.remove('open'); }
-        function fkStart() { fkReset(); fkView('tasks'); fkRender(); }
+        function fkStart() {
+            const b = document.getElementById('fkStartBtn2'); if (!b) { fkReset(); fkView('tasks'); fkRender(); return; }
+            if (b.classList.contains('loading')) return;
+            const t = b.querySelector('.fk-st-t'), bar = b.querySelector('.fk-load u'), T0 = performance.now(), DUR = 3000;
+            b.classList.add('loading'); b.disabled = true;
+            (function step(now) {
+                const k = Math.min(1, ((now || performance.now()) - T0) / DUR), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                bar.style.width = (e * 100).toFixed(1) + '%'; t.textContent = 'Loading ' + Math.round(e * 100) + '%';
+                if (k < 1) { requestAnimationFrame(step); return; }
+                t.textContent = 'Ready!'; b.classList.add('fin');
+                setTimeout(() => { b.classList.remove('loading', 'fin'); b.disabled = false; bar.style.width = '0'; t.textContent = 'Start'; fkReset(); fkView('tasks'); fkRender(); }, 350);
+            })();
+        }
         function fkOpen(i) {
             const url = FK_TASKS[i]; if (url && url !== '#') window.open(url, '_blank', 'noopener');
             fkOpened[i] = true; fkRunning[i] = true; let left = FK_WAIT; const bar = fkEl('fkBar' + i);
@@ -10623,6 +10677,138 @@ html body #topNav .tn-brand .tb-wr{animation-delay:.4s}
 html body #topNav .tn-brand:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p),html body #topNav .tn-brand .tb-ch:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){font-family:'Cambria Math','STIX Two Math','Noto Sans Math','Segoe UI Symbol','Apple Symbols',serif !important;font-weight:400 !important;letter-spacing:.06em !important;font-size:25px !important;text-transform:none !important}
 html body #topNav .tn-brand .tb-sp{width:.45em}
 html body .ak-script{font-family:'Cambria Math','STIX Two Math','Noto Sans Math','Segoe UI Symbol','Apple Symbols',serif;font-weight:400;letter-spacing:.04em}
+html body #freeKeyModal .fk-task .fk-tinfo > b:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){display:flex !important;align-items:center;gap:10px;flex-wrap:nowrap}
+html body #freeKeyModal .fk-yt{flex:none;width:40px;height:28px;filter:drop-shadow(0 0 8px rgba(255,255,255,.35));transition:transform .3s}
+html body #freeKeyModal .fk-task:hover .fk-yt{transform:scale(1.1) rotate(-3deg)}
+html body #freeKeyModal .fk-ytb{fill:#fff}html body #freeKeyModal .fk-ytp{fill:#0a0a0a}
+html body #freeKeyModal .fk-task.done .fk-yt{opacity:.55}
+@media(max-width:560px){html body #freeKeyModal .fk-task:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){flex-wrap:wrap !important;row-gap:12px}html body #freeKeyModal .fk-task .fk-tinfo{flex:1 1 0;min-width:0}html body #freeKeyModal .fk-task .fk-tbtns:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){flex:1 1 100% !important;flex-direction:row !important;display:flex !important;gap:8px}html body #freeKeyModal .fk-task .fk-tbtns .fk-mini{flex:1}}
+html body #fkStartBtn2:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){position:relative;overflow:hidden}
+html body #fkStartBtn2 .fk-load{position:absolute;left:18px;right:18px;bottom:7px;height:5px;border-radius:999px;background:rgba(0,0,0,.15);opacity:0;transition:opacity .3s;pointer-events:none}
+html body #fkStartBtn2 .fk-load u{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#111,#555);box-shadow:0 0 8px rgba(0,0,0,.35);text-decoration:none}
+html body #fkStartBtn2.loading .fk-load{opacity:1}
+html body #fkStartBtn2.loading:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){opacity:1 !important;cursor:progress;padding-bottom:12px}
+html body #fkStartBtn2.loading .fk-st-t{transform:translateY(-4px);display:inline-block;letter-spacing:.12em}
+html body #fkStartBtn2 .fk-st-t{transition:transform .3s}
+html body #freeKeyModal .fk-yt .fk-ytb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){rx:17px;border-radius:999px}
+html body #freeKeyModal .fk-yt{width:44px;height:30px}
+html body #downloadModal .dl-ico:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){position:relative;width:104px !important;height:104px !important;border-radius:50% !important;display:grid;place-items:center;overflow:visible !important;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.16),rgba(255,255,255,.02) 70%) !important;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 50px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.3) !important;animation:dlFloat 4s ease-in-out infinite}
+@keyframes dlFloat{50%{transform:translateY(-5px)}}
+html body #downloadModal .dl-logo{width:78px;height:78px;overflow:visible;filter:drop-shadow(0 0 12px rgba(255,255,255,.5))}
+html body #downloadModal .dl-ring{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1;stroke-dasharray:2.5 4;transform-origin:24px 24px;animation:tbSpin 16s linear infinite}
+html body #downloadModal .dl-a{fill:url(#dlG)}html body #downloadModal .dl-w{fill:#fff;opacity:.8;animation:tbWing 3.2s ease-in-out infinite}
+html body #downloadModal .dl-bar{fill:#050505;stroke:#fff;stroke-width:1.1;stroke-linejoin:round}
+html body #downloadModal .dl-arrow:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){position:absolute;right:-6px;bottom:-4px;width:38px;height:38px;border-radius:50% !important;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#d6d6d6) !important;color:#0a0a0a;box-shadow:0 6px 18px rgba(255,255,255,.3);animation:hpInj 1.8s ease-in-out infinite}
+html body #downloadModal .dl-arrow svg{width:18px;height:18px}
+html body #topNav .tn-in:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p)::before{display:none !important;animation:none !important}
+html body .glow-line:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){display:none !important}
+html body #downloadModal .dl-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){position:relative;overflow:hidden;background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.14),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(255,255,255,.08),transparent 70%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),linear-gradient(180deg,#101010,#050505) !important}
+html body #downloadModal .dl-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p)::before{content:'';position:absolute;right:-60px;bottom:-70px;width:340px;height:340px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M2%2013%2015%2019%2012%2024%206%2041%207.5%2025Z%20M46%2013%2033%2019%2036%2024%2042%2041%2040.5%2025Z%20M24%202%2039%2045H32L24%2017%2016%2045H9Z%22%20fill%3D%22white%22/%3E%3C/svg%3E") center/contain no-repeat;opacity:.055;transform:rotate(-12deg);pointer-events:none;display:block !important;animation:dlWm 9s ease-in-out infinite}
+@keyframes dlWm{50%{transform:rotate(-8deg) translateY(-10px);opacity:.085}}
+html body #downloadModal .dl-card > *:not(.modal-close){position:relative;z-index:1}
+html body #downloadModal .dl-card > .modal-close{z-index:5}
+html body #downloadModal #dlTitle{background:linear-gradient(100deg,#fff 20%,#9c9c9c 45%,#fff 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:kbSweep 6s linear infinite;letter-spacing:.16em}
+html body #downloadModal #dlGo:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;height:62px;border:0 !important;border-radius:999px !important;background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#d6d6d6 100%) !important;color:#0a0a0a !important;box-shadow:0 12px 34px rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.6),inset 0 1px 0 #fff !important;transition:transform .3s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s}
+html body #downloadModal #dlGo:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 18px 44px rgba(255,255,255,.32),0 0 0 1px #fff,inset 0 1px 0 #fff !important}
+html body #downloadModal #dlGo:active{transform:scale(.97)}
+html body #downloadModal #dlGo #dlGoTxt{font:800 15px 'AkText','Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important}
+html body #downloadModal #dlGo .dl-go-i{width:20px;height:20px;flex:none;animation:hpInj 1.6s ease-in-out infinite}
+html body #downloadModal #dlGo .dl-go-sh{position:absolute;top:0;bottom:0;width:36%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg);animation:tnShine 3.6s ease-in-out infinite;pointer-events:none}
+html body #downloadModal .dl-copy{display:flex;align-items:center;gap:12px;margin:16px auto 4px;max-width:490px;padding:7px 7px 7px 20px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);position:relative;z-index:1}
+html body #downloadModal .dl-cf{width:20px;height:20px;flex:none;color:#fff}
+html body #downloadModal .dl-cn{flex:1;font:600 14px 'Fira Code',monospace;color:#fff;letter-spacing:.04em;text-align:left}
+html body #downloadModal .dl-cb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border:0 !important;border-radius:999px !important;cursor:pointer;font:700 12px 'AkText','Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0a0a0a !important;background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#d6d6d6 100%) !important;box-shadow:0 6px 18px rgba(255,255,255,.16),inset 0 1px 0 #fff !important;transition:transform .25s}
+html body #downloadModal .dl-cb svg{width:15px;height:15px}
+html body #downloadModal .dl-cb:hover{transform:translateY(-2px)}html body #downloadModal .dl-cb:active{transform:scale(.94)}
+html body #downloadModal .dl-cb.done{box-shadow:0 0 0 2px rgba(255,255,255,.5),0 8px 24px rgba(255,255,255,.35) !important}
+html body #downloadModal .dl-find{display:flex;align-items:center;gap:10px;margin:12px auto 0;max-width:490px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);position:relative;z-index:1;transition:box-shadow .3s}
+html body #downloadModal .dl-find:focus-within{box-shadow:inset 0 0 0 1.5px #fff,0 0 28px rgba(255,255,255,.2)}
+html body #downloadModal .dl-find.ok{box-shadow:inset 0 0 0 1.5px #fff,0 0 34px rgba(255,255,255,.35)}
+html body #downloadModal .dl-find.bad{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);animation:dlShake .35s}
+@keyframes dlShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+html body #downloadModal .dl-find svg{width:18px;height:18px;flex:none;color:#bdbdbd}
+html body #downloadModal .dl-find input:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){flex:1;min-width:0;background:transparent !important;border:0 !important;outline:0 !important;box-shadow:none !important;color:#fff;font:600 14px 'Fira Code',monospace;letter-spacing:.03em;padding:8px 0}
+html body #downloadModal .dl-find input::placeholder{color:#777}
+html body #downloadModal .dl-fb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){height:40px;padding:0 22px;border:0 !important;border-radius:999px !important;cursor:pointer;font:700 12px 'AkText','Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0a0a0a !important;background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#d6d6d6 100%) !important;box-shadow:inset 0 1px 0 #fff !important}
+html body #downloadModal .dl-fs{margin:10px 0 0;text-align:center;font-size:12px;color:#9a9a9a;position:relative;z-index:1}
+html body #downloadModal .dl-find:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n),html body #downloadModal .dl-copy:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){border-radius:999px !important;overflow:hidden}
+html body #downloadModal .dl-note{display:none}
+html body #downloadModal :is(.dl-cb,.dl-fb):not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;height:44px !important;padding:0 24px !important;font-weight:800 !important;letter-spacing:.12em !important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 8px 24px rgba(255,255,255,.28),inset 0 1px 0 #fff,inset 0 -3px 6px rgba(0,0,0,.12) !important;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s !important;animation:hpGlowB 3s ease-in-out infinite}
+html body #downloadModal :is(.dl-cb,.dl-fb) .dl-sh{position:absolute;top:0;bottom:0;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg);animation:tnShine 3.4s ease-in-out infinite;pointer-events:none}
+html body #downloadModal .dl-fb svg{width:15px;height:15px;transition:transform .3s}
+html body #downloadModal .dl-fb:hover svg{transform:translateX(4px)}
+html body #downloadModal :is(.dl-cb,.dl-fb):hover{transform:translateY(-3px) scale(1.05) !important;box-shadow:0 0 0 1px #fff,0 14px 34px rgba(255,255,255,.45),inset 0 1px 0 #fff !important}
+html body #downloadModal :is(.dl-cb,.dl-fb):active{transform:scale(.92) !important}
+html body #downloadModal .dl-cb.done{animation:none;box-shadow:0 0 0 2px #fff,0 0 36px rgba(255,255,255,.7) !important}
+html body #downloadModal .dl-cn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){font:700 15px 'Fira Code',monospace;letter-spacing:.14em;white-space:nowrap;background:linear-gradient(100deg,#777 0%,#fff 40%,#777 60%,#fff 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:kbSweep 3.2s linear infinite;filter:drop-shadow(0 0 6px rgba(255,255,255,.4))}
+html body #downloadModal .dl-cn b{font-weight:800;-webkit-text-fill-color:#fff;text-shadow:0 0 12px #fff;display:inline-block;transform:scale(1.35)}
+html body #downloadModal .dl-cf{animation:hpInj 2.2s ease-in-out infinite}
+@media(max-width:480px){html body #downloadModal .dl-cn{font-size:11px;letter-spacing:.08em}}
+html body #downloadModal .dl-sec:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){position:relative;z-index:1;margin:22px 0 0;padding:20px 22px 16px;border-radius:34px !important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 20px 50px rgba(0,0,0,.4)}
+html body #downloadModal .dl-sec-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+html body #downloadModal .dl-sec-h i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent)}
+html body #downloadModal .dl-sec-h span{font:800 11px 'AkText','Montserrat',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#fff;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html body #downloadModal .dl-step{display:flex;align-items:center;gap:10px;margin:12px auto 0;max-width:490px;font:600 12px 'AkText','Montserrat',sans-serif;color:#bdbdbd;letter-spacing:.04em}
+html body #downloadModal .dl-step b{width:26px;height:26px;border-radius:50% !important;display:grid;place-items:center;font:800 10px 'Fira Code',monospace;color:#0a0a0a;background:linear-gradient(180deg,#fff,#d6d6d6);box-shadow:0 0 14px rgba(255,255,255,.3)}
+html body #downloadModal .dl-sec .dl-copy,html body #downloadModal .dl-sec .dl-find{margin-top:8px}
+html body #downloadModal .dl-sec .dl-fs{margin-top:12px}
+html body #downloadModal .dl-sec-h span:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p),html body #downloadModal .dl-step b:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){border-radius:999px !important}
+html body #downloadModal .dl-step b:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){border-radius:50% !important}
+html body #downloadModal .dl-cn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){font-size:13px !important;letter-spacing:.07em !important;min-width:0;overflow:hidden;text-overflow:clip}
+html body #downloadModal .dl-sec .dl-copy{padding-left:16px}
+html body .hp-reviews{position:relative;margin:34px auto 0;max-width:1120px;padding:30px 32px 24px;border-radius:40px !important;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.015)) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 24px 60px rgba(0,0,0,.45) !important}
+html body .hp-reviews .rv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+html body .hp-reviews .rv-eyebrow{display:inline-block;font:800 11px 'AkText','Montserrat',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#fff;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html body .hp-reviews h2{margin:12px 0 0;font:300 34px/1.1 'AkText','Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(100deg,#fff 20%,#9c9c9c 45%,#fff 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:kbSweep 6s linear infinite}
+html body .hp-reviews .rv-score{display:flex;align-items:center;gap:12px;padding:10px 20px;border-radius:999px !important;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html body .hp-reviews .rv-score b{font:800 28px 'AkText','Montserrat',sans-serif;color:#fff}
+html body .hp-reviews .rv-score em{font-style:normal;font-size:12px;color:#aaa;letter-spacing:.06em}
+html body .hp-reviews .rv-stars{display:inline-flex;gap:3px}
+html body .hp-reviews .rv-stars i{display:block;width:16px;height:16px;color:#4a4a4a}html body .hp-reviews .rv-stars i.on{color:#fff;filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}
+html body .hp-reviews .rv-stars svg{width:100%;height:100%;fill:currentColor}
+html body .hp-reviews .rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:18px}
+html body .hp-reviews .rv-list:empty{display:none}
+html body .hp-reviews .rv-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){display:flex;gap:14px;padding:16px 18px;border-radius:30px !important;background:rgba(255,255,255,.04) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);animation:rvIn .5s both}
+@keyframes rvIn{from{opacity:0;transform:translateY(10px)}}
+html body .hp-reviews .rv-av:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){flex:none;width:42px;height:42px;border-radius:50% !important;display:grid;place-items:center;font:800 16px 'AkText','Montserrat',sans-serif;color:#0a0a0a;background:linear-gradient(180deg,#fff,#d6d6d6);box-shadow:0 0 16px rgba(255,255,255,.3)}
+html body .hp-reviews .rv-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body .hp-reviews .rv-top b{font-size:14px;color:#fff}
+html body .hp-reviews .rv-body p{margin:6px 0 0;font-size:14px;line-height:1.5;color:#cfcfcf;word-break:break-word}
+html body .hp-reviews .rv-body small{display:block;margin-top:6px;font-size:11px;color:#777}
+html body .hp-reviews .rv-form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px;border-radius:999px !important;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html body .hp-reviews .rv-pick{display:flex;gap:2px;padding:0 10px}
+html body .hp-reviews .rv-pick.shake{animation:dlShake .35s}
+html body .hp-reviews .rv-pick button:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){width:30px;height:30px;padding:4px;background:transparent !important;border:0 !important;box-shadow:none !important;color:#555;cursor:pointer;transition:transform .2s,color .2s}
+html body .hp-reviews .rv-pick button svg{width:100%;height:100%;fill:currentColor}
+html body .hp-reviews .rv-pick button.on{color:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
+html body .hp-reviews .rv-pick button:hover{transform:scale(1.2)}
+html body .hp-reviews .rv-form input:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){flex:1 1 160px;min-width:0;background:transparent !important;border:0 !important;outline:0 !important;box-shadow:none !important;color:#fff;font:500 14px 'AkText','Montserrat',sans-serif;padding:10px 6px}
+html body .hp-reviews .rv-form input#rvText{flex:3 1 240px}
+html body .hp-reviews .rv-send:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n){position:relative;overflow:hidden;display:inline-flex;align-items:center;height:44px;padding:0 26px;border:0 !important;border-radius:999px !important;cursor:pointer;font:800 12px 'AkText','Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0a0a0a !important;background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#d6d6d6 100%) !important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 8px 24px rgba(255,255,255,.25),inset 0 1px 0 #fff !important;transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+html body .hp-reviews .rv-send:hover{transform:translateY(-3px) scale(1.04)}html body .hp-reviews .rv-send:active{transform:scale(.94)}
+html body .hp-reviews .rv-sh{position:absolute;top:0;bottom:0;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg);animation:tnShine 3.4s ease-in-out infinite;pointer-events:none}
+html body .hp-reviews .rv-note{margin:14px 0 0;text-align:center;font-size:12px;color:#8a8a8a}
+@media(max-width:720px){html body .hp-reviews{padding:22px 16px;border-radius:30px !important}html body .hp-reviews h2{font-size:24px}html body .hp-reviews .rv-form{border-radius:32px !important;padding:12px}html body .hp-reviews .rv-send{width:100%;justify-content:center}}
+html body .hp-reviews:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t){border-radius:40px !important;overflow:hidden}
+html body .hp-reviews .rv-score:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t),html body .hp-reviews .rv-form:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t){border-radius:999px !important}
+html body .hp-reviews .rv-card:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t){border-radius:30px !important}
+html body .hp-reviews .rv-av:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t){border-radius:50% !important}
+@media(max-width:720px){html body .hp-reviews:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t){border-radius:30px !important}html body .hp-reviews .rv-form:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t){border-radius:32px !important}}
+#introFx .cp-rl{position:absolute;width:26px;height:26px;opacity:0;transition:opacity .25s}
+html body #introFx .cp-box.spin .cp-rl{opacity:1;animation:cpSpin 1s linear infinite;filter:drop-shadow(0 0 3px rgba(0,0,0,.25))}
+html body #introFx .cp-box.ok .cp-rl{opacity:0 !important;animation:none}
+html body #downloadModal .dl-pb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p){position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0 !important;border-radius:999px !important;cursor:pointer;font:800 12px 'AkText','Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff !important;background:rgba(255,255,255,.08) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important;transition:transform .25s,background .25s}
+html body #downloadModal .dl-pb svg{width:16px;height:16px;color:#fff}
+html body #downloadModal .dl-pb:hover{transform:translateY(-2px);background:rgba(255,255,255,.16) !important}html body #downloadModal .dl-pb:active{transform:scale(.93)}
+html body #downloadModal .dl-pb.done{background:rgba(255,255,255,.22) !important;box-shadow:inset 0 0 0 1.5px #fff,0 0 22px rgba(255,255,255,.4) !important}
+@media(max-width:480px){html body #downloadModal .dl-pb span{display:none}html body #downloadModal .dl-pb{padding:0 14px}}
+html body #downloadModal .dl-pb:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r){color:#0a0a0a !important;background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#d6d6d6 100%) !important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 8px 22px rgba(255,255,255,.22),inset 0 1px 0 #fff !important}
+html body #downloadModal .dl-pb svg{color:#0a0a0a}
+html body #downloadModal .dl-pb:hover:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r){background:linear-gradient(180deg,#fff,#e6e6e6) !important;box-shadow:0 0 0 1px #fff,0 12px 30px rgba(255,255,255,.4),inset 0 1px 0 #fff !important}
+html body #downloadModal .dl-pb.done:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r){background:linear-gradient(180deg,#fff,#dcdcdc) !important;box-shadow:0 0 0 2px #fff,0 0 30px rgba(255,255,255,.65) !important}
+html body #introFx .cp-txt small:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r){color:#4a4a4a !important}
+html body #introFx .cp-sh em:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r){color:#555 !important}
+html body #introFx .cp-box.ok .cp-rl:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r){opacity:0 !important;transition:none !important;animation:none !important}
 /* background canvas */
 #bgFx { position:fixed; inset:0; width:100vw; height:100vh; z-index:-1; pointer-events:none; display:block !important; }
 </style>
@@ -10821,5 +11007,38 @@ function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,nul
 function run(){try{fix(document.body)}catch(e){}}
 run();setTimeout(run,800);
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120)}).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
+<script>(function(){var el=document.getElementById('dlBits');if(!el)return;
+var src='AkariHub.html',b='';for(var i=0;i<src.length;i++)b+=src.charCodeAt(i).toString(2).padStart(8,'0');
+var bits=b.slice(0,28).split(''),hot=-1,tick=0;
+function draw(){var h='';for(var i=0;i<bits.length;i++){var c=bits[i];if(i%7===0&&i)h+=' ';h+=(i===hot?'<b>'+c+'</b>':c)}el.innerHTML=h}
+draw();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+setInterval(function(){var m=document.getElementById('downloadModal');if(!m||!m.classList.contains('open'))return;tick++;
+for(var k=0;k<2;k++){var i=Math.floor(Math.random()*bits.length);bits[i]=bits[i]==='0'?'1':'0';hot=i}
+if(tick%9===0){hot=-1}draw()},110);})();</script>
+<script>(function(){
+/* Add real reviews here: {name:'...', stars:5, text:'...'} */
+var AKARI_REVIEWS=[];
+var KEY='akariReviews',STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg>';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function stars(n){var h='';for(var i=1;i<=5;i++)h+='<i class="'+(i<=n?'on':'')+'">'+STAR+'</i>';return h}
+var val=0,list=document.getElementById('rvList');if(!list)return;
+function render(){var mine=load(),all=AKARI_REVIEWS.map(function(r){return{n:r.name,s:r.stars,t:r.text,m:0}}).concat(mine.map(function(r){return{n:r.n,s:r.s,t:r.t,m:1}}));
+list.innerHTML=all.map(function(r){return'<article class="rv-card"><div class="rv-av">'+esc((r.n||'?').charAt(0).toUpperCase())+'</div><div class="rv-body"><div class="rv-top"><b>'+esc(r.n)+'</b><span class="rv-stars">'+stars(r.s)+'</span></div><p>'+esc(r.t)+'</p>'+(r.m?'<small>Only visible on this device</small>':'')+'</div></article>'}).join('');
+var c=all.length,avg=c?all.reduce(function(a,r){return a+r.s},0)/c:0;
+document.getElementById('rvScore').querySelector('b').textContent=c?avg.toFixed(1):'-';
+document.getElementById('rvScoreStars').innerHTML=stars(Math.round(avg));
+document.getElementById('rvCount').textContent=c?c+(c===1?' review':' reviews'):'No reviews yet';
+document.getElementById('rvNote').style.display=c?'none':''}
+var pick=document.getElementById('rvPick');
+pick.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;val=+b.dataset.v;[].forEach.call(pick.children,function(x,i){x.classList.toggle('on',i<val);x.setAttribute('aria-checked',(i+1)===val?'true':'false')})});
+window.rvSubmit=function(e){e.preventDefault();var n=document.getElementById('rvName').value.trim(),t=document.getElementById('rvText').value.trim();
+if(!val){pick.classList.remove('shake');void pick.offsetWidth;pick.classList.add('shake');return false}
+if(!n||!t){(n?document.getElementById('rvText'):document.getElementById('rvName')).focus();return false}
+var a=load();a.push({n:n,s:val,t:t});save(a);document.getElementById('rvName').value='';document.getElementById('rvText').value='';val=0;[].forEach.call(pick.children,function(x){x.classList.remove('on')});render();
+try{showNotify('REVIEW','THANKS FOR YOUR REVIEW',true)}catch(er){}return false};
+render()})();</script>
 </body>
 </html>
