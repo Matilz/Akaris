@@ -4781,13 +4781,13 @@ html body #introFx .in-mark:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f
         <button type="button" data-t="productBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span>Shop</span></button>
     <button type="button" data-t="coinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.800" stroke-width="1.500"/><path d="M9.700 15.200 12 9l2.300 6.200M10.500 13.300h3"/></svg><span>Coin</span></button>
         <button type="button" data-t="siBtn" id="mbSign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span>Sign In</span></button>
-        <button type="button" data-t="backpackBtn" id="mbPack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="13" rx="5"/><path d="M9 8V6a3 3 0 016 0v2M9 14h6"/></svg><span>Pack</span></button>
+        <button type="button" data-t="backpackBtn" id="mbPack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="13" rx="5"/><path d="M9 8V6a3 3 0 016 0v2M9 14h6"/></svg><span>History</span></button>
     </nav>
     <script>
     (function(){var d=document.getElementById('mbDock');if(!d)return;var bs=[].slice.call(d.querySelectorAll('button')),pill=d.querySelector('.mb-pill');
     function mv(b){if(!b){pill.style.opacity=0;return;}pill.style.opacity=1;pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+b.offsetLeft+'px)';}
     bs.forEach(function(b){b.addEventListener('click',function(e){mv(b);if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}if(b.dataset.t==='__home'){setTimeout(function(){if(typeof goHome==='function')goHome()},120);}else{var t=document.getElementById(b.dataset.t);if(t)setTimeout(function(){t.click()},120);}setTimeout(function(){mv(null)},700);});});
-    function init(){var bk=document.getElementById('backpackBtn'),mp=document.getElementById('mbPack');function sync(){if(bk&&mp)mp.hidden=bk.classList.contains('bk-hide');}sync();if(bk)new MutationObserver(sync).observe(bk,{attributes:true,attributeFilter:['class']});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+    function init(){var bk=document.getElementById('backpackBtn'),mp=document.getElementById('mbPack');function sync(){if(bk&&mp)mp.hidden=false;}sync();if(bk)new MutationObserver(sync).observe(bk,{attributes:true,attributeFilter:['class']});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
     })();
     </script>
     <script>
@@ -5169,11 +5169,12 @@ function fixIssue(e) {
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
             <span>Product</span>
         </button>
-                <button id="coinBtn" type="button" class="theme-btn" onclick="openCoin(event)" aria-haspopup="dialog"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5.8" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.700 15.200 12 9l2.300 6.200M10.500 13.300h3"/></svg><span>Coin</span><em class="cn-chip" id="cnChip">0</em></button>
-                <button id="backpackBtn" type="button" class="theme-btn bk-hide" onclick="openBackpack(event)" aria-haspopup="dialog">
+                <button id="backpackBtn" type="button" class="theme-btn" onclick="openBackpack(event)" aria-haspopup="dialog">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 4h6a3 3 0 013 3v13H6V7a3 3 0 013-3zM9 4V3h6v1M9 13h6M9 17h6M6 10h12"/></svg>
             <span>History</span>
         </button>
+                <button id="coinBtn" type="button" class="theme-btn" onclick="openCoin(event)" aria-haspopup="dialog"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5.8" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.700 15.200 12 9l2.300 6.200M10.500 13.300h3"/></svg><span>Coin</span><em class="cn-chip" id="cnChip">0</em></button>
+                
                 </div>
 
             </div>
@@ -5353,6 +5354,36 @@ function fixIssue(e) {
         </div>
     </div>
 
+        <div id="signModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="siTitle" onclick="if(event.target===this)closeSign()">
+        <div class="dc-card cn-card si-card">
+            <button type="button" class="modal-close" onclick="closeSign()" aria-label="Close">&times;</button>
+            <div class="dc-hero">
+                <span class="cn-coin"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="siG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#ececec"/><stop offset="1" stop-color="#b9b9b9"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#siG)"/><circle cx="32" cy="32" r="22" fill="none" stroke="#0a0a0a" stroke-opacity=".55" stroke-width="1.6"/><circle cx="32" cy="26" r="6.500" stroke="#0a0a0a" stroke-width="3.200"/><path d="M20 45c0-6.500 5-10 12-10s12 3.500 12 10" stroke="#0a0a0a" stroke-width="3.200" stroke-linecap="round"/></svg></span>
+                <span class="dc-eye">Account</span>
+                <h3 id="siTitle">Sign In</h3>
+                <p id="siSub">Sign in first, then buy keys with your Coin.</p>
+            </div>
+            <div class="dc-sec si-top"><div class="si-ban" id="siBan"><i class="si-bd"></i><i class="si-bw"></i><span class="si-ab" id="siBanAv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 4.500l3.500 3a8 8 0 018 0l3.500-3V13a7.500 7.500 0 01-15 0z"/><circle cx="9" cy="12.500" r="1.100" fill="currentColor" stroke="none"/><circle cx="15" cy="12.500" r="1.100" fill="currentColor" stroke="none"/><path d="M11 15.500h2M12 15.500v1.200M3 14l3 .5M21 14l-3 .5"/></svg></span><span class="si-bt"><em id="siBanHi">Welcome to Akari</em><b id="siBanName">Your name</b></span><i class="si-tw t1"></i><i class="si-tw t2"></i><i class="si-tw t3"></i></div></div>
+            <div class="dc-sec" id="siOut">
+                
+                <div class="si-tabs" id="siTabs"><button type="button" class="on" data-m="in" onclick="siMode('in')">Sign In</button><button type="button" data-m="up" onclick="siMode('up')">Create account</button><i></i></div>
+                <form class="si-form" id="siForm" onsubmit="siSubmit(event)" autocomplete="off">
+                    <span class="cn-in"><i class="cn-bd"></i><i class="cn-sw"></i><b class="cn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg></b><input id="siUser" type="text" placeholder="Username" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="32"><i class="cn-tw t1"></i><i class="cn-tw t2"></i><i class="cn-tw t3"></i><i class="cn-tw t4"></i><i class="cn-tw t5"></i></span>
+                    <div class="si-pick" id="siPick" hidden><p>Pick your buddy</p><div class="si-ans"><button type="button" class="si-an on" data-a="cat" title="cat" onclick="siPickA('cat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 4.500l3.500 3a8 8 0 018 0l3.500-3V13a7.500 7.500 0 01-15 0z"/><circle cx="9" cy="12.500" r="1.100" fill="currentColor" stroke="none"/><circle cx="15" cy="12.500" r="1.100" fill="currentColor" stroke="none"/><path d="M11 15.500h2M12 15.500v1.200M3 14l3 .5M21 14l-3 .5"/></svg></button><button type="button" class="si-an" data-a="fox" title="fox" onclick="siPickA('fox')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4l5 4.500h8L21 4l-1 9-6.500 7h-3L4 13z"/><circle cx="9" cy="12.500" r="1.100" fill="currentColor" stroke="none"/><circle cx="15" cy="12.500" r="1.100" fill="currentColor" stroke="none"/><path d="M10.500 17h3"/></svg></button><button type="button" class="si-an" data-a="rabbit" title="rabbit" onclick="siPickA('rabbit')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 3c-2 .5-2 6 .2 8.500M15.500 3c2 .5 2 6-.2 8.500"/><circle cx="12" cy="15" r="6"/><circle cx="9.500" cy="14.500" r="1" fill="currentColor" stroke="none"/><circle cx="14.500" cy="14.500" r="1" fill="currentColor" stroke="none"/><path d="M11 17.500h2"/></svg></button><button type="button" class="si-an" data-a="panda" title="panda" onclick="siPickA('panda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.500"/><circle cx="6" cy="6.500" r="2.600" fill="currentColor"/><circle cx="18" cy="6.500" r="2.600" fill="currentColor"/><ellipse cx="9" cy="12" rx="1.700" ry="2.200" fill="currentColor"/><ellipse cx="15" cy="12" rx="1.700" ry="2.200" fill="currentColor"/><path d="M11 16.500h2"/></svg></button><button type="button" class="si-an" data-a="owl" title="owl" onclick="siPickA('owl')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.500l3.500 2.500h7L19 4.500V14a7 7 0 01-14 0z"/><circle cx="9" cy="11.500" r="2.400"/><circle cx="15" cy="11.500" r="2.400"/><circle cx="9" cy="11.500" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="11.500" r=".8" fill="currentColor" stroke="none"/><path d="M11.200 15l.8 1.600.8-1.600z"/></svg></button><button type="button" class="si-an" data-a="bear" title="bear" onclick="siPickA('bear')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.500"/><circle cx="6.500" cy="6.500" r="2.300"/><circle cx="17.500" cy="6.500" r="2.300"/><ellipse cx="12" cy="15.500" rx="3" ry="2.300"/><circle cx="9" cy="11.500" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="11.500" r="1" fill="currentColor" stroke="none"/><path d="M11 14.800h2"/></svg></button><button type="button" class="si-an" data-a="penguin" title="penguin" onclick="siPickA('penguin')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.500 0-5.500 3-5.500 7v4.500c0 3.500 2.500 6 5.500 6s5.500-2.500 5.500-6V10c0-4-2-7-5.500-7z"/><path d="M8.500 11c0 4 1.500 7 3.500 7s3.500-3 3.500-7c-1 1-2 1.500-3.500 1.500S9.500 12 8.500 11z"/><circle cx="10" cy="8.500" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="8.500" r=".9" fill="currentColor" stroke="none"/><path d="M11 10.200l1 .9 1-.9z"/></svg></button><button type="button" class="si-an" data-a="frog" title="frog" onclick="siPickA('frog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.500" cy="7.500" r="3"/><circle cx="16.500" cy="7.500" r="3"/><path d="M4.500 8.500C3 10 3 13 5 15.500c2 2.500 5 3.500 7 3.500s5-1 7-3.500c2-2.500 2-5.500.5-7"/><circle cx="7.500" cy="7.500" r=".9" fill="currentColor" stroke="none"/><circle cx="16.500" cy="7.500" r=".9" fill="currentColor" stroke="none"/><path d="M8 15c2.500 1.800 5.500 1.800 8 0"/></svg></button></div></div>
+                    <span class="cn-in"><i class="cn-bd"></i><i class="cn-sw"></i><b class="cn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b><input id="siPass" type="password" placeholder="Password" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="32"><i class="cn-tw t1"></i><i class="cn-tw t2"></i><i class="cn-tw t3"></i><i class="cn-tw t4"></i><i class="cn-tw t5"></i></span>
+                    <span class="cn-in" id="siPass2Wrap" hidden><i class="cn-bd"></i><i class="cn-sw"></i><b class="cn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b><input id="siPass2" type="password" placeholder="Repeat password" spellcheck="false" autocomplete="off" maxlength="32"><i class="cn-tw t1"></i><i class="cn-tw t2"></i><i class="cn-tw t3"></i><i class="cn-tw t4"></i><i class="cn-tw t5"></i></span>
+                    <p class="si-err" id="siErr" hidden></p>
+                    <button type="submit" class="av-btn" id="siGo"><span class="av-t" id="siGoT">Sign In</span><span class="av-vi" aria-hidden="true"><span class="av-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-15.500 6.200M3 12a9 9 0 0115.500-6.200"/><path d="M19.500 2.500v4h-4M4.500 21.500v-4h4"/></svg></span><span class="av-tx"><b>Verifying Akari...</b><em id="siVm">Please wait 3 s</em></span></span><i class="av-bar"><u></u></i></button>
+                </form>
+                <p class="si-note">Your account is saved only in this browser. The password is stored as a salted hash, never as plain text.</p>
+            </div>
+            <div class="dc-sec" id="siIn" hidden>
+                <div class="si-me"><span class="si-av" id="siAv">A</span><span><b id="siName">name</b><em>Signed in</em></span></div>
+                <div class="si-bal"><span>Coin balance</span><b id="siBal">0</b></div>
+                <div class="si-row"><button type="button" class="cn-btn" onclick="closeSign();openProduct()">Open Shop</button><button type="button" class="cn-btn ghost" onclick="closeSign();openCoin()">Get Coin</button><button type="button" class="cn-btn ghost" onclick="siOut()">Sign Out</button></div>
+            </div>
+        </div>
+    </div>
     <div id="backpackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="History" onclick="if(event.target===this)closeBackpack()">
         <div class="themed modal-card bk-page" style="max-width:1100px;padding:34px"><button type="button" class="modal-close" onclick="closeBackpack()" aria-label="Close">&times;</button><i class="bkp-sp s1"></i><i class="bkp-sp s2"></i><i class="bkp-sp s3"></i><i class="bkp-sp s4"></i><i class="bkp-sp s5"></i><div class="bkp-head"><span class="bkp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg></span><span><h2 class="bkp-title">History</h2><p class="bkp-eye">HISTORY LIST</p></span></div><div class="bkp-tabs" id="bkTabs"><button type="button" class="on" data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Purchase history</button><button type="button" data-v="keys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>My keys</button></div><div class="bkp-stats"><div class="bkp-stat"><b id="bkStTotal">0</b><span>Total purchases</span></div><div class="bkp-stat"><b id="bkStLive">0</b><span>Active keys</span></div></div><div id="bkTable" class="bkp-table"></div><div id="bkList" class="bk-list" hidden></div>
         </div>
@@ -5394,7 +5425,7 @@ function fixIssue(e) {
                                 <button type="button" class="rd-paste rd-mine" id="osMine" onclick="osUseMine()" hidden title="Use the key you just bought"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>My key</button><button type="button" class="rd-paste" onclick="osPaste()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h2"/></svg>Paste</button>
                                 <i class="rd-scan"></i><i class="cn-tw t1"></i><i class="cn-tw t2"></i><i class="cn-tw t3"></i><i class="cn-tw t4"></i><i class="cn-tw t5"></i>
                             </div>
-                            <button type="button" id="osRedeemGo" class="av-btn os-go" onclick="osRedeem()"><span class="av-t" id="osRedeemTxt">Redeem Key</span><span class="av-vi" aria-hidden="true"><span class="av-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.200 8.300-7 10-3.800-1.700-7-5-7-10V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg></span><span class="av-tx"><b id="osVstep">Verifying Akari...</b><em id="osVpct">Please wait 3 s</em></span></span><i class="av-bar"><u></u></i></button>
+                            <button type="button" id="osRedeemGo" class="av-btn os-go" onclick="osRedeem()"><span class="av-t" id="osRedeemTxt">Redeem Key</span><span class="av-vi" aria-hidden="true"><span class="av-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-15.500 6.200M3 12a9 9 0 0115.500-6.200"/><path d="M19.500 2.500v4h-4M4.500 21.500v-4h4"/></svg></span><span class="av-tx"><b id="osVstep">Verifying Akari...</b><em id="osVpct">Please wait 3 s</em></span></span><i class="av-bar"><u></u></i></button>
                             <button type="button" class="os-link" onclick="closeOurScript();document.getElementById('productBtn').click()">No key yet? Get one in Product →</button>
                         </div>
                         <div class="os-win os-prem" id="osWinP" hidden>
@@ -5503,7 +5534,7 @@ function fixIssue(e) {
                         <div id="fkReady">
                             <div class="fk-top"><div class="fk-ring"><div class="fk-gems"><i class="fk-gem"></i><span class="fk-link"><i></i></span><i class="fk-gem"></i></div><span>0/2</span></div>
                                 <div><h3>Ready</h3><p>Finish the tasks and use your key for 2 days.</p></div></div>
-                            <button type="button" class="fk-btn ready" id="fkStartBtn2" onclick="fkStart()"><span class="os-fx"></span><span class="fk-st-t">Start</span><span class="fkb-vi" aria-hidden="true"><span class="fkb-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.200 8.300-7 10-3.800-1.700-7-5-7-10V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg></span><span class="fkb-tx"><b id="fkbT">Verifying...</b><em id="fkbM">Please wait a moment</em></span></span><i class="fk-load" aria-hidden="true"><u></u></i></button>
+                            <button type="button" class="av-btn" id="fkStartBtn2" onclick="fkStart()"><span class="av-t fk-st-t">Start</span><span class="av-vi" aria-hidden="true"><span class="av-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-15.500 6.200M3 12a9 9 0 0115.500-6.200"/><path d="M19.500 2.500v4h-4M4.500 21.500v-4h4"/></svg></span><span class="av-tx"><b id="fkbT">Verifying Akari...</b><em id="fkbM">Please wait 3 s</em></span></span><i class="av-bar"><u></u></i></button>
                         </div>
                         <div id="fkTasks" hidden>
                             <div class="fk-top"><div class="fk-ring"><div class="fk-gems"><i class="fk-gem" id="fkG0"></i><span class="fk-link"><i id="fkArc"></i></span><i class="fk-gem" id="fkG1"></i></div><span id="fkCount">0/2</span></div>
@@ -6773,7 +6804,7 @@ loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/97c3f6db55a2cf
             btn.onclick = (ev) => copyUniversal(ev, i, btn);
             foot.appendChild(btn); term.appendChild(foot);
 
-            const lc = ban.querySelector('.nx-lines'); const setLines = () => { lc.textContent = (pre.dataset.lines || '1') + ' LINES'; }; setLines();
+            const lc = ban.querySelector('.nx-lines'); const setLines = () => { lc.textContent = (pre.dataset.lines || '1') + ((pre.dataset.lines || '1') === '1' ? ' LINE' : ' LINES'); }; setLines();
             pre.addEventListener('uni-lines', setLines);
             list.appendChild(back); list.appendChild(ban); list.appendChild(term);
         }
@@ -6864,6 +6895,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
 
 
         /* Product data: edit these lists to change what the Product window shows (stock 0 = Out of stock) */
+        const PD_SPECIAL = 12;   /* special discount: applied automatically, no code to type */
         const PD_AUTOCODE = '';   /* pre-filled and applied when the page opens; set to '' to start empty */
         const PD_CODES = {};   /* discount codes: code (UPPERCASE) -> percent off */
         const PRODUCT_CATEGORIES = [
@@ -7049,7 +7081,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
             const grid = document.getElementById('productGrid');
             const qty = keep ? Math.min(pdMax(it), parseInt(grid.dataset.qty, 10) || 1) : 1;
             const auto = Object.prototype.hasOwnProperty.call(PD_CODES, PD_AUTOCODE) ? PD_AUTOCODE : '';
-            const disc = 0;
+            const disc = PD_SPECIAL;
             const code = keep ? (grid.dataset.code || '') : auto;
             const out = it.stock <= 0;
             pdHead(true, c.name, 'showProductItems(' + ci + ')');
@@ -7081,6 +7113,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
                 + '<button type="button" onclick="pdQty(1,' + ci + ',' + i + ')" aria-label="Increase">+</button></div></div>'
                 + '</div>'
                                 + '<div class="pd-hint">' + (it.days ? 'Each extra quantity adds ' + it.duration + ' to your key (same key, no extra keys) &middot; ' : '') + 'Up to ' + pdMax(it) + ' per order &middot; ' + it.stock + ' in stock</div>'
+                + '<div class="pd-dsc"><span class="pd-dsc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200z"/></svg></span><span class="pd-dsc-t"><b>Special discount</b><em>Applied automatically</em></span><span class="pd-dsc-p">-' + PD_SPECIAL + '%</span></div>'
                 + '<div class="pd-totalrow"><span>Total</span><b id="pdTotal"></b></div>'
                 + '<button id="pdBuyBtn" type="button" class="pd-buy pd-buy-wide' + '' + '" ' + (out ? 'disabled>Out of stock' : 'onclick="startPurchase(' + ci + ',' + i + ')"><span class="pd-buy-txt">' + (siMe() ? 'Buy now' : 'Sign In First') + '</span>') + '</button>'
                 + '</div></div>';
@@ -7105,8 +7138,8 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
         }
         function pdTotal(ci, i) {
             const it = PRODUCT_CATEGORIES[ci].items[i], grid = document.getElementById('productGrid');
-            const qty = parseInt(grid.dataset.qty, 10) || 1, disc = 0;
-            const full = it.price * qty, total = full;
+            const qty = parseInt(grid.dataset.qty, 10) || 1, disc = PD_SPECIAL;
+            const full = it.price * qty, total = Math.ceil(full * (1 - disc / 100));
             const box = document.getElementById('pdTotal');
             box.innerHTML = (disc ? '<s>' + pdFmt(full) + '</s> ' : '') + '<span class="pd-tn">' + pdFmt(total) + '</span>';
             pdTween(box.querySelector('.pd-tn'), pdLastTotal, total, pdFmt, 650); pdLastTotal = total;
@@ -7187,19 +7220,38 @@ const __spd = showProductDetail;
         document.addEventListener('DOMContentLoaded', function () { try { coinRender(); } catch (e) {} });
         function openCoin(e) { if (e && e.stopPropagation) e.stopPropagation(); const m = document.getElementById('coinModal'); cnWasLocked = coinCdEnd() > Date.now(); coinRender(); m.classList.add('open'); m.scrollTop = 0; }
         function closeCoin() { const m = document.getElementById('coinModal'); if (m) m.classList.remove('open'); }
+        /* the Coin link is never shown: it turns into 0 and 1 the moment it is typed or pasted */
+        let cnReal = '', cnPrev = 0;
+        function cnBits(t) { let o = ''; for (let i = 0; i < t.length; i++) o += ((t.charCodeAt(i) * 7 + i * 3 + (t.length & 3)) >> 1) & 1; return o; }
+        function cnSet(t) {
+            const inp = document.getElementById('cnInput'); if (!inp) return;
+            cnReal = t; inp.value = cnBits(t); cnPrev = inp.value.length;
+            const w = inp.closest('.cn-in'); if (w) { w.classList.toggle('fill', t.length > 0); if (t.length) { w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); } }
+        }
+        document.addEventListener('input', function (e) {
+            const inp = e.target; if (!inp || inp.id !== 'cnInput') return;
+            const v = inp.value;
+            if (v.length < cnPrev) cnReal = v.length ? cnReal.slice(0, v.length) : '';
+            else cnReal += v.slice(cnPrev).replace(/[01]{0}/, '');
+            cnSet(cnReal); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (x) {}
+        });
+        document.addEventListener('paste', function (e) {
+            const inp = e.target; if (!inp || inp.id !== 'cnInput') return;
+            e.preventDefault(); const t = ((e.clipboardData || window.clipboardData).getData('text') || '').trim(); cnSet(t);
+        });
         function coinPaste() {
             const inp = document.getElementById('cnInput');
-            try { navigator.clipboard.readText().then(function (t) { inp.value = t; inp.focus(); }).catch(function () { showNotify('COIN', 'PRESS CTRL+V TO PASTE', false); inp.focus(); }); } catch (x) { showNotify('COIN', 'PRESS CTRL+V TO PASTE', false); inp.focus(); }
+            try { navigator.clipboard.readText().then(function (t) { cnSet((t || '').trim()); inp.focus(); }).catch(function () { showNotify('COIN', 'PRESS CTRL+V TO PASTE', false); inp.focus(); }); } catch (x) { showNotify('COIN', 'PRESS CTRL+V TO PASTE', false); inp.focus(); }
         }
         function coinRedeem(e) {
             if (e) e.preventDefault();
             const left = coinCdEnd() - Date.now();
             if (left > 0) { showNotify('COIN COOLDOWN', 'WAIT ' + coinMMSS(left) + ' BEFORE USING THE LINK AGAIN', false); return; }
-            const inp = document.getElementById('cnInput'), v = coinNorm(inp.value);
+            const inp = document.getElementById('cnInput'), v = coinNorm(cnReal);
             if (!v) { showNotify('COIN', 'PLEASE PASTE YOUR COIN LINK', false); return; }
             if (sha256(v) !== COIN_LINK_SHA) { showNotify('COIN', 'THIS COIN LINK IS NOT VALID', false); return; }
             cset('akariCoinCd', Date.now() + COIN_CD);
-            coinLog('Coin link', COIN_LINK_VALUE); coinSet(coinGet() + COIN_LINK_VALUE); coinRender(true); inp.value = '';
+            coinLog('Coin link', COIN_LINK_VALUE); coinSet(coinGet() + COIN_LINK_VALUE); coinRender(true); cnSet('');
             cnWasLocked = true; coinCdUpdate(); if (!cnTick) cnTick = setInterval(coinCdUpdate, 250);
             const cp = document.getElementById('cnCd'); if (cp) { cp.classList.remove('slam'); void cp.offsetWidth; cp.classList.add('slam'); try { cp.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {} }
             const c = document.querySelector('#coinModal .cn-coin'); if (c) { c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); }
@@ -7236,14 +7288,15 @@ const __spd = showProductDetail;
         function siUsers() { try { return JSON.parse(aget('akariUsers') || '{}') || {}; } catch (e) { return {}; } }
         function siMe() { const n = aget('akariUser'); return n && siUsers()[n] ? n : ''; }
         function siHash(salt, pw) { return sha256(salt + '|' + pw + '|akari'); }
-        let siM = 'in', siBusy = false;
+        let siM = 'in', siBusy = false, siBack = false;
         function siBuyLabel() {
             const t = document.querySelector('#pdBuyBtn .pd-buy-txt');
             if (t && document.getElementById('pdBuyBtn') && !document.getElementById('pdBuyBtn').disabled) t.textContent = siMe() ? 'Buy now' : 'Sign In First';
         }
         function siNav() {
             const me = siMe(), b = document.getElementById('siBtn');
-            if (b) { b.classList.toggle('on', !!me); b.title = me ? 'Signed in as ' + me : 'Sign In'; }
+            if (b) { b.classList.toggle('on', !!me); b.title = me ? 'Signed in as ' + me : 'Sign In'; b.dataset.name = me || ''; if (!b.dataset.ic) b.dataset.ic = b.querySelector('svg') ? b.querySelector('svg').outerHTML : ''; { const sv = b.querySelector('svg'); if (sv) sv.outerHTML = me ? SI_AN[siAvOf(me)] : b.dataset.ic; } let nm = b.querySelector('.si-nm'); if (!nm) { nm = document.createElement('span'); nm.className = 'si-nm'; b.appendChild(nm); } nm.textContent = me; }
+            const rn = document.getElementById('rvName'); if (rn && me && !rn.value) rn.value = me;
             const m = document.querySelector('#mbSign span'); if (m) m.textContent = me ? 'Me' : 'Sign In';
             siBuyLabel();
         }
@@ -7252,12 +7305,33 @@ const __spd = showProductDetail;
             document.getElementById('siOut').hidden = !!me; document.getElementById('siIn').hidden = !me;
             document.getElementById('siTitle').textContent = me ? 'Your account' : 'Sign In';
             document.getElementById('siSub').textContent = me ? 'You can buy keys with your Coin.' : 'Sign in first, then buy keys with your Coin.';
-            if (me) { document.getElementById('siName').textContent = me; document.getElementById('siAv').textContent = me.charAt(0).toUpperCase(); document.getElementById('siBal').textContent = coinGet(); }
+            if (!me) siLive();
+            if (me) { document.getElementById('siName').textContent = me; document.getElementById('siAv').innerHTML = SI_AN[siAvOf(me)]; document.getElementById('siBanAv').innerHTML = SI_AN[siAvOf(me)]; document.getElementById('siBanName').textContent = me; document.getElementById('siBanHi').textContent = 'Signed in'; document.getElementById('siBal').textContent = coinGet(); }
         }
+
+        const SI_AN = {"cat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.500 4.500l3.500 3a8 8 0 018 0l3.500-3V13a7.500 7.500 0 01-15 0z\"/><circle cx=\"9\" cy=\"12.500\" r=\"1.100\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"12.500\" r=\"1.100\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11 15.500h2M12 15.500v1.200M3 14l3 .5M21 14l-3 .5\"/></svg>", "fox": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4l5 4.500h8L21 4l-1 9-6.500 7h-3L4 13z\"/><circle cx=\"9\" cy=\"12.500\" r=\"1.100\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"12.500\" r=\"1.100\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M10.500 17h3\"/></svg>", "rabbit": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.500 3c-2 .5-2 6 .2 8.500M15.500 3c2 .5 2 6-.2 8.500\"/><circle cx=\"12\" cy=\"15\" r=\"6\"/><circle cx=\"9.500\" cy=\"14.500\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.500\" cy=\"14.500\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11 17.500h2\"/></svg>", "panda": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"13\" r=\"7.500\"/><circle cx=\"6\" cy=\"6.500\" r=\"2.600\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"6.500\" r=\"2.600\" fill=\"currentColor\"/><ellipse cx=\"9\" cy=\"12\" rx=\"1.700\" ry=\"2.200\" fill=\"currentColor\"/><ellipse cx=\"15\" cy=\"12\" rx=\"1.700\" ry=\"2.200\" fill=\"currentColor\"/><path d=\"M11 16.500h2\"/></svg>", "owl": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4.500l3.500 2.500h7L19 4.500V14a7 7 0 01-14 0z\"/><circle cx=\"9\" cy=\"11.500\" r=\"2.400\"/><circle cx=\"15\" cy=\"11.500\" r=\"2.400\"/><circle cx=\"9\" cy=\"11.500\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"11.500\" r=\".8\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11.200 15l.8 1.600.8-1.600z\"/></svg>", "bear": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"13\" r=\"7.500\"/><circle cx=\"6.500\" cy=\"6.500\" r=\"2.300\"/><circle cx=\"17.500\" cy=\"6.500\" r=\"2.300\"/><ellipse cx=\"12\" cy=\"15.500\" rx=\"3\" ry=\"2.300\"/><circle cx=\"9\" cy=\"11.500\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"11.500\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11 14.800h2\"/></svg>", "penguin": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3c-3.500 0-5.500 3-5.500 7v4.500c0 3.500 2.500 6 5.500 6s5.500-2.500 5.500-6V10c0-4-2-7-5.500-7z\"/><path d=\"M8.500 11c0 4 1.500 7 3.500 7s3.500-3 3.500-7c-1 1-2 1.500-3.500 1.500S9.500 12 8.500 11z\"/><circle cx=\"10\" cy=\"8.500\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14\" cy=\"8.500\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11 10.200l1 .9 1-.9z\"/></svg>", "frog": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"7.500\" cy=\"7.500\" r=\"3\"/><circle cx=\"16.500\" cy=\"7.500\" r=\"3\"/><path d=\"M4.500 8.500C3 10 3 13 5 15.500c2 2.500 5 3.500 7 3.500s5-1 7-3.500c2-2.500 2-5.500.5-7\"/><circle cx=\"7.500\" cy=\"7.500\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.500\" cy=\"7.500\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8 15c2.500 1.800 5.500 1.800 8 0\"/></svg>"};
+        let siSel = 'cat';
+        function siAvOf(n) { const u = siUsers()[n]; return (u && u.av && SI_AN[u.av]) ? u.av : 'cat'; }
+        function siPickA(k) {
+            siSel = k; document.querySelectorAll('#siPick .si-an').forEach(function (b) { b.classList.toggle('on', b.dataset.a === k); });
+            siLive();
+            const ban = document.getElementById('siBan'); ban.classList.remove('pop'); void ban.offsetWidth; ban.classList.add('pop');
+        }
+        function siLive() {
+            const inp = document.getElementById('siUser'); if (!inp) return;
+            const v = inp.value.trim(), up = siM === 'up', ex = siUsers()[Object.keys(siUsers()).find(function (x) { return x.toLowerCase() === v.toLowerCase(); }) || ''];
+            const pk = document.getElementById('siPick'), show = up && v.length >= 3;
+            if (pk.hidden === show) { pk.hidden = !show; if (show) { pk.classList.remove('rise'); void pk.offsetWidth; pk.classList.add('rise'); } }
+            const av = up ? siSel : (ex && ex.av ? ex.av : 'cat');
+            document.getElementById('siBanAv').innerHTML = SI_AN[SI_AN[av] ? av : 'cat'];
+            document.getElementById('siBanName').textContent = v || 'Your name';
+            document.getElementById('siBanHi').textContent = !v ? 'Welcome to Akari' : (up ? 'Nice to meet you' : (ex ? 'Welcome back' : 'Welcome'));
+        }
+        document.addEventListener('input', function (e) { if (e.target && e.target.id === 'siUser') siLive(); });
         function siMode(m) {
             if (siBusy) return; siM = m;
             document.querySelectorAll('#siTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === m); });
-            document.getElementById('siTabs').dataset.m = m;
+            document.getElementById('siTabs').dataset.m = m; siLive();
             document.getElementById('siPass2Wrap').hidden = m !== 'up';
             document.getElementById('siGoT').textContent = m === 'up' ? 'Create account' : 'Sign In';
             siErr('');
@@ -7287,23 +7361,23 @@ const __spd = showProductDetail;
                 let name = key;
                 if (siM === 'up') {
                     const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
-                    users[u] = { salt: salt, hash: siHash(salt, p), t: Date.now() }; aset('akariUsers', JSON.stringify(users)); name = u;
+                    users[u] = { salt: salt, hash: siHash(salt, p), t: Date.now(), av: siSel }; aset('akariUsers', JSON.stringify(users)); name = u;
                 } else if (siHash(users[key].salt, p) !== users[key].hash) { siErr('Wrong password'); return; }
                 aset('akariUser', name);
                 document.getElementById('siPass').value = ''; document.getElementById('siPass2').value = '';
-                siNav(); siView(); showNotify('ACCOUNT', siM === 'up' ? 'ACCOUNT CREATED - WELCOME ' + name.toUpperCase() : 'SIGNED IN AS ' + name.toUpperCase(), true);
+                siNav(); siView(); if (siBack) { siBack = false; setTimeout(function () { closeSign(); openProduct(); }, 900); } showNotify('ACCOUNT', siM === 'up' ? 'ACCOUNT CREATED - WELCOME ' + name.toUpperCase() : 'SIGNED IN AS ' + name.toUpperCase(), true);
             }, 3000);
         }
         document.addEventListener('DOMContentLoaded', siNav); siNav();
         function pdCost(ci, i) {
             const it = PRODUCT_CATEGORIES[ci].items[i], grid = document.getElementById('productGrid');
             const qty = parseInt(grid.dataset.qty, 10) || 1;
-            return Math.ceil(it.price * qty);
+            return Math.ceil(it.price * qty * (1 - PD_SPECIAL / 100));
         }
         function startPurchase(ci, i) {
             const btn = document.getElementById('pdBuyBtn');
             if (!btn || btn.dataset.busy) return;
-            if (!siMe()) { showNotify('SIGN IN', 'SIGN IN FIRST TO BUY A KEY', false); openSign(); return; }
+            if (!siMe()) { showNotify('SIGN IN', 'SIGN IN FIRST TO BUY A KEY', false); siBack = true; openSign(); return; }
             const cost = pdCost(ci, i), bal = coinGet();
             if (bal < cost) { showNotify('COIN', 'NOT ENOUGH COIN - YOU NEED ' + cost + ' COIN', false); setTimeout(function () { openCoin(); }, 800); return; }
             btn.dataset.busy = '1';
@@ -7501,7 +7575,7 @@ const __spd = showProductDetail;
         function bkShowTab(pop) {
             const b = document.getElementById('backpackBtn'); if (!b) return;
             const has = bkItems().length > 0;
-            b.classList.toggle('bk-hide', !has);
+            b.classList.remove('bk-hide');
             if (has && pop) { b.classList.remove('bk-pop'); void b.offsetWidth; b.classList.add('bk-pop'); }
         }
         function bkExpiry(it) {
@@ -8004,17 +8078,12 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
         function closeFreeKey() { fkEl('freeKeyModal').classList.remove('open'); }
         function fkStart() {
             const bt = document.getElementById('fkStartBtn2'); if (!bt) { fkReset(); fkView('tasks'); fkRender(); return; }
-            if (bt.classList.contains('loading') || bt.classList.contains('ok')) return;
-            const bar = bt.querySelector('.fk-load u'), T = document.getElementById('fkbT'), M = document.getElementById('fkbM'), T0 = performance.now(), DUR = 3000;
+            if (bt.classList.contains('run')) return;
+            const T = document.getElementById('fkbT'), M = document.getElementById('fkbM'); let left = 3;
             const MSG = ['Preparing your tasks...', 'Checking your device...', 'Almost ready...'];
-            T.textContent = 'Verifying...'; M.textContent = MSG[0]; bar.style.width = '0'; bt.classList.add('loading');
-            (function step(now) {
-                const k = Math.min(1, ((now || performance.now()) - T0) / DUR), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-                bar.style.width = (e * 100).toFixed(1) + '%'; M.textContent = MSG[Math.min(2, Math.floor(e * 3))];
-                if (k < 1) { requestAnimationFrame(step); return; }
-                bt.classList.add('ok'); T.textContent = 'Verified'; M.textContent = 'Opening your tasks';
-                setTimeout(() => { fkReset(); fkView('tasks'); fkRender(); bt.classList.remove('loading', 'ok'); bar.style.width = '0'; }, 600);
-            })();
+            T.textContent = MSG[0]; M.textContent = 'Please wait ' + left + ' s'; bt.classList.add('run');
+            const iv = setInterval(() => { left--; if (left > 0) { M.textContent = 'Please wait ' + left + ' s'; T.textContent = MSG[3 - left]; } else clearInterval(iv); }, 1000);
+            setTimeout(() => { clearInterval(iv); fkReset(); fkView('tasks'); fkRender(); bt.classList.remove('run'); }, 3000);
         }
         function fkOpen(i) {
             const url = FK_TASKS[i]; if (url && url !== '#') window.open(url, '_blank', 'noopener');
@@ -8062,27 +8131,21 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
         }
         function fkRenew() {
             const b = fkEl('fkRenew'); if (!b || b.classList.contains('busy')) return;
-            let k = fkLoadSaved();
-            if (!k) {   /* no key yet: make a new one, then renew it straight away */
-                k = { key: pickFreeKey(), exp: Date.now() + FK_LIFE };
-                try { localStorage.setItem('akariFreeKey', JSON.stringify(k)); } catch (e2) {}
-                fkShowKey(k, true); showNotify('RENEW KEY', 'NEW KEY CREATED - 2 DAYS ADDED', true); return;
-            }
-            const MAXE = Date.now() + 3 * FK_LIFE;
-            if (k.exp >= MAXE - 60000) { showNotify('RENEW KEY', 'YOUR KEY IS ALREADY AT THE 6 DAY MAXIMUM', false); return; }
-            const t = fkEl('fkRenewTxt'), fill = b.querySelector('.fk-rbar u'), T0 = performance.now(), DUR = 1800, old = t.textContent;
+            const old = fkLoadSaved(), MAXL = 3 * FK_LIFE;
+            const t = fkEl('fkRenewTxt'), fill = b.querySelector('.fk-rbar u'), T0 = performance.now(), DUR = 1800, idle = t.textContent;
             b.classList.add('busy'); b.disabled = true;
             (function step(now) {
                 const q = Math.min(1, ((now || performance.now()) - T0) / DUR), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
-                fill.style.width = (e * 100).toFixed(1) + '%'; t.textContent = 'Renewing ' + Math.round(e * 100) + '%';
+                fill.style.width = (e * 100).toFixed(1) + '%'; t.textContent = 'New key ' + Math.round(e * 100) + '%';
                 if (q < 1) { requestAnimationFrame(step); return; }
-                k.exp = Math.min(k.exp + FK_LIFE, MAXE);
-                try { localStorage.setItem('akariFreeKey', JSON.stringify(k)); } catch (e2) {}
-                fkEl('fkExp').textContent = 'Expires ' + new Date(k.exp).toLocaleString([], { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }); fkStartCountdown(k.exp);
-                b.classList.remove('busy'); b.classList.add('ok'); t.textContent = '+2 days!';
-                const lf = fkEl('fkLeft'); if (lf) { lf.classList.remove('bump'); void lf.offsetWidth; lf.classList.add('bump'); }
-                showNotify('RENEW KEY', 'KEY EXTENDED BY 2 DAYS', true);
-                setTimeout(() => { b.classList.remove('ok'); b.disabled = false; fill.style.width = '0'; t.textContent = old; }, 1600);
+                /* Renew always gives a brand new key; the time you had left is carried over and 2 days are added (max 6 days) */
+                const left = old && old.exp > Date.now() ? old.exp - Date.now() : 0;
+                const nk = { key: pickFreeKey(), exp: Date.now() + Math.min(left + FK_LIFE, MAXL) };
+                try { localStorage.setItem('akariFreeKey', JSON.stringify(nk)); } catch (e2) {}
+                fkShowKey(nk, true);
+                b.classList.remove('busy'); b.classList.add('ok'); t.textContent = 'New key!';
+                showNotify('RENEW KEY', 'NEW KEY CREATED - 2 DAYS ADDED', true);
+                setTimeout(() => { b.classList.remove('ok'); b.disabled = false; fill.style.width = '0'; t.textContent = idle; }, 1600);
             })();
         }
         function fkCopyKey() {
@@ -8103,7 +8166,7 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
 
         // Tabs behave like pages: opening one closes the others, marks its nav button active and hides the home page
         (function () {
-            const map = { scriptModal: 'ourScriptBtn', freeKeyModal: 'freeKeyBtn', statusModal: 'statusBtn', universalModal: 'universalBtn', productModal: 'productBtn', backpackModal: 'backpackBtn', downloadModal: 'dlBtn', docsModal: 'docsBtn', coinModal: 'coinBtn' };
+            const map = { scriptModal: 'ourScriptBtn', freeKeyModal: 'freeKeyBtn', statusModal: 'statusBtn', universalModal: 'universalBtn', productModal: 'productBtn', backpackModal: 'backpackBtn', downloadModal: 'dlBtn', docsModal: 'docsBtn', coinModal: 'coinBtn', signModal: 'siBtn' };
             const els = Object.keys(map).map(id => document.getElementById(id)).filter(Boolean);
             const sync = (openEl) => {
                 els.forEach(el => {
@@ -11939,7 +12002,7 @@ html body .av-btn.run .av-bar{opacity:1}
 html body .av-bar u{display:block;height:100%;width:0;border-radius:99px;background:#0a0a0a;text-decoration:none}
 html body .av-btn.run .av-bar u{animation:avFill 3s linear forwards}
 @keyframes avFill{to{width:100%}}
-html body #signModal .si-card{max-width:520px}
+
 html body #signModal .si-badge{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(180deg,#fff,#e9e9e9 55%,#bdbdbd);color:#0a0a0a;box-shadow:0 0 34px rgba(255,255,255,.28),inset 0 0 0 1px #fff}
 html body #signModal .si-badge svg{width:34px;height:34px}
 html body #signModal .si-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;margin-bottom:16px;border-radius:999px;background:#0a0a0a;box-shadow:inset 0 0 0 1px #2a2a2a}
@@ -12001,14 +12064,110 @@ html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g
 html body .bk-rbtn.run:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){pointer-events:none;opacity:.85}
 html body .bk-rbtn.run svg{animation:fkSpinR 1s linear infinite}
 html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z) *:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z),html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z) .rf-t:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important;opacity:1 !important}
+
+html body #signModal [hidden]:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none !important}
+
+
+html body #signModal .dc-hero .cn-coin:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){margin:0 auto 10px}
+
+html body #signModal .si-av:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){border-radius:50% !important;width:48px;height:48px;flex:none}
+html body #signModal .si-me:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z),html body #signModal .si-bal:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){border-radius:999px !important}
+html body #signModal .si-err:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){border-radius:999px !important}
+
+html body .hp-reviews .rv-pick button:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#5a5a5a !important}
+html body .hp-reviews .rv-pick button.on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#fff !important;filter:drop-shadow(0 0 7px rgba(255,255,255,.75))}
+html body .hp-reviews .rv-pick button.on svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z),html body .hp-reviews .rv-pick button svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){fill:currentColor !important}
+html body .hp-reviews .rv-pick button:hover:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#d8d8d8 !important}
+html body .hp-reviews .rv-pick:hover button.on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#fff !important}
+html body #topNav .tn-si.on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:auto;min-width:42px;padding:0 16px 0 12px;border-radius:999px !important;display:inline-flex;align-items:center;gap:8px}
+html body #topNav .tn-si .si-nm:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none;font:800 12px 'AkText','Montserrat',sans-serif;letter-spacing:.06em;color:#fff;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #topNav .tn-si.on .si-nm:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:inline}
+@media(max-width:1100px){html body #topNav .tn-si.on .si-nm:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none}html body #topNav .tn-si.on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){padding:0;width:42px}}
+html body #coinModal .cn-in.fill input:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z),html body #signModal .cn-in.fill input:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){letter-spacing:.22em;color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:0 0 10px rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+html body #coinModal .cn-in.fill .cn-bd:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){opacity:1;filter:brightness(1.5)}
+html body #coinModal .cn-in.pop:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){animation:cnPop .6s cubic-bezier(.2,1.2,.3,1)}
+html body #coinModal .cn-in.fill .cn-tw:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){animation-duration:1.1s !important}
+@keyframes cnPop{0%{transform:scale(.97);box-shadow:0 0 0 rgba(255,255,255,0)}45%{transform:scale(1.015);box-shadow:0 0 34px rgba(255,255,255,.4)}100%{transform:scale(1)}}
+
+html body #signModal .dc-hero~.dc-sec:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){max-width:560px;margin-left:auto;margin-right:auto}
+
+html body #fkStartBtn2:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex !important;width:100%;height:60px !important;padding:0 24px !important;border-radius:999px !important;background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#d2d2d2 100%) !important;color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important}
+html body #fkStartBtn2.run:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){height:74px !important;padding-bottom:10px !important}
+html body #fkStartBtn2 .av-t:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:inline !important;transform:none !important;color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important}
+html body #fkStartBtn2.run .av-t:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none !important}
+html body #fkStartBtn2 .av-vi:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none !important;position:static !important}
+html body #fkStartBtn2.run .av-vi:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex !important}
+html body #fkStartBtn2 .av-tx b:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important}
+html body #fkStartBtn2 .av-tx em:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#444 !important;-webkit-text-fill-color:#444 !important}
+html body #fkStartBtn2 .av-bar:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){border-radius:99px !important;left:26px !important;right:26px !important;bottom:8px !important;height:4px !important;opacity:0}
+html body #fkStartBtn2.run .av-bar:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){opacity:1}
+html body #fkStartBtn2 .av-bar u:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){border-radius:99px !important;background:#0a0a0a !important;animation:none}
+html body #fkStartBtn2.run .av-bar u:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){animation:avFill 3s linear forwards !important}
+html body #fkStartBtn2 .av-ring:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){border-radius:50% !important}
+
+html body #universalModal .nx-cmd:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin-bottom:6px}
+html body #universalModal .nx-cmd-sub:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex;justify-content:flex-start;padding:12px 6px 4px;background:none !important;border:0 !important;box-shadow:none !important}
+html body #universalModal .nx-idx:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:rgba(255,255,255,.035) !important;right:96px}
+html body #universalModal .nx-banner:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){margin-top:16px}
+html body #universalModal .nx-term:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){margin-top:18px}
+
+html body #productModal .pd-dsc:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:10px 14px 10px 10px;border-radius:999px !important;background:linear-gradient(180deg,#151515,#0a0a0a) !important;border:1px solid rgba(255,255,255,.2) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 24px rgba(255,255,255,.08);position:relative;overflow:hidden}
+html body #productModal .pd-dsc:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z)::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:cnSweep 3.6s ease-in-out infinite;border-radius:0 !important;pointer-events:none}
+html body #productModal .pd-dsc-i:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50% !important;background:linear-gradient(180deg,#fff,#cfcfcf);color:#0a0a0a;animation:cnTw 2.4s ease-in-out infinite}
+html body #productModal .pd-dsc-i svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:18px;height:18px}
+html body #productModal .pd-dsc-t:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex:1;min-width:0}
+html body #productModal .pd-dsc-t b:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:block;font:800 13px 'AkText','Montserrat',sans-serif;letter-spacing:.06em;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body #productModal .pd-dsc-t em:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:block;margin-top:2px;font:600 11px 'AkText','Montserrat',sans-serif;font-style:normal;letter-spacing:.1em;color:#9a9a9a !important;-webkit-text-fill-color:#9a9a9a !important}
+html body #productModal .pd-dsc-p:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){padding:7px 14px;border-radius:999px !important;background:linear-gradient(180deg,#fff,#d6d6d6);color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important;font:800 13px 'AkText','Montserrat',sans-serif;letter-spacing:.06em}
+html body #productModal .pd-totalrow s:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){opacity:.5;margin-right:8px}
+html body .bk-ibtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z),html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 24px;border-radius:999px !important;border:0 !important;cursor:pointer;background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#d2d2d2 100%) !important;color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important;font:800 12px 'AkText','Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.3),0 0 22px rgba(255,255,255,.14) !important;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+html body .bk-ibtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z) *:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z),html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z) *:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important;opacity:1 !important}
+html body .bk-ibtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z):hover,html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z):hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 14px 30px rgba(0,0,0,.55),0 0 34px rgba(255,255,255,.35) !important}
+html body .bk-ibtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z):active,html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z):active{transform:scale(.95)}
+html body .bk-ibtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z)::after,html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z)::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg);animation:cnSweep 3s ease-in-out infinite;border-radius:0 !important;pointer-events:none}
+html body .bk-ibtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z)::before,html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z)::before{content:"\2726";position:absolute;top:5px;right:14px;font-size:9px;color:#0a0a0a;border-radius:0 !important;animation:cnTw 2.2s ease-in-out infinite;pointer-events:none;background:none !important}
+html body .bk-ibtn svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z),html body .bk-rbtn svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:16px;height:16px}
+html body .bk-rbtn .rf-t:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){font:inherit !important;letter-spacing:inherit !important;text-transform:inherit}
+html body #productModal .pd-dsc .pd-dsc-i:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){animation:none !important;opacity:1 !important;background:linear-gradient(180deg,#fff,#cfcfcf) !important;color:#0a0a0a !important}
+html body #productModal .pd-dsc .pd-dsc-i svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){opacity:1 !important;stroke:#0a0a0a !important;width:18px;height:18px}
+
+html body #signModal .si-top:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){padding-bottom:0;max-width:560px;margin-left:auto;margin-right:auto}
+html body #signModal .si-ban:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:relative;display:flex;align-items:center;gap:16px;padding:14px 26px 14px 14px;border-radius:999px !important;background:linear-gradient(180deg,#171717,#080808) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(255,255,255,.14),0 18px 44px rgba(0,0,0,.55),0 0 40px rgba(255,255,255,.07);overflow:hidden;margin-bottom:6px}
+html body #signModal .si-bd:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:absolute;inset:0;border-radius:999px !important;padding:1.5px;background:conic-gradient(from var(--cna),rgba(255,255,255,0) 0 55%,#fff 80%,rgba(255,255,255,0) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cnSpinA 5s linear infinite;pointer-events:none}
+html body #signModal .si-bw:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:absolute;top:0;bottom:0;left:-40%;width:26%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:cnSweep 3.6s ease-in-out infinite;border-radius:0 !important;pointer-events:none}
+html body #signModal .si-ab:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:relative;flex:none;display:grid;place-items:center;width:74px;height:74px;border-radius:50% !important;background:linear-gradient(180deg,#fff 0%,#ececec 55%,#bdbdbd 100%);color:#0a0a0a;box-shadow:0 0 30px rgba(255,255,255,.3),inset 0 0 0 2px rgba(0,0,0,.12);transition:transform .45s cubic-bezier(.3,1.6,.4,1)}
+html body #signModal .si-ban.pop .si-ab:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){animation:siBounce .6s cubic-bezier(.3,1.6,.4,1)}
+@keyframes siBounce{0%{transform:scale(.7) rotate(-14deg)}60%{transform:scale(1.14) rotate(6deg)}100%{transform:scale(1)}}
+html body #signModal .si-ab svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:46px;height:46px;stroke-width:1.7}
+html body #signModal .si-bt:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex;flex-direction:column;gap:3px;min-width:0}
+html body #signModal .si-bt em:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){font-style:normal;font:700 11px 'AkText','Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a9a9a !important;-webkit-text-fill-color:#9a9a9a !important}
+html body #signModal .si-bt b:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){font:800 24px 'AkText','Montserrat',sans-serif;letter-spacing:.02em;color:#fff !important;-webkit-text-fill-color:#fff !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 18px rgba(255,255,255,.35)}
+html body #signModal .si-tw:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:absolute;width:6px;height:6px;border-radius:50% !important;background:#fff;box-shadow:0 0 8px #fff;animation:cnTw 2.4s ease-in-out infinite}
+html body #signModal .si-tw.t1:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){top:16px;right:34px}html body #signModal .si-tw.t2:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){bottom:18px;right:78px;animation-delay:.8s}html body #signModal .si-tw.t3:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){top:30px;right:120px;animation-delay:1.5s}
+html body #signModal .si-pick:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){padding:12px 14px 14px;border-radius:34px !important;background:#0b0b0b !important;box-shadow:inset 0 0 0 1px #262626}
+html body #signModal .si-pick.rise:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){animation:nxRise .5s cubic-bezier(.2,.9,.3,1.2)}
+html body #signModal .si-pick p:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){margin:0 0 10px;text-align:center;font:700 11px 'AkText','Montserrat',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a}
+html body #signModal .si-ans:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+html body #signModal .si-an:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:relative;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0 !important;border-radius:50% !important;cursor:pointer;background:linear-gradient(180deg,#1c1c1c,#0d0d0d) !important;color:#d8d8d8 !important;box-shadow:inset 0 0 0 1px #333,0 6px 14px rgba(0,0,0,.5) !important;transition:transform .3s cubic-bezier(.3,1.6,.4,1),box-shadow .25s,color .2s,background .25s}
+html body #signModal .si-an svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:30px;height:30px}
+html body #signModal .si-an:hover:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){transform:translateY(-4px) scale(1.08);color:#fff !important;box-shadow:inset 0 0 0 1px #888,0 10px 22px rgba(0,0,0,.6),0 0 22px rgba(255,255,255,.25) !important}
+html body #signModal .si-an.on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){background:linear-gradient(180deg,#fff,#d2d2d2) !important;color:#0a0a0a !important;transform:scale(1.1);box-shadow:inset 0 0 0 1px #fff,0 0 28px rgba(255,255,255,.5) !important}
+html body #signModal .si-av:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z) svg{width:30px;height:30px}
+html body #signModal .si-av:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){color:#0a0a0a}
+html body #topNav .tn-si svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:22px;height:22px;stroke-width:1.7}
+html body #signModal .modal-close:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z),html body #signModal .si-tabs button:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){border-radius:999px !important}
+@media(max-width:480px){html body #signModal .si-ab:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:60px;height:60px}html body #signModal .si-ab svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:38px;height:38px}html body #signModal .si-bt b:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){font-size:19px}html body #signModal .si-an:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:46px;height:46px}}
+html body #signModal .si-me:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none !important}
+html body #signModal .si-bal:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){margin-top:16px}
 /* background canvas */
 #bgFx { position:fixed; inset:0; width:100vw; height:100vh; z-index:-1; pointer-events:none; display:block !important; }
 </style>
+<canvas id="bgFx" aria-hidden="true"></canvas>
 
 
 <script>
 (function () {
-  var cv = document.getElementById('bgFx'); return; /* background animation removed (it made the page lag) */ if (!cv) return;
+  var cv = document.getElementById('bgFx'); if (!cv) return;
   var c = cv.getContext('2d'), dpr = 1, W, H, GAP = 34, mx = -999, my = -999, sx = 0, sy = 0, touched = false, S = [];
   function size() { W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); S = []; for (var i = 0; i < 90; i++) S.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + .3, p: Math.random() * 6.28, v: .5 + Math.random() * 1.5 }); sx = W / 2; sy = H / 3; }
   size(); window.addEventListener('resize', size);
@@ -12135,6 +12294,7 @@ html body .bk-rbtn:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g
   window.addEventListener('blur', function () { PX = -9999; });
   window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') PX = -9999; }, { passive: true });
   function frame(t) {
+    if (document.hidden || document.body.classList.contains('page-open')) { if (!reduce) requestAnimationFrame(frame); return; }
     var tx = touched ? mx : W * (.5 + .32 * Math.sin(t / 3800)), ty = touched ? my : H * (.38 + .22 * Math.cos(t / 3000));
     sx += (tx - sx) * .09; sy += (ty - sy) * .09;
     c.clearRect(0, 0, W, H);
@@ -12354,7 +12514,7 @@ document.getElementById('rvCount').textContent=c?c+(c===1?' review':' reviews'):
 document.getElementById('rvNote').style.display=c?'none':''}
 var pick=document.getElementById('rvPick');
 pick.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;val=+b.dataset.v;[].forEach.call(pick.children,function(x,i){x.classList.toggle('on',i<val);x.setAttribute('aria-checked',(i+1)===val?'true':'false')})});
-window.rvSubmit=function(e){e.preventDefault();var n=document.getElementById('rvName').value.trim(),t=document.getElementById('rvText').value.trim();
+window.rvSubmit=function(e){e.preventDefault();var n=document.getElementById('rvName').value.trim()||(typeof siMe==='function'?siMe():''),t=document.getElementById('rvText').value.trim();
 if(!val){pick.classList.remove('shake');void pick.offsetWidth;pick.classList.add('shake');return false}
 if(!n||!t){(n?document.getElementById('rvText'):document.getElementById('rvName')).focus();return false}
 var a=load();a.push({n:n,s:val,t:t});save(a);document.getElementById('rvName').value='';document.getElementById('rvText').value='';val=0;[].forEach.call(pick.children,function(x){x.classList.remove('on')});render();
@@ -12367,33 +12527,5 @@ function fit(){try{var rr=R.getBoundingClientRect();document.documentElement.sty
 fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);setTimeout(fit,800);setTimeout(fit,2500);
 if(window.ResizeObserver){new ResizeObserver(fit).observe(L);new ResizeObserver(fit).observe(B);}})();
 </script>
-
-    <div id="signModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="siTitle" onclick="if(event.target===this)closeSign()">
-        <div class="dc-card cn-card si-card">
-            <button type="button" class="modal-close" onclick="closeSign()" aria-label="Close">&times;</button>
-            <div class="dc-hero">
-                <span class="si-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg></span>
-                <span class="dc-eye">Account</span>
-                <h3 id="siTitle">Sign In</h3>
-                <p id="siSub">Sign in first, then buy keys with your Coin.</p>
-            </div>
-            <div class="dc-sec" id="siOut">
-                <div class="si-tabs" id="siTabs"><button type="button" class="on" data-m="in" onclick="siMode('in')">Sign In</button><button type="button" data-m="up" onclick="siMode('up')">Create account</button><i></i></div>
-                <form class="si-form" id="siForm" onsubmit="siSubmit(event)" autocomplete="off">
-                    <span class="cn-in"><i class="cn-bd"></i><i class="cn-sw"></i><b class="cn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg></b><input id="siUser" type="text" placeholder="Username" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="32"><i class="cn-tw t1"></i><i class="cn-tw t2"></i><i class="cn-tw t3"></i><i class="cn-tw t4"></i><i class="cn-tw t5"></i></span>
-                    <span class="cn-in"><i class="cn-bd"></i><i class="cn-sw"></i><b class="cn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b><input id="siPass" type="password" placeholder="Password" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="32"><i class="cn-tw t1"></i><i class="cn-tw t2"></i><i class="cn-tw t3"></i><i class="cn-tw t4"></i><i class="cn-tw t5"></i></span>
-                    <span class="cn-in" id="siPass2Wrap" hidden><i class="cn-bd"></i><i class="cn-sw"></i><b class="cn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b><input id="siPass2" type="password" placeholder="Repeat password" spellcheck="false" autocomplete="off" maxlength="32"><i class="cn-tw t1"></i><i class="cn-tw t2"></i><i class="cn-tw t3"></i><i class="cn-tw t4"></i><i class="cn-tw t5"></i></span>
-                    <p class="si-err" id="siErr" hidden></p>
-                    <button type="submit" class="av-btn" id="siGo"><span class="av-t" id="siGoT">Sign In</span><span class="av-vi" aria-hidden="true"><span class="av-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.200 8.300-7 10-3.800-1.700-7-5-7-10V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg></span><span class="av-tx"><b>Verifying Akari...</b><em id="siVm">Please wait 3 s</em></span></span><i class="av-bar"><u></u></i></button>
-                </form>
-                <p class="si-note">Your account is saved only in this browser. The password is stored as a salted hash, never as plain text.</p>
-            </div>
-            <div class="dc-sec" id="siIn" hidden>
-                <div class="si-me"><span class="si-av" id="siAv">A</span><span><b id="siName">name</b><em>Signed in</em></span></div>
-                <div class="si-bal"><span>Coin balance</span><b id="siBal">0</b></div>
-                <div class="si-row"><button type="button" class="cn-btn" onclick="closeSign();openProduct()">Open Shop</button><button type="button" class="cn-btn ghost" onclick="closeSign();openCoin()">Get Coin</button><button type="button" class="cn-btn ghost" onclick="siOut()">Sign Out</button></div>
-            </div>
-        </div>
-    </div>
 </body>
 </html>
