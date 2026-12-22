@@ -5382,6 +5382,8 @@ function fixIssue(e) {
                 <div class="si-bal"><span>Coin balance</span><b id="siBal">0</b></div>
                 <div class="si-row"><button type="button" class="cn-btn" onclick="closeSign();openProduct()">Open Shop</button><button type="button" class="cn-btn ghost" onclick="closeSign();openCoin()">Get Coin</button><button type="button" class="cn-btn ghost" onclick="siOut()">Sign Out</button></div>
             </div>
+            <div class="dc-sec si-code"><h4 class="dc-h"><i>&#10022;</i>Discount code</h4><form class="pc-row" onsubmit="return promoForm(event,'siCode')" autocomplete="off"><span class="pc-in"><i class="pc-bd"></i><b class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.600 13.400l-7.200 7.200a2 2 0 01-2.800 0L3 13V3h10l7.600 7.600a2 2 0 010 2.800z"/><circle cx="7.500" cy="7.500" r="1.200" fill="currentColor"/></svg></b><input id="siCode" type="text" placeholder="Enter your code" spellcheck="false" autocapitalize="characters" autocomplete="off"><i class="pc-tw t1"></i><i class="pc-tw t2"></i></span><button type="submit" class="pc-go">Apply</button></form><div class="pc-st" data-pc></div></div>
+            
         </div>
     </div>
     <div id="backpackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="History" onclick="if(event.target===this)closeBackpack()">
@@ -6895,9 +6897,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
 
 
         /* Product data: edit these lists to change what the Product window shows (stock 0 = Out of stock) */
-        const PD_SPECIAL = 12;   /* special discount: applied automatically, no code to type */
+        
         const PD_AUTOCODE = '';   /* pre-filled and applied when the page opens; set to '' to start empty */
-        const PD_CODES = {};   /* discount codes: code (UPPERCASE) -> percent off */
+        const PD_CODES = { 'AKARI-HAPPY': 12 };   /* discount codes: code (UPPERCASE) -> percent off */
         const PRODUCT_CATEGORIES = [
             { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', plain: 'Akari Premium', tag: 'Premium Scripts', sub: 'Unlock every Premium feature. Your key shows on screen the moment verification finishes.', title: 'AKARI', theme: 'purple', items: [
                 { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', duration: '7 Day', days: 7, price: 50, stock: 66 },
@@ -7081,7 +7083,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
             const grid = document.getElementById('productGrid');
             const qty = keep ? Math.min(pdMax(it), parseInt(grid.dataset.qty, 10) || 1) : 1;
             const auto = Object.prototype.hasOwnProperty.call(PD_CODES, PD_AUTOCODE) ? PD_AUTOCODE : '';
-            const disc = PD_SPECIAL;
+            const disc = pdDisc(); pdCur = { ci: ci, i: i };
             const code = keep ? (grid.dataset.code || '') : auto;
             const out = it.stock <= 0;
             pdHead(true, c.name, 'showProductItems(' + ci + ')');
@@ -7092,7 +7094,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
                 return '<button type="button" class="pd-plan' + (j === i ? ' on' : '') + '" onclick="showProductDetail(' + ci + ',' + j + ',true)">'
                     + (p.best ? '<span class="pd-best">Best value</span>' : '')
                     + '<span class="pd-plan-thumb">' + pdArt(c.theme, 60, 60, 'pdp' + ci + '-' + j) + '</span>'
-                    + '<span class="pd-plan-txt"><b>' + p.duration + '</b><span><em>' + pdFmt(p.price) + '</em> ' + per + '</span></span></button>';
+                    + '<span class="pd-plan-txt"><b>' + p.duration + '</b><span>' + (pdDisc() ? '<s>' + pdFmt(p.price) + '</s> ' : '') + '<em>' + pdFmt(Math.ceil(p.price * (1 - pdDisc() / 100))) + '</em> ' + per + '</span></span></button>';
             }).join('');
             const feats = PD_FEATS.map(function (f) {
                 return '<div class="pd-feat"><span class="pd-feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + f.i + '</svg></span><b>' + f.t + '</b><span>' + f.d + '</span></div>';
@@ -7104,22 +7106,25 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
                 + '<div class="pd-cat">' + c.tag + '</div>'
                 + '<h3 class="pd-detail-name">' + it.name + '</h3>'
                 + '<p class="pd-sub">' + c.sub + '</p>'
-                + '<div class="pd-priceline"><b id="pdPrice">' + pdFmt(it.price) + '</b><span class="pd-instock' + (out ? ' out' : '') + '"><i></i>' + (out ? 'Out of stock' : 'In stock') + '</span></div>'
+                + '<div class="pd-priceline"><b id="pdPrice"><s class="pd-old" id="pdOld"></s><span id="pdNow">' + pdFmt(it.price) + '</span><em class="pd-off" id="pdOff"></em></b><span class="pd-instock' + (out ? ' out' : '') + '"><i></i>' + (out ? 'Out of stock' : 'In stock') + '</span></div>'
                 + '<hr class="pd-hr">'
                 + '<div class="pd-label">Plans</div><div class="pd-plans">' + plans + '</div>'
                 + '<div class="pd-panel">'
                 + '<div class="pd-panel-row"><div><div class="pd-label">Quantity</div><div class="pd-stepper">'
                 + '<button type="button" onclick="pdQty(-1,' + ci + ',' + i + ')" aria-label="Decrease">&minus;</button><span id="pdQty">' + qty + '</span>'
                 + '<button type="button" onclick="pdQty(1,' + ci + ',' + i + ')" aria-label="Increase">+</button></div></div>'
+                + '<div class="pc-wrap"><div class="pd-label">Discount code</div><form class="pc-row" onsubmit="return promoForm(event,\'pdCode\')" autocomplete="off"><span class="pc-in"><i class="pc-bd"></i><b class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.600 13.400l-7.200 7.200a2 2 0 01-2.800 0L3 13V3h10l7.600 7.600a2 2 0 010 2.800z"/><circle cx="7.500" cy="7.500" r="1.200" fill="currentColor"/></svg></b><input id="pdCode" type="text" placeholder="Enter code" spellcheck="false" autocapitalize="characters" autocomplete="off"><i class="pc-tw t1"></i><i class="pc-tw t2"></i></span><button type="submit" class="pc-go">Apply</button></form><div class="pc-st" data-pc></div></div>'
                 + '</div>'
                                 + '<div class="pd-hint">' + (it.days ? 'Each extra quantity adds ' + it.duration + ' to your key (same key, no extra keys) &middot; ' : '') + 'Up to ' + pdMax(it) + ' per order &middot; ' + it.stock + ' in stock</div>'
-                + '<div class="pd-dsc"><span class="pd-dsc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200z"/></svg></span><span class="pd-dsc-t"><b>Special discount</b><em>Applied automatically</em></span><span class="pd-dsc-p">-' + PD_SPECIAL + '%</span></div>'
-                + '<div class="pd-totalrow"><span>Total</span><b id="pdTotal"></b></div>'
+                                + '<div class="pd-totalrow"><span>Total</span><b id="pdTotal"></b></div>'
                 + '<button id="pdBuyBtn" type="button" class="pd-buy pd-buy-wide' + '' + '" ' + (out ? 'disabled>Out of stock' : 'onclick="startPurchase(' + ci + ',' + i + ')"><span class="pd-buy-txt">' + (siMe() ? 'Buy now' : 'Sign In First') + '</span>') + '</button>'
                 + '</div></div>';
             if (!keep) { pdLastPrice = 0; pdLastTotal = 0; }
-            pdTween(document.getElementById('pdPrice'), pdLastPrice, it.price, pdFmt, 700); pdLastPrice = it.price;
-            pdTotal(ci, i);
+            { const dd = pdDisc(), nowP = Math.ceil(it.price * (1 - dd / 100)), po = document.getElementById('pdOld'), pf = document.getElementById('pdOff');
+                po.textContent = dd ? pdFmt(it.price) : ''; po.classList.toggle('on', !!dd); pf.textContent = dd ? '-' + dd + '%' : ''; pf.classList.toggle('on', !!dd);
+                if (dd) { pf.classList.remove('pop'); void pf.offsetWidth; pf.classList.add('pop'); }
+                pdTween(document.getElementById('pdNow'), pdLastPrice, nowP, pdFmt, 900); pdLastPrice = nowP; }
+            pdTotal(ci, i); promoRefresh();
         }
         /* prices roll from the old number to the new one (plan switch, quantity, discount code) */
         let pdLastPrice = 0, pdLastTotal = 0;
@@ -7138,7 +7143,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
         }
         function pdTotal(ci, i) {
             const it = PRODUCT_CATEGORIES[ci].items[i], grid = document.getElementById('productGrid');
-            const qty = parseInt(grid.dataset.qty, 10) || 1, disc = PD_SPECIAL;
+            const qty = parseInt(grid.dataset.qty, 10) || 1, disc = pdDisc();
             const full = it.price * qty, total = Math.ceil(full * (1 - disc / 100));
             const box = document.getElementById('pdTotal');
             box.innerHTML = (disc ? '<s>' + pdFmt(full) + '</s> ' : '') + '<span class="pd-tn">' + pdFmt(total) + '</span>';
@@ -7339,7 +7344,7 @@ const __spd = showProductDetail;
         function siErr(t) { const e = document.getElementById('siErr'); e.textContent = t; e.hidden = !t; }
         function openSign(e) {
             if (e && e.stopPropagation) e.stopPropagation();
-            siView(); siErr(''); const m = document.getElementById('signModal'); m.classList.add('open'); m.scrollTop = 0;
+            siView(); siErr(''); promoRefresh(); const m = document.getElementById('signModal'); m.classList.add('open'); m.scrollTop = 0;
         }
         function closeSign() { const m = document.getElementById('signModal'); if (m) m.classList.remove('open'); }
         function siOut() { adel('akariUser'); siNav(); siView(); showNotify('ACCOUNT', 'SIGNED OUT', true); }
@@ -7369,10 +7374,27 @@ const __spd = showProductDetail;
             }, 3000);
         }
         document.addEventListener('DOMContentLoaded', siNav); siNav();
+
+        /* ===== Discount code: one saved code works in Product and in Sign In ===== */
+        let pdCur = null;
+        function pdDisc() { const c = aget('akariPromo'); return (c && PD_CODES[c]) || 0; }
+        function promoRefresh() {
+            const d = pdDisc();
+            document.querySelectorAll('[data-pc]').forEach(function (e) { e.classList.toggle('on', !!d); e.innerHTML = d ? '<span><i>\u2726</i>' + d + '% OFF applied</span><button type="button" onclick="promoClear()">Remove</button>' : ''; });
+            document.querySelectorAll('.pc-in').forEach(function (w) { w.classList.toggle('ok', !!d); });
+        }
+        function promoRerender() { if (pdCur && document.getElementById('pdTotal') && document.getElementById('productModal').classList.contains('open')) showProductDetail(pdCur.ci, pdCur.i, true); }
+        function promoClear() { adel('akariPromo'); promoRerender(); promoRefresh(); showNotify('DISCOUNT CODE', 'CODE REMOVED', true); }
+        function promoForm(ev, id) {
+            ev.preventDefault(); const inp = document.getElementById(id), v = (inp.value || '').trim().toUpperCase();
+            if (!v) { showNotify('DISCOUNT CODE', 'PLEASE ENTER A CODE', false); return false; }
+            if (!Object.prototype.hasOwnProperty.call(PD_CODES, v)) { const w = inp.closest('.pc-in'); w.classList.remove('bad'); void w.offsetWidth; w.classList.add('bad'); showNotify('DISCOUNT CODE', 'THIS CODE IS NOT VALID', false); return false; }
+            aset('akariPromo', v); inp.value = ''; promoRerender(); promoRefresh(); showNotify('DISCOUNT CODE', PD_CODES[v] + '% OFF APPLIED', true); return false;
+        }
         function pdCost(ci, i) {
             const it = PRODUCT_CATEGORIES[ci].items[i], grid = document.getElementById('productGrid');
             const qty = parseInt(grid.dataset.qty, 10) || 1;
-            return Math.ceil(it.price * qty * (1 - PD_SPECIAL / 100));
+            return Math.ceil(it.price * qty * (1 - pdDisc() / 100));
         }
         function startPurchase(ci, i) {
             const btn = document.getElementById('pdBuyBtn');
@@ -12159,6 +12181,57 @@ html body #signModal .modal-close:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):n
 @media(max-width:480px){html body #signModal .si-ab:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:60px;height:60px}html body #signModal .si-ab svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:38px;height:38px}html body #signModal .si-bt b:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){font-size:19px}html body #signModal .si-an:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:46px;height:46px}}
 html body #signModal .si-me:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none !important}
 html body #signModal .si-bal:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){margin-top:16px}
+
+html body .pc-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex;align-items:center;gap:10px;margin:0}
+html body .pc-in:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 8px;border-radius:999px !important;background:linear-gradient(180deg,#171717,#080808) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.16);overflow:visible;transition:box-shadow .3s}
+html body .pc-in:focus-within:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1.5px #fff,0 0 28px rgba(255,255,255,.22)}
+html body .pc-in.ok:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1.5px #fff,0 0 22px rgba(255,255,255,.3)}
+html body .pc-in.bad:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){animation:dlShake .35s}
+html body .pc-bd:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:absolute;inset:0;border-radius:999px !important;padding:1.5px;background:conic-gradient(from var(--cna),rgba(255,255,255,0) 0 55%,#fff 80%,rgba(255,255,255,0) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cnSpinA 5s linear infinite;pointer-events:none}
+html body .pc-ic:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50% !important;background:linear-gradient(180deg,#fff,#cfcfcf);color:#0a0a0a;animation:none}
+html body .pc-ic svg:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:18px;height:18px;stroke:#0a0a0a}
+html body .pc-in input:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex:1;min-width:0;height:100%;background:transparent !important;border:0 !important;outline:0 !important;box-shadow:none !important;color:#fff !important;-webkit-text-fill-color:#fff !important;font:700 13px 'AkText','Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:0}
+html body .pc-in input:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z)::placeholder{color:#7a7a7a;-webkit-text-fill-color:#7a7a7a;letter-spacing:.12em}
+html body .pc-tw:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:absolute;width:5px;height:5px;border-radius:50% !important;background:#fff;box-shadow:0 0 8px #fff;animation:cnTw 2.2s ease-in-out infinite;pointer-events:none}
+html body .pc-tw.t1:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){top:9px;right:26px}html body .pc-tw.t2:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){bottom:9px;right:70px;animation-delay:1s}
+html body .pc-go:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){position:relative;overflow:hidden;flex:none;height:52px;padding:0 26px;border:0 !important;border-radius:999px !important;cursor:pointer;background:linear-gradient(180deg,#fff 0%,#f1f1f1 55%,#d2d2d2 100%) !important;color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important;font:800 12px 'AkText','Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+html body .pc-go:hover:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 14px 30px rgba(0,0,0,.55),0 0 30px rgba(255,255,255,.3)}
+html body .pc-go:active:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){transform:scale(.95)}
+html body .pc-st:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none;margin-top:10px;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px 9px 16px;border-radius:999px !important;background:#0b0b0b;box-shadow:inset 0 0 0 1px #2c2c2c;font:700 12px 'AkText','Montserrat',sans-serif;letter-spacing:.08em;color:#fff}
+html body .pc-st.on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex}
+html body .pc-st i:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){font-style:normal;margin-right:8px}
+html body .pc-st button:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){border:0 !important;border-radius:999px !important;padding:6px 14px;cursor:pointer;background:#1d1d1d !important;color:#cfcfcf !important;-webkit-text-fill-color:#cfcfcf !important;font:700 11px 'AkText','Montserrat',sans-serif;letter-spacing:.1em}
+html body #signModal .si-code:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){max-width:560px;margin-left:auto;margin-right:auto}
+@media(max-width:480px){html body .pc-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex-wrap:wrap}html body .pc-go:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:100%}}
+
+html body #productModal #pdPrice .pd-old:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none;margin-right:12px;font-size:.5em;font-weight:700;color:#8a8a8a !important;-webkit-text-fill-color:#8a8a8a !important;text-decoration:line-through;text-decoration-thickness:2px;vertical-align:middle}
+html body #productModal #pdPrice .pd-old.on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:inline-block;animation:pdDrop .6s cubic-bezier(.3,1.4,.4,1)}
+html body #productModal #pdPrice .pd-off:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:none;margin-left:12px;padding:5px 12px;border-radius:999px !important;background:linear-gradient(180deg,#fff,#d2d2d2);color:#0a0a0a !important;-webkit-text-fill-color:#0a0a0a !important;font:800 .3em 'AkText','Montserrat',sans-serif;font-style:normal;letter-spacing:.08em;vertical-align:middle;box-shadow:0 0 22px rgba(255,255,255,.5)}
+html body #productModal #pdPrice .pd-off.on:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:inline-block}
+html body #productModal #pdPrice .pd-off.pop:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){animation:pdOffPop .8s cubic-bezier(.3,1.6,.4,1)}
+@keyframes pdDrop{0%{transform:translateY(-12px) scale(1.4);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pdOffPop{0%{transform:scale(0) rotate(-25deg)}60%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1)}}
+html body #productModal .pd-plan-txt s:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){opacity:.5;margin-right:2px}
+
+html body #productModal .pd-panel-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px}
+html body #productModal .pd-panel-row .pc-wrap:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex:1 1 260px;min-width:0}
+html body #productModal .pd-panel-row .pc-st:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex-wrap:wrap}
+
+html body #productModal .pd-panel-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex-wrap:nowrap}
+html body #productModal .pd-panel-row .pc-wrap:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex:1 1 0;min-width:0}
+html body #productModal .pd-panel-row .pc-in:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){height:46px;padding-right:10px}
+html body #productModal .pd-panel-row .pc-ic:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){width:32px;height:32px}
+html body #productModal .pd-panel-row .pc-go:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){height:46px;padding:0 16px;letter-spacing:.1em}
+html body #productModal .pd-panel-row .pc-in input:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){letter-spacing:.08em;font-size:12px}
+html body #productModal .pd-panel-row .pc-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex-wrap:nowrap;gap:8px}
+@media(max-width:560px){html body #productModal .pd-panel-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex-wrap:wrap}html body #productModal .pd-panel-row .pc-wrap:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex:1 1 100%}}
+
+html body #productModal .pd-panel-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){display:flex !important;grid-template-columns:none !important;flex-direction:row !important;align-items:flex-end !important}
+html body #productModal .pd-panel-row>div:first-child:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex:none;width:auto}
+@media(max-width:560px){html body #productModal .pd-panel-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){flex-wrap:wrap !important}}
+
+html body #productModal .pd-panel-row:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){align-items:flex-start !important}
+html body #productModal .pd-panel-row .pc-wrap .pd-label:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k):not(#_l):not(#_m):not(#_n):not(#_o):not(#_p):not(#_q):not(#_r):not(#_s):not(#_t):not(#_u):not(#_v):not(#_w):not(#_x):not(#_y):not(#_z){text-align:left;padding-left:4px}
 /* background canvas */
 #bgFx { position:fixed; inset:0; width:100vw; height:100vh; z-index:-1; pointer-events:none; display:block !important; }
 </style>
@@ -12293,23 +12366,32 @@ html body #signModal .si-bal:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_
   document.addEventListener('mouseleave', function () { PX = -9999; });
   window.addEventListener('blur', function () { PX = -9999; });
   window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') PX = -9999; }, { passive: true });
+  var SB = null, SV = null, SBW = 0, SBH = 0, PXs = -9999, PYs = -9999;
+  function buildStatic() {
+    SBW = W; SBH = H; SB = document.createElement('canvas'); SV = document.createElement('canvas'); SB.width = SV.width = Math.max(2, W >> 1); SB.height = SV.height = Math.max(2, H >> 1);
+    var a = SB.getContext('2d'), v = SV.getContext('2d'), w2 = SB.width, h2 = SB.height, g;
+    g = a.createRadialGradient(w2 * .22, h2 * .27, 0, w2 * .22, h2 * .27, Math.max(w2, h2) * .5); g.addColorStop(0, 'rgba(255,255,255,.055)'); g.addColorStop(1, 'rgba(255,255,255,0)'); a.fillStyle = g; a.fillRect(0, 0, w2, h2);
+    g = a.createRadialGradient(w2 * .86, h2 * .8, 0, w2 * .86, h2 * .8, Math.max(w2, h2) * .45); g.addColorStop(0, 'rgba(255,255,255,.04)'); g.addColorStop(1, 'rgba(255,255,255,0)'); a.fillStyle = g; a.fillRect(0, 0, w2, h2);
+    g = v.createRadialGradient(w2 / 2, h2 / 2, Math.min(w2, h2) * .35, w2 / 2, h2 / 2, Math.max(w2, h2) * .8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.75)'); v.fillStyle = g; v.fillRect(0, 0, w2, h2);
+  }
   function frame(t) {
     if (document.hidden || document.body.classList.contains('page-open')) { if (!reduce) requestAnimationFrame(frame); return; }
     var tx = touched ? mx : W * (.5 + .32 * Math.sin(t / 3800)), ty = touched ? my : H * (.38 + .22 * Math.cos(t / 3000));
     sx += (tx - sx) * .09; sy += (ty - sy) * .09;
     c.clearRect(0, 0, W, H);
-    /* drifting soft lights */
-    beam(W * (.2 + .1 * Math.sin(t / 7000)), H * (.25 + .08 * Math.cos(t / 6000)), Math.max(W, H) * .5, .055);
-    beam(W * (.85 + .08 * Math.cos(t / 8000)), H * (.8 + .06 * Math.sin(t / 5000)), Math.max(W, H) * .45, .04);
+    if (!SB || SBW !== W || SBH !== H) buildStatic();
+    c.drawImage(SB, 0, 0, W, H);   /* soft lights: pre-drawn once, so every frame stays light */
+    /* the pointer is eased so the silk follows it smoothly */
+    if (PX > -9000) { if (PXs < -9000) { PXs = PX; PYs = PY; } PXs += (PX - PXs) * .22; PYs += (PY - PYs) * .22; } else PXs = -9999;
     /* silk waves: the lines react to the mouse / finger like threads of silk */
     if (NJ !== Math.ceil(W / 14) + 1) initWF();
     PVX *= .9; PVY *= .9;
-    var live = PX > -9000, spd = Math.min(40, Math.sqrt(PVX * PVX + PVY * PVY)), DW = Math.min(1.5, (DT || 1));
+    var live = PXs > -9000, spd = Math.min(40, Math.sqrt(PVX * PVX + PVY * PVY)), DW = Math.min(1.5, (DT || 1));
     for (var w = 0; w < 9; w++) {
       var k0 = w / 8, base = H * (.45 + k0 * .42), amp = 26 + k0 * 46, al = .05 + (1 - Math.abs(k0 - .5) * 2) * .16, F = WF[w], V = WV[w], j, x, y0, y;
       for (j = 0; j < NJ; j++) {
         x = j * 14; y0 = base + Math.sin(x / 190 + t / 2600 + w * .55) * amp + Math.sin(x / 85 - t / 3400 + w) * amp * .35; YY[j] = y0;
-        if (live) { var ddx = x - PX, ddy = y0 + F[j] - PY, dd = Math.sqrt(ddx * ddx + ddy * ddy); if (dd < 190) { var q = 1 - dd / 190; q *= q; V[j] += Math.tanh(ddy / 45) * q * (.5 + spd * .035) * DW + PVY * q * .025 * DW; } }
+        if (live) { var ddx = x - PXs, ddy = y0 + F[j] - PYs, dd = Math.sqrt(ddx * ddx + ddy * ddy); if (dd < 190) { var q = 1 - dd / 190; q *= q; V[j] += Math.tanh(ddy / 45) * q * (.5 + spd * .035) * DW + PVY * q * .025 * DW; } }
       }
       for (j = 0; j < NJ; j++) {
         var lf = j ? F[j - 1] : F[j], rt = j < NJ - 1 ? F[j + 1] : F[j];
@@ -12317,11 +12399,12 @@ html body #signModal .si-bal:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_
         if (F[j] > 70) F[j] = 70; else if (F[j] < -70) F[j] = -70;
       }
       c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')'; c.beginPath();
-      for (j = 0; j < NJ; j++) { y = YY[j] + F[j]; if (j) c.lineTo(j * 14, y); else c.moveTo(0, y); }
-      c.stroke();
+      var px0 = 0, py0 = YY[0] + F[0]; c.moveTo(px0, py0);
+      for (j = 1; j < NJ; j++) { y = YY[j] + F[j]; var mx2 = (px0 + j * 14) / 2, my2 = (py0 + y) / 2; c.quadraticCurveTo(px0, py0, mx2, my2); px0 = j * 14; py0 = y; }
+      c.lineTo(px0, py0); c.stroke();
       if (live) {   /* the part of the line near the pointer glows */
         c.lineWidth = 1.6; c.strokeStyle = 'rgba(255,255,255,' + Math.min(.6, al * 2.6 + .12).toFixed(3) + ')'; c.beginPath(); var on = false;
-        for (j = 0; j < NJ; j++) { x = j * 14; if (Math.abs(x - PX) < 230) { y = YY[j] + F[j]; if (!on) { c.moveTo(x, y); on = true; } else c.lineTo(x, y); } }
+        for (j = 0; j < NJ; j++) { x = j * 14; if (Math.abs(x - PXs) < 230) { y = YY[j] + F[j]; if (!on) { c.moveTo(x, y); on = true; } else c.lineTo(x, y); } }
         if (on) c.stroke();
       }
     }
@@ -12330,7 +12413,7 @@ html body #signModal .si-bal:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_
     /* floating crystals */
     drawCrystals(t); drawTop(t);
     /* vignette */
-    var v = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.75)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+    c.drawImage(SV, 0, 0, W, H);
     if (!reduce) requestAnimationFrame(frame);
   }
   (function go() { if (document.getElementById('introFx')) { setTimeout(go, 250); return; } requestAnimationFrame(frame); })();
