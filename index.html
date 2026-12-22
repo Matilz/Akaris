@@ -5382,7 +5382,7 @@ function fixIssue(e) {
                 <div class="si-bal"><span>Coin balance</span><b id="siBal">0</b></div>
                 <div class="si-row"><button type="button" class="cn-btn" onclick="closeSign();openProduct()">Open Shop</button><button type="button" class="cn-btn ghost" onclick="closeSign();openCoin()">Get Coin</button><button type="button" class="cn-btn ghost" onclick="siOut()">Sign Out</button></div>
             </div>
-            <div class="dc-sec si-code"><h4 class="dc-h"><i>&#10022;</i>Discount code</h4><form class="pc-row" onsubmit="return promoForm(event,'siCode')" autocomplete="off"><span class="pc-in"><i class="pc-bd"></i><b class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.600 13.400l-7.200 7.200a2 2 0 01-2.800 0L3 13V3h10l7.600 7.600a2 2 0 010 2.800z"/><circle cx="7.500" cy="7.500" r="1.200" fill="currentColor"/></svg></b><input id="siCode" type="text" placeholder="Enter your code" spellcheck="false" autocapitalize="characters" autocomplete="off"><i class="pc-tw t1"></i><i class="pc-tw t2"></i></span><button type="submit" class="pc-go">Apply</button></form><div class="pc-st" data-pc></div></div>
+            </div>
             
         </div>
     </div>
@@ -6902,9 +6902,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
         const PD_CODES = { 'AKARI-HAPPY': 12 };   /* discount codes: code (UPPERCASE) -> percent off */
         const PRODUCT_CATEGORIES = [
             { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', plain: 'Akari Premium', tag: 'Premium Scripts', sub: 'Unlock every Premium feature. Your key shows on screen the moment verification finishes.', title: 'AKARI', theme: 'purple', items: [
-                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', duration: '7 Day', days: 7, price: 50, stock: 66 },
-                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', duration: '30 Day', days: 30, price: 100, stock: 50 },
-                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', duration: 'Lifetime', days: 0, price: 199, stock: 30 }
+                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', duration: '7 Day', days: 7, price: 50, stock: 164 },
+                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', duration: '30 Day', days: 30, price: 100, stock: 125 },
+                { name: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', game: '𝒜𝓀𝒶𝓇𝒾 𝒫𝓇ℯ𝓂𝒾𝓊𝓂', duration: 'Lifetime', days: 0, price: 199, stock: 75 }
             ] }
         ];
         const PD_CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>';
@@ -7003,13 +7003,12 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
             const sp = [['8%', '14%', '13px', '0s'], ['90%', '24%', '17px', '.7s'], ['14%', '70%', '11px', '1.3s'], ['86%', '78%', '14px', '1.9s'], ['52%', '4%', '10px', '1.05s']];
             const star = function (i) { const q = sp[i % sp.length]; return '<span class="pl-star" style="--x:' + q[0] + ';--y:' + q[1] + ';--s:' + q[2] + ';--d:' + q[3] + '">✦</span>'; };
             const cards = c.items.map(function (it, i) {
-                const out = it.stock <= 0, best = (it.best || i === 1);
+                const out = it.stock <= 0;
                 const per = it.days ? 'per ' + it.days + ' days' : 'one-time · never expires';
                 const sub = it.days ? 'About ' + (it.price / it.days).toFixed(2) + '฿ per day' : 'Pay once, use forever';
                 const feats = ['Key delivered instantly', 'All Premium features unlocked', 'Saved in your History', 'Refund anytime', it.days ? 'Expiry date shown on your key' : 'Never expires'];
-                return '<div class="pl-card' + (best ? ' is-best' : '') + '" style="--i:' + (i + 1) + '">'
+                return '<div class="pl-card" style="--i:' + (i + 1) + '">'
                     + '<div class="pl-bg"><span class="pl-sheen"></span><span class="pl-glare"></span></div>'
-                    + (best ? '<span class="pl-ribbon">Best value</span>' : '')
                     + star(i) + star(i + 1) + star(i + 3)
                     + '<div class="pl-art">' + pdBox(c.theme, 'plb' + i, it.duration.toUpperCase(), out) + '</div>'
                     + '<div class="pl-name"><span>' + it.duration + '</span><span class="pl-stock' + (out ? ' out' : '') + '">' + (out ? 'Out of stock' : it.stock + ' in stock') + '</span></div>'
@@ -7092,7 +7091,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/r
             const plans = c.items.map(function (p, j) {
                 const per = p.days ? '฿' + (p.price / p.days).toFixed(2) + '/day' : 'one-time';
                 return '<button type="button" class="pd-plan' + (j === i ? ' on' : '') + '" onclick="showProductDetail(' + ci + ',' + j + ',true)">'
-                    + (p.best ? '<span class="pd-best">Best value</span>' : '')
+                    + ''
                     + '<span class="pd-plan-thumb">' + pdArt(c.theme, 60, 60, 'pdp' + ci + '-' + j) + '</span>'
                     + '<span class="pd-plan-txt"><b>' + p.duration + '</b><span>' + (pdDisc() ? '<s>' + pdFmt(p.price) + '</s> ' : '') + '<em>' + pdFmt(Math.ceil(p.price * (1 - pdDisc() / 100))) + '</em> ' + per + '</span></span></button>';
             }).join('');
@@ -7231,6 +7230,7 @@ const __spd = showProductDetail;
         function cnSet(t) {
             const inp = document.getElementById('cnInput'); if (!inp) return;
             cnReal = t; inp.value = cnBits(t); cnPrev = inp.value.length;
+            if (window.cnFx) window.cnFx(inp.value);
             const w = inp.closest('.cn-in'); if (w) { w.classList.toggle('fill', t.length > 0); if (t.length) { w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); } }
         }
         document.addEventListener('input', function (e) {
@@ -12235,7 +12235,7 @@ html body #productModal .pd-panel-row .pc-wrap .pd-label:not(#_a):not(#_b):not(#
 /* background canvas */
 #bgFx { position:fixed; inset:0; width:100vw; height:100vh; z-index:-1; pointer-events:none; display:block !important; }
 </style>
-<canvas id="bgFx" aria-hidden="true"></canvas>
+
 
 
 <script>
@@ -12419,7 +12419,7 @@ html body #productModal .pd-panel-row .pc-wrap .pd-label:not(#_a):not(#_b):not(#
   (function go() { if (document.getElementById('introFx')) { setTimeout(go, 250); return; } requestAnimationFrame(frame); })();
 })();
 </script>
-<canvas id="sparkleFx" aria-hidden="true"></canvas>
+
 <script>
 (function () {
   var cv = document.getElementById('sparkleFx'); if (!cv) return;
@@ -12610,5 +12610,238 @@ function fit(){try{var rr=R.getBoundingClientRect();document.documentElement.sty
 fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);setTimeout(fit,800);setTimeout(fit,2500);
 if(window.ResizeObserver){new ResizeObserver(fit).observe(L);new ResizeObserver(fit).observe(B);}})();
 </script>
+
+<!-- Coin link: premium binary effect + total Premium key stock -->
+<style>
+html body #coinModal .cnfx{position:relative;overflow:hidden;margin-top:14px;padding:16px 16px 14px;border-radius:22px !important;border:1px solid transparent;background:linear-gradient(#070707,#070707) padding-box,conic-gradient(from var(--cnfx-a),#3a3a3a,#fff,#6b5a2e,#ffe9a8,#3a3a3a,#fff,#3a3a3a) border-box;box-shadow:0 0 34px rgba(255,255,255,.12),0 0 60px rgba(255,214,110,.10);animation:cnfxIn .5s cubic-bezier(.16,1,.3,1),cnfxSpin 4s linear infinite}
+html body #coinModal .cnfx[hidden]{display:none}
+@property --cnfx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes cnfxSpin{to{--cnfx-a:360deg}}
+@keyframes cnfxIn{from{opacity:0;translate:0 10px;scale:.96}}
+html body #coinModal .cnfx-bits{display:grid;grid-template-columns:repeat(24,1fr);gap:4px 0;text-align:center;font:700 15px 'Fira Code',monospace;line-height:1.35}
+html body #coinModal .cnfx-bits span{display:block;transition:none;color:#5c5c5c;-webkit-text-fill-color:currentColor;animation:cnfxTw var(--d) ease-in-out var(--w) infinite}
+html body #coinModal .cnfx-bits span.one{color:#e9e9e9}
+html body #coinModal .cnfx-bits span.gold{color:#ffdf8a}
+html body #coinModal .cnfx-bits span.roll{color:#fff;text-shadow:0 0 10px #fff}
+@keyframes cnfxTw{0%,100%{opacity:.55;text-shadow:none}50%{opacity:1;text-shadow:0 0 8px currentColor,0 0 18px currentColor}}
+html body #coinModal .cnfx-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 48%,rgba(255,226,150,.14) 53%,transparent 63%);translate:-100% 0;animation:cnfxSheen 2.6s ease-in-out infinite}
+@keyframes cnfxSheen{60%,100%{translate:100% 0}}
+html body #coinModal .cnfx-star{position:absolute;pointer-events:none;font-style:normal;color:#fff;-webkit-text-fill-color:currentColor;text-shadow:0 0 10px #fff,0 0 20px #ffd76a;opacity:0;animation:cnfxStar 1.8s ease-in-out infinite}
+@keyframes cnfxStar{0%,100%{opacity:0;scale:.2;rotate:0deg}50%{opacity:1;scale:1;rotate:90deg}}
+html body #coinModal .cnfx-label{margin-top:10px;text-align:center;font:800 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.24em;color:#ffe9a8;-webkit-text-fill-color:currentColor}
+@media(max-width:560px){html body #coinModal .cnfx-bits{grid-template-columns:repeat(16,1fr);font-size:13px}html body #coinModal .cnfx-bits span:nth-child(n+65){display:none}}
+@media(prefers-reduced-motion:reduce){html body #coinModal .cnfx,html body #coinModal .cnfx *{animation:none !important}html body #coinModal .cnfx-bits span{opacity:1}}
+html body #productModal .pl-total{grid-column:1/-1;flex:0 0 100%;justify-self:center;text-align:center;margin:0 0 18px;font:800 13px 'Plus Jakarta Sans',sans-serif;letter-spacing:.18em;color:#fff;-webkit-text-fill-color:currentColor;text-shadow:0 0 14px rgba(255,255,255,.55)}
+</style>
+<script>
+(function () {
+    var box, cells = [], roll = null, had = false, N = 96;
+    var label;
+    function build() {
+        var form = document.querySelector('#coinModal .cn-form'); if (!form) return false;
+        box = document.createElement('div'); box.className = 'cnfx'; box.style.setProperty('border-radius', '24px', 'important'); box.hidden = true; box.setAttribute('aria-hidden', 'true');
+        var grid = document.createElement('div'); grid.className = 'cnfx-bits';
+        for (var i = 0; i < N; i++) {
+            var c = document.createElement('span');
+            c.style.setProperty('--d', (0.9 + Math.random() * 1.8).toFixed(2) + 's');
+            c.style.setProperty('--w', (-Math.random() * 2).toFixed(2) + 's');
+            grid.appendChild(c); cells.push(c);
+        }
+        box.appendChild(grid);
+        var sheen = document.createElement('i'); sheen.className = 'cnfx-sheen'; box.appendChild(sheen);
+        [[4, 8, 16], [92, 12, 13], [48, 2, 11], [8, 72, 12], [88, 68, 18], [66, 44, 10]].forEach(function (p, k) {
+            var s = document.createElement('i'); s.className = 'cnfx-star'; s.textContent = '\u2726';
+            s.style.cssText = 'left:' + p[0] + '%;top:' + p[1] + '%;font-size:' + p[2] + 'px;animation-delay:' + (k * 0.3) + 's';
+            box.appendChild(s);
+        });
+        label = document.createElement('div'); label.className = 'cnfx-label'; box.appendChild(label);
+        form.parentNode.insertBefore(box, form.nextSibling);
+        return true;
+    }
+    function put(c, ch) { c.textContent = ch; c.classList.toggle('one', ch === '1'); }
+    function rnd() { return Math.random() < 0.5 ? '0' : '1'; }
+    window.cnFx = function (bits) {
+        if (!box && !build()) return;
+        if (!bits) { box.hidden = true; had = false; clearInterval(roll); roll = null; return; }
+        box.hidden = false;
+        var fresh = !had; had = true;
+        cells.forEach(function (c, i) { c.classList.toggle('gold', Math.random() < 0.12); c.dataset.b = bits[i % bits.length]; });
+        clearInterval(roll);
+        var t = fresh ? 0 : N;
+        label.textContent = fresh ? 'ENCRYPTING\u2026' : '\u2726 LINK ENCRYPTED \u2726';
+        roll = setInterval(function () {
+            if (!box.offsetParent) return;
+            t += 4;
+            cells.forEach(function (c, i) {
+                var busy = i >= t;
+                c.classList.toggle('roll', busy && Math.random() < 0.2);
+                put(c, busy ? rnd() : (Math.random() < 0.025 ? rnd() : c.dataset.b));
+            });
+            if (t >= N) label.textContent = '\u2726 LINK ENCRYPTED \u2726';
+        }, 70);
+    };
+
+    /* total Premium key stock above the plan cards */
+    var show = window.showProductCategories;
+    if (typeof show === 'function') window.showProductCategories = function () {
+        var r = show.apply(this, arguments);
+        var grid = document.getElementById('productGrid');
+        var total = PRODUCT_CATEGORIES[0].items.reduce(function (n, it) { return n + it.stock; }, 0);
+        var el = document.createElement('div'); el.className = 'pl-total';
+        el.textContent = '\u2726 KEY PREMIUM STOCK : ' + total + ' \u2726';
+        grid.insertBefore(el, grid.firstChild);
+        return r;
+    };
+})();
+</script>
+<!-- Discord sign-in (browser-only implicit grant) + profile menu -->
+<style>
+html body #signModal .ak-dc:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;height:68px;margin:0 0 16px;padding:0 10px;border:2px solid transparent;border-radius:999px !important;background:linear-gradient(#0b0b0d,#0b0b0d) padding-box,conic-gradient(from var(--ak-a),#2a2a2a,#fff,#2a2a2a,#2a2a2a,#fff,#2a2a2a) border-box !important;color:#fff !important;-webkit-text-fill-color:#fff;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 0 26px rgba(255,255,255,.16) !important;animation:akSpin 3s linear infinite;transition:translate .25s,box-shadow .25s,scale .15s}
+@property --ak-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes akSpin{to{--ak-a:360deg}}
+html body #signModal .ak-dc:hover:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){translate:0 -3px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 46px rgba(255,255,255,.42) !important}
+html body #signModal .ak-dc:active:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){scale:.97}
+html body #signModal .ak-dc:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html body #signModal .ak-dc::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.22) 50%,transparent 64%);translate:-100% 0;animation:akShine 2.4s ease-in-out infinite}
+@keyframes akShine{60%,100%{translate:100% 0}}
+.ak-dc .ic,.ak-dc .go{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+html body #signModal .ak-dc .ic:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){border-radius:50% !important;background:linear-gradient(180deg,#fff,#c8c8c8) !important;color:#000;box-shadow:0 0 18px rgba(255,255,255,.55)}
+html body #signModal .ak-dc .go:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){border-radius:50% !important;border:1px solid rgba(255,255,255,.25) !important;transition:background .25s,color .25s,rotate .25s}
+.ak-dc:hover .go{background:#fff;color:#000;rotate:-45deg}
+.ak-dc:hover .ic{animation:akWiggle .5s ease}
+@keyframes akWiggle{30%{rotate:-14deg;scale:1.1}65%{rotate:10deg}}
+.ak-dc svg{width:22px;height:22px}
+.ak-dc .tx{flex:1;text-align:center;line-height:1.3}
+.ak-dc .tx b{display:block;font-size:15px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.ak-dc .tx small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:#9c9ca3;-webkit-text-fill-color:#9c9ca3}
+.ak-dc i{position:absolute;font-style:normal;font-size:11px;animation:akStar 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes akStar{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
+@media(max-width:560px){.ak-dc .tx b{font-size:12px;letter-spacing:.04em;white-space:nowrap}.ak-dc .tx small{font-size:10px;letter-spacing:0;white-space:nowrap}html body #signModal .ak-dc .go:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39):not(#_z40){display:none}}
+@media(prefers-reduced-motion:reduce){html body #signModal .ak-dc:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39),html body #signModal .ak-dc::after,.ak-dc i{animation:none}}
+html body #akMenu{position:fixed;top:80px;right:20px;z-index:2000;width:340px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px);overflow-y:auto;padding:18px 14px 8px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:#08080a;box-shadow:0 30px 80px rgba(0,0,0,.8);font-family:'Plus Jakarta Sans',sans-serif;color:#fff}
+html body #akMenu[hidden]{display:none}
+@media(max-width:820px){html body #akMenu{top:auto;bottom:92px;right:12px;left:12px;width:auto;margin:0 auto}}
+#akMenu .wm{position:absolute;right:-30px;top:170px;font:900 74px 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.04);transform:rotate(-32deg);pointer-events:none;white-space:nowrap}
+#akMenu .hd{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+#akMenu .av{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#1c1c20;border:1px solid rgba(255,255,255,.25)}
+#akMenu .av img{width:100%;height:100%;object-fit:cover}
+#akMenu .av svg{width:28px;height:28px}
+#akMenu .hd div{min-width:0}
+#akMenu .nm{display:block;font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#akMenu .sub{display:block;font:500 12px 'Fira Code',monospace;color:#8b8b92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#akMenu .bal{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:8px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.04)}
+#akMenu .bal small{display:block;font:600 11px 'Fira Code',monospace;letter-spacing:.14em;color:#8b8b92}
+#akMenu .bal b{font-size:26px}
+html body #akMenu .top:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){padding:11px 20px;border:0;border-radius:999px !important;background:#fff !important;color:#000 !important;-webkit-text-fill-color:#000;font-weight:700;cursor:pointer}
+html body #akMenu .it:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:14px 10px;border:0;border-radius:12px !important;background:transparent !important;box-shadow:none !important;color:#f2f2f4 !important;-webkit-text-fill-color:currentColor;font:600 15px 'Plus Jakarta Sans',sans-serif;text-align:left;cursor:pointer}
+html body #akMenu .it:hover:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){background:rgba(255,255,255,.08) !important}
+html body #akMenu .it.out:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){margin-top:6px;border-top:1px solid rgba(255,255,255,.1);border-radius:0 !important;color:#9a9aa0 !important}
+#akMenu .it svg{width:20px;height:20px;flex:none;color:#9a9aa0}
+#siBtn img.ak-pfp{width:100%;height:100%;border-radius:50%;object-fit:cover}
+</style>
+<script>
+(function () {
+    var CLIENT_ID = '1584531912209342547';
+    var REDIRECT = 'https://matilz.vercel.app/';   /* must match the Developer Portal exactly */
+    var STATE = 'akariDcState';
+
+    function login() {
+        var a = new Uint8Array(16); crypto.getRandomValues(a);
+        var st = Array.from(a, function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+        aset(STATE, st);
+        location.href = 'https://discord.com/oauth2/authorize?' + new URLSearchParams({ client_id: CLIENT_ID, response_type: 'token', redirect_uri: REDIRECT, scope: 'identify', state: st });
+    }
+
+    function finish() {
+        var h = new URLSearchParams(location.hash.slice(1));
+        var token = h.get('access_token'), err = h.get('error'), st = h.get('state');
+        if (!token && !err) return;
+        history.replaceState(null, '', location.pathname + location.search);   /* take the token out of the address bar */
+        var want = aget(STATE); adel(STATE);
+        if (err || !want || st !== want) { showNotify('DISCORD', 'SIGN IN CANCELLED - PLEASE TRY AGAIN', false); return; }
+        fetch('https://discord.com/api/users/@me', { headers: { Authorization: 'Bearer ' + token } })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (u) {
+                var users = siUsers(), key = u.username;
+                if (users[key] && users[key].dc !== u.id) key = u.username + ' (Discord)';
+                var av = u.avatar ? 'https://cdn.discordapp.com/avatars/' + u.id + '/' + u.avatar + '.png?size=128' : '';
+                users[key] = { dc: u.id, show: u.global_name || u.username, pfp: av, av: 'cat', t: Date.now() };
+                aset('akariUsers', JSON.stringify(users)); aset('akariUser', key);
+                siNav(); showNotify('DISCORD', 'SIGNED IN AS ' + u.username.toUpperCase(), true); openMenu();
+            })
+            .catch(function () { showNotify('DISCORD', 'COULD NOT READ YOUR DISCORD PROFILE', false); });
+    }
+
+    function ico(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; }
+    var ITEMS = [
+        ['My account', '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', function () { fullAccount(); }],
+        ['My keys', '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>', function () { openBackpack(); }],
+        ['Shop', '<path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 016 0v2"/>', function () { openProduct(); }],
+        ['Get a free key', '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 2 5 5 8 7M12 7c3-5 7-2 4 0"/>', function () { openFreeKey(); }],
+        ['Log out', '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>', function () { siOut(); closeSign(); }]
+    ];
+    var menu, fullAccount;
+
+    function build() {
+        menu = document.createElement('div'); menu.id = 'akMenu'; menu.hidden = true; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'Profile menu');
+        menu.innerHTML = '<span class="wm" aria-hidden="true">AKARI HUB</span><div class="hd"><span class="av"></span><div><span class="nm"></span><span class="sub"></span></div></div>'
+            + '<div class="bal"><span><small>CREDIT BALANCE</small><b></b></span><button type="button" class="top">Top up</button></div>';
+        ITEMS.forEach(function (it, i) {
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'it' + (i === ITEMS.length - 1 ? ' out' : '');
+            b.innerHTML = ico(it[1]) + '<span>' + it[0] + '</span>';
+            b.onclick = function (e) { e.stopPropagation(); menu.hidden = true; it[2](); };
+            menu.appendChild(b);
+        });
+        menu.querySelector('.top').onclick = function (e) { e.stopPropagation(); menu.hidden = true; openCoin(); };
+        document.body.appendChild(menu);
+        round(menu, 24); round(menu.querySelector('.bal'), 16); round(menu.querySelector('.av'), 999); round(menu.querySelector('.top'), 999);
+    }
+    function round(el, px) { el.style.setProperty('border-radius', px + 'px', 'important'); }
+
+    function openMenu() {
+        if (!menu) build();
+        var me = siMe(); if (!me) return;
+        var u = siUsers()[me], av = menu.querySelector('.av');
+        if (u.pfp) { var img = new Image(); img.src = u.pfp; img.alt = ''; av.replaceChildren(img); } else av.innerHTML = SI_AN[siAvOf(me)];
+        menu.querySelector('.nm').textContent = u.show || me;
+        menu.querySelector('.sub').textContent = u.dc ? 'Discord \u00b7 ' + u.dc : 'Akari account \u00b7 ' + me;
+        menu.querySelector('.bal b').textContent = '\u0e3f' + Math.round(coinGet());
+        menu.hidden = false;
+    }
+
+    function start() {
+        var box = document.getElementById('siOut');
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'ak-dc'; b.onclick = login;
+        b.innerHTML = '<span class="ic">' + ico('<path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/>') + '</span>'
+            + '<span class="tx"><b>Continue with Discord</b><small>One tap sign in \u00b7 No password</small></span>'
+            + '<span class="go">' + ico('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</span>'
+            + '<i style="left:19%;top:10px">\u2726</i><i style="right:20%;bottom:8px;animation-delay:.7s">\u2726</i><i style="right:28%;top:8px;animation-delay:1.2s">\u2726</i>';
+        box.insertBefore(b, box.firstChild); round(b, 999);
+
+        fullAccount = window.openSign;
+        window.openSign = function (e) {
+            if (!siMe()) return fullAccount(e);
+            if (e && e.stopPropagation) e.stopPropagation();
+            if (menu && !menu.hidden) menu.hidden = true; else openMenu();
+        };
+        var nav = window.siNav;
+        window.siNav = function () {
+            nav();
+            var me = siMe(), u = me && siUsers()[me], btn = document.getElementById('siBtn');
+            if (u && u.pfp && btn) { var sv = btn.querySelector('svg, img.ak-pfp'); if (sv) { var img = new Image(); img.src = u.pfp; img.alt = ''; img.className = 'ak-pfp'; sv.replaceWith(img); } }
+            else if (btn) { var old = btn.querySelector('img.ak-pfp'); if (old) { old.outerHTML = btn.dataset.ic; nav(); } }
+        };
+        window.siNav();
+        document.addEventListener('click', function (e) { if (menu && !menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) menu.hidden = true; });
+        finish();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<style>/* background effects off */
+html body::before,html body::after{content:none !important;animation:none !important}
+html body #gridLayer{display:none !important}
+</style>
 </body>
 </html>
