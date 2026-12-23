@@ -7961,7 +7961,7 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
             if (!osValidKey(v)) { osShake(); osLive(); if (osIsFree(v)) showNotify('FREE KEY', 'FREE KEYS CANNOT BE USED IN PREMIUM - BUY FROM PRODUCT', false); else showNotify('INVALID KEY', 'ONLY KEYS BOUGHT FROM PRODUCT WORK IN PREMIUM', false); return; }
             osRedeeming = true; const go = document.getElementById('osRedeemGo'), tx = document.getElementById('osRedeemTxt'), st = document.getElementById('osVstep'), pc = document.getElementById('osVpct');
             inp.disabled = true; go.classList.add('run'); st.textContent = 'Verifying Akari...'; let left = 3; pc.textContent = 'Please wait ' + left + ' s';
-            const stepsTxt = ['Checking key...', 'Verifying signature...', 'Unlocking Premium...'];
+            const stepsTxt = ['Verifying Akari...', 'Verifying Akari...', 'Verifying Akari...'];
             const pv = setInterval(() => { left--; if (left > 0) { pc.textContent = 'Please wait ' + left + ' s'; st.textContent = stepsTxt[3 - left - 1] || stepsTxt[2]; } else clearInterval(pv); }, 1000);
             showNotify('VERIFYING PREMIUM', 'AUTHENTICATING KEY... PLEASE WAIT', true);
             setTimeout(() => {
@@ -8318,7 +8318,7 @@ loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/NKVNdDwJBO6kdzRi/raw"))(
             if (!osValidKey(val)) { showNotify("INVALID PREMIUM KEY", osIsFree(val) ? "FREE KEYS CANNOT BE USED IN PREMIUM - BUY FROM PRODUCT" : "ONLY KEYS BOUGHT FROM PRODUCT WORK IN PREMIUM", false); return; }
             isVerifyingRedeem = true;
             const go = document.getElementById('redeemGo'), txt = document.getElementById('redeemGoText');
-            const bar = document.getElementById('redeemBar'), fill = document.getElementById('redeemFill'), rdT0 = performance.now(), rdTx = ['Checking key\u2026', 'Verifying signature\u2026', 'Unlocking Premium\u2026'];
+            const bar = document.getElementById('redeemBar'), fill = document.getElementById('redeemFill'), rdT0 = performance.now(), rdTx = ['Verifying Akari\u2026', 'Verifying Akari\u2026', 'Verifying Akari\u2026'];
             const rdI = setInterval(function () { const pc = Math.min(100, Math.round((performance.now() - rdT0) / 30)); document.getElementById('redeemPct').textContent = pc + '%'; document.getElementById('redeemStep').textContent = rdTx[Math.min(2, Math.floor(pc / 34))]; }, 60);
             go.disabled = true; inp.disabled = true; txt.textContent = 'VERIFYING...';
             bar.hidden = false;
@@ -12588,15 +12588,18 @@ function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function stars(n){var h='';for(var i=1;i<=5;i++)h+='<i class="'+(i<=n?'on':'')+'">'+STAR+'</i>';return h}
 var val=0,list=document.getElementById('rvList');if(!list)return;
-function render(){var mine=load(),all=AKARI_REVIEWS.map(function(r){return{n:r.name,s:r.stars,t:r.text,m:0}}).concat(mine.map(function(r){return{n:r.n,s:r.s,t:r.t,m:1}}));
-list.innerHTML=all.map(function(r){return'<article class="rv-card"><div class="rv-av">'+esc((r.n||'?').charAt(0).toUpperCase())+'</div><div class="rv-body"><div class="rv-top"><b>'+esc(r.n)+'</b><span class="rv-stars">'+stars(r.s)+'</span></div><p>'+esc(r.t)+'</p>'+(r.m?'<small>Only visible on this device</small>':'')+'</div></article>'}).join('');
+function render(){var mine=load(),all=AKARI_REVIEWS.map(function(r){return{n:r.name,s:r.stars,t:r.text,m:0}}).concat(mine.map(function(r,i){return{n:r.n,s:r.s,t:r.t,m:1,i:i}}));
+list.innerHTML=all.map(function(r){return'<article class="rv-card"><div class="rv-av">'+esc((r.n||'?').charAt(0).toUpperCase())+'</div><div class="rv-body"><div class="rv-top"><b>'+esc(r.n)+'</b><span class="rv-stars">'+stars(r.s)+'</span></div><p>'+esc(r.t)+'</p>'+(r.m?'<small>Only visible on this device</small><button type="button" class="rv-del" data-i="'+r.i+'">Delete</button>':'')+'</div></article>'}).join('');
 var c=all.length,avg=c?all.reduce(function(a,r){return a+r.s},0)/c:0;
 document.getElementById('rvScore').querySelector('b').textContent=c?avg.toFixed(1):'-';
 document.getElementById('rvScoreStars').innerHTML=stars(Math.round(avg));
 document.getElementById('rvCount').textContent=c?c+(c===1?' review':' reviews'):'No reviews yet';
 document.getElementById('rvNote').style.display=c?'none':''}
+list.addEventListener('click',function(e){var b=e.target.closest('.rv-del');if(!b)return;
+if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to delete';b._t=setTimeout(function(){b.classList.remove('sure');b.textContent='Delete'},3000);return}
+clearTimeout(b._t);var a=load();a.splice(+b.dataset.i,1);save(a);render();try{showNotify('REVIEW','COMMENT DELETED',true)}catch(er){}});
 var pick=document.getElementById('rvPick');
-pick.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;val=+b.dataset.v;[].forEach.call(pick.children,function(x,i){x.classList.toggle('on',i<val);x.setAttribute('aria-checked',(i+1)===val?'true':'false')})});
+pick.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=+b.dataset.v;val=v===val?0:v;b.blur();[].forEach.call(pick.children,function(x,i){x.classList.toggle('on',i<val);x.setAttribute('aria-checked',(i+1)===val?'true':'false')})});
 window.rvSubmit=function(e){e.preventDefault();var n=document.getElementById('rvName').value.trim()||(typeof siMe==='function'?siMe():''),t=document.getElementById('rvText').value.trim();
 if(!val){pick.classList.remove('shake');void pick.offsetWidth;pick.classList.add('shake');return false}
 if(!n||!t){(n?document.getElementById('rvText'):document.getElementById('rvName')).focus();return false}
@@ -12696,17 +12699,17 @@ html body #productModal .pl-total{grid-column:1/-1;flex:0 0 100%;justify-self:ce
 </script>
 <!-- Discord sign-in (browser-only implicit grant) + profile menu -->
 <style>
-html body #signModal .ak-dc:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;height:68px;margin:0 0 16px;padding:0 10px;border:2px solid transparent;border-radius:999px !important;background:linear-gradient(#0b0b0d,#0b0b0d) padding-box,conic-gradient(from var(--ak-a),#2a2a2a,#fff,#2a2a2a,#2a2a2a,#fff,#2a2a2a) border-box !important;color:#fff !important;-webkit-text-fill-color:#fff;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 0 26px rgba(255,255,255,.16) !important;animation:akSpin 3s linear infinite;transition:translate .25s,box-shadow .25s,scale .15s}
+html body #akMenu .ak-dc:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;height:68px;margin:6px 0 10px;padding:0 10px;border:2px solid transparent;border-radius:999px !important;background:linear-gradient(#0b0b0d,#0b0b0d) padding-box,conic-gradient(from var(--ak-a),#2a2a2a,#fff,#2a2a2a,#2a2a2a,#fff,#2a2a2a) border-box !important;color:#fff !important;-webkit-text-fill-color:#fff;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 0 26px rgba(255,255,255,.16) !important;animation:akSpin 3s linear infinite;transition:translate .25s,box-shadow .25s,scale .15s}
 @property --ak-a{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes akSpin{to{--ak-a:360deg}}
-html body #signModal .ak-dc:hover:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){translate:0 -3px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 46px rgba(255,255,255,.42) !important}
-html body #signModal .ak-dc:active:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){scale:.97}
-html body #signModal .ak-dc:focus-visible{outline:2px solid #fff;outline-offset:3px}
-html body #signModal .ak-dc::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.22) 50%,transparent 64%);translate:-100% 0;animation:akShine 2.4s ease-in-out infinite}
+html body #akMenu .ak-dc:hover:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){translate:0 -3px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 46px rgba(255,255,255,.42) !important}
+html body #akMenu .ak-dc:active:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){scale:.97}
+html body #akMenu .ak-dc:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html body #akMenu .ak-dc::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.22) 50%,transparent 64%);translate:-100% 0;animation:akShine 2.4s ease-in-out infinite}
 @keyframes akShine{60%,100%{translate:100% 0}}
 .ak-dc .ic,.ak-dc .go{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
-html body #signModal .ak-dc .ic:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){border-radius:50% !important;background:linear-gradient(180deg,#fff,#c8c8c8) !important;color:#000;box-shadow:0 0 18px rgba(255,255,255,.55)}
-html body #signModal .ak-dc .go:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){border-radius:50% !important;border:1px solid rgba(255,255,255,.25) !important;transition:background .25s,color .25s,rotate .25s}
+html body #akMenu .ak-dc .ic:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){border-radius:50% !important;background:linear-gradient(180deg,#fff,#c8c8c8) !important;color:#000;box-shadow:0 0 18px rgba(255,255,255,.55)}
+html body #akMenu .ak-dc .go:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){border-radius:50% !important;border:1px solid rgba(255,255,255,.25) !important;transition:background .25s,color .25s,rotate .25s}
 .ak-dc:hover .go{background:#fff;color:#000;rotate:-45deg}
 .ak-dc:hover .ic{animation:akWiggle .5s ease}
 @keyframes akWiggle{30%{rotate:-14deg;scale:1.1}65%{rotate:10deg}}
@@ -12716,8 +12719,8 @@ html body #signModal .ak-dc .go:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4
 .ak-dc .tx small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:#9c9ca3;-webkit-text-fill-color:#9c9ca3}
 .ak-dc i{position:absolute;font-style:normal;font-size:11px;animation:akStar 1.8s ease-in-out infinite;pointer-events:none}
 @keyframes akStar{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
-@media(max-width:560px){.ak-dc .tx b{font-size:12px;letter-spacing:.04em;white-space:nowrap}.ak-dc .tx small{font-size:10px;letter-spacing:0;white-space:nowrap}html body #signModal .ak-dc .go:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39):not(#_z40){display:none}}
-@media(prefers-reduced-motion:reduce){html body #signModal .ak-dc:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39),html body #signModal .ak-dc::after,.ak-dc i{animation:none}}
+@media(max-width:560px){.ak-dc .tx b{font-size:12px;letter-spacing:.04em;white-space:nowrap}.ak-dc .tx small{font-size:10px;letter-spacing:0;white-space:nowrap}html body #akMenu .ak-dc .go:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39):not(#_z40){display:none}}
+@media(prefers-reduced-motion:reduce){html body #akMenu .ak-dc:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39),html body #akMenu .ak-dc::after,.ak-dc i{animation:none}}
 html body #akMenu{position:fixed;top:80px;right:20px;z-index:2000;width:340px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px);overflow-y:auto;padding:18px 14px 8px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:#08080a;box-shadow:0 30px 80px rgba(0,0,0,.8);font-family:'Plus Jakarta Sans',sans-serif;color:#fff}
 html body #akMenu[hidden]{display:none}
 @media(max-width:820px){html body #akMenu{top:auto;bottom:92px;right:12px;left:12px;width:auto;margin:0 auto}}
@@ -12737,7 +12740,13 @@ html body #akMenu .it:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5
 html body #akMenu .it:hover:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){background:rgba(255,255,255,.08) !important}
 html body #akMenu .it.out:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(#_z5):not(#_z6):not(#_z7):not(#_z8):not(#_z9):not(#_z10):not(#_z11):not(#_z12):not(#_z13):not(#_z14):not(#_z15):not(#_z16):not(#_z17):not(#_z18):not(#_z19):not(#_z20):not(#_z21):not(#_z22):not(#_z23):not(#_z24):not(#_z25):not(#_z26):not(#_z27):not(#_z28):not(#_z29):not(#_z30):not(#_z31):not(#_z32):not(#_z33):not(#_z34):not(#_z35):not(#_z36):not(#_z37):not(#_z38):not(#_z39){margin-top:6px;border-top:1px solid rgba(255,255,255,.1);border-radius:0 !important;color:#9a9aa0 !important}
 #akMenu .it svg{width:20px;height:20px;flex:none;color:#9a9aa0}
-#siBtn img.ak-pfp{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#akMenu .ak-dc .go{display:none !important}
+#akMenu .ak-dc .tx b{font-size:11.5px;letter-spacing:.03em;white-space:nowrap}
+#akMenu .ak-dc .tx small{font-size:10px;letter-spacing:0}
+#akMenu .ak-dc i{display:none}
+#akMenu{z-index:2147482000 !important}
+/* Discord is the only way to sign in */
+html body #signModal :is(#siBan,.si-top,#siTabs,#siForm,.si-note,#siOut){display:none !important}
 </style>
 <script>
 (function () {
@@ -12793,44 +12802,74 @@ html body #akMenu .it.out:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(
             menu.appendChild(b);
         });
         menu.querySelector('.top').onclick = function (e) { e.stopPropagation(); menu.hidden = true; openCoin(); };
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'ak-dc'; b.onclick = login;
+        b.innerHTML = '<span class="ic">' + ico('<path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/>') + '</span>'
+            + '<span class="tx"><b>Continue with Discord</b><small>One tap sign in \u00b7 No password</small></span>'
+            + '<span class="go">' + ico('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</span>'
+            + '<i style="left:19%;top:10px">\u2726</i><i style="right:20%;bottom:8px;animation-delay:.7s">\u2726</i><i style="right:28%;top:8px;animation-delay:1.2s">\u2726</i>';
+        menu.appendChild(b);
         document.body.appendChild(menu);
+        round(b, 999);
         round(menu, 24); round(menu.querySelector('.bal'), 16); round(menu.querySelector('.av'), 999); round(menu.querySelector('.top'), 999);
     }
     function round(el, px) { el.style.setProperty('border-radius', px + 'px', 'important'); }
 
     function openMenu() {
         if (!menu) build();
-        var me = siMe(); if (!me) return;
-        var u = siUsers()[me], av = menu.querySelector('.av');
+        var me = siMe(), av = menu.querySelector('.av');
+        menu.querySelectorAll('.it').forEach(function (x) { x.style.setProperty('display', me ? 'flex' : 'none', 'important'); });
+        menu.querySelector('.ak-dc').style.setProperty('display', me ? 'none' : 'flex', 'important');
+        menu.querySelector('.bal b').textContent = '\u0e3f' + Math.round(coinGet());
+        if (!me) {
+            av.innerHTML = SI_AN.cat;
+            menu.querySelector('.nm').textContent = 'Guest';
+            menu.querySelector('.sub').textContent = 'Not signed in';
+            menu.hidden = false; return;
+        }
+        var u = siUsers()[me];
         if (u.pfp) { var img = new Image(); img.src = u.pfp; img.alt = ''; av.replaceChildren(img); } else av.innerHTML = SI_AN[siAvOf(me)];
         menu.querySelector('.nm').textContent = u.show || me;
         menu.querySelector('.sub').textContent = u.dc ? 'Discord \u00b7 ' + u.dc : 'Akari account \u00b7 ' + me;
-        menu.querySelector('.bal b').textContent = '\u0e3f' + Math.round(coinGet());
         menu.hidden = false;
     }
 
     function start() {
-        var box = document.getElementById('siOut');
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'ak-dc'; b.onclick = login;
-        b.innerHTML = '<span class="ic">' + ico('<path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/>') + '</span>'
-            + '<span class="tx"><b>Continue with Discord</b><small>One tap sign in \u00b7 No password</small></span>'
-            + '<span class="go">' + ico('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</span>'
-            + '<i style="left:19%;top:10px">\u2726</i><i style="right:20%;bottom:8px;animation-delay:.7s">\u2726</i><i style="right:28%;top:8px;animation-delay:1.2s">\u2726</i>';
-        box.insertBefore(b, box.firstChild); round(b, 999);
-
         fullAccount = window.openSign;
         window.openSign = function (e) {
-            if (!siMe()) return fullAccount(e);
             if (e && e.stopPropagation) e.stopPropagation();
-            if (menu && !menu.hidden) menu.hidden = true; else openMenu();
+            var was = menu && !menu.hidden;
+            /* wait for the current click to finish, or the outside-click handler closes the panel again */
+            setTimeout(function () { if (was) menu.hidden = true; else openMenu(); }, 0);
         };
         var nav = window.siNav;
-        window.siNav = function () {
-            nav();
-            var me = siMe(), u = me && siUsers()[me], btn = document.getElementById('siBtn');
-            if (u && u.pfp && btn) { var sv = btn.querySelector('svg, img.ak-pfp'); if (sv) { var img = new Image(); img.src = u.pfp; img.alt = ''; img.className = 'ak-pfp'; sv.replaceWith(img); } }
-            else if (btn) { var old = btn.querySelector('img.ak-pfp'); if (old) { old.outerHTML = btn.dataset.ic; nav(); } }
-        };
+        function css(el, o) { for (var k in o) el.style.setProperty(k, o[k], 'important'); }
+        var BTN = ['width', 'min-width', 'height', 'padding', 'border-radius', 'gap', 'overflow', 'align-items', 'justify-content'];
+        function chip() {
+            if (!siMe()) closeSign();
+            var btn = document.getElementById('siBtn'); if (!btn) return;
+            var me = siMe(), u = me && siUsers()[me], old = btn.querySelector('.ak-chip');
+            if (old) old.remove();
+            Array.from(btn.children).forEach(function (c) { c.style.removeProperty('display'); });
+            BTN.forEach(function (k) { btn.style.removeProperty(k); });
+            if (!u) return;
+            Array.from(btn.children).forEach(function (c) { css(c, { display: 'none' }); });
+            css(btn, { width: 'auto', 'min-width': '0', height: '44px', padding: '4px 14px 4px 4px', 'border-radius': '999px', gap: '0', overflow: 'hidden', 'align-items': 'center', 'justify-content': 'flex-start' });
+            var w = document.createElement('span'), av = document.createElement('span'), bal = document.createElement('b');
+            w.className = 'ak-chip';
+            css(w, { display: 'flex', 'align-items': 'center', gap: '9px', 'white-space': 'nowrap' });
+            css(av, { display: 'grid', 'place-items': 'center', width: '34px', height: '34px', flex: 'none', overflow: 'hidden', 'border-radius': '50%', border: '1px solid rgba(255,255,255,.35)' });
+            if (u.pfp) {
+                var img = new Image(); img.src = u.pfp; img.alt = '';
+                css(img, { display: 'block', width: '100%', height: '100%', margin: '0', 'object-fit': 'cover', 'border-radius': '50%' });
+                av.appendChild(img);
+            } else { av.innerHTML = SI_AN[siAvOf(me)]; css(av.firstElementChild, { width: '22px', height: '22px', margin: '0' }); }
+            bal.textContent = '\u0e3f' + Math.round(coinGet()).toLocaleString('en-US');
+            css(bal, { font: "800 14px 'Plus Jakarta Sans', sans-serif", color: '#fff', '-webkit-text-fill-color': '#fff', 'letter-spacing': '0' });
+            w.appendChild(av); w.appendChild(bal); btn.appendChild(w);
+        }
+        window.siNav = function () { nav(); chip(); };
+        var render = window.coinRender;
+        window.coinRender = function () { var r = render.apply(this, arguments); chip(); return r; };
         window.siNav();
         document.addEventListener('click', function (e) { if (menu && !menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) menu.hidden = true; });
@@ -12842,6 +12881,265 @@ html body #akMenu .it.out:not(#_z0):not(#_z1):not(#_z2):not(#_z3):not(#_z4):not(
 <style>/* background effects off */
 html body::before,html body::after{content:none !important;animation:none !important}
 html body #gridLayer{display:none !important}
+</style>
+<!-- New background: spotlights, binary rain, 3D grid floor -->
+<style>
+#akBg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(70% 45% at 50% -5%,#2a2a30 0%,transparent 70%),#030304}
+#akBg .beam{position:absolute;top:-20vh;width:22vw;min-width:140px;height:110vh;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,0) 80%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(14px);animation:akSwing 11s ease-in-out infinite alternate}
+#akBg .l{left:4vw;--a:-34deg;--b:-8deg}
+#akBg .r{right:4vw;--a:34deg;--b:8deg;animation-delay:-5s}
+@keyframes akSwing{from{rotate:var(--a)}to{rotate:var(--b)}}
+#akBg .floor{position:absolute;left:-50%;right:-50%;bottom:0;height:44vh;perspective:320px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+#akBg .floor i{position:absolute;left:0;right:0;bottom:0;height:220%;transform-origin:50% 100%;transform:rotateX(68deg);overflow:hidden}
+#akBg .floor i::before{content:'';position:absolute;left:0;right:0;top:-64px;bottom:0;background-image:linear-gradient(rgba(255,255,255,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.34) 1px,transparent 1px);background-size:64px 64px;background-position:center top;animation:akRun 1.6s linear infinite}
+@keyframes akRun{to{translate:0 64px}}
+#akBg .horizon{position:absolute;left:10%;right:10%;bottom:30vh;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);box-shadow:0 0 40px 8px rgba(255,255,255,.14)}
+#akBg .rain{position:absolute;top:0;width:14px;font:700 13px/18px 'Fira Code',monospace;text-align:center;white-space:pre;color:#fff;opacity:var(--o);-webkit-mask-image:linear-gradient(180deg,transparent,#000);mask-image:linear-gradient(180deg,transparent,#000);translate:0 -100%;animation:akFall var(--d) linear var(--w) infinite}
+@keyframes akFall{to{translate:0 100vh}}
+@media(prefers-reduced-motion:reduce){#akBg *,#akBg *::before{animation:none !important}#akBg .rain{display:none}}
+</style>
+<script>
+(function () {
+    var bg = document.createElement('div'); bg.id = 'akBg'; bg.setAttribute('aria-hidden', 'true');
+    bg.innerHTML = '<span class="horizon"></span><span class="floor"><i></i></span>';
+    var n = window.innerWidth < 700 ? 9 : 22;
+    for (var i = 0; i < n; i++) {
+        var c = document.createElement('span'), t = '';
+        for (var k = 8 + Math.floor(Math.random() * 12); k > 0; k--) t += (Math.random() < 0.5 ? '0' : '1') + '\n';
+        c.className = 'rain'; c.textContent = t;
+        c.style.cssText = 'left:' + ((i + Math.random() * 0.6) * 100 / n) + '%;--o:' + (0.08 + Math.random() * 0.2).toFixed(2) + ';--d:' + (7 + Math.random() * 9).toFixed(1) + 's;--w:' + (-Math.random() * 16).toFixed(1) + 's';
+        bg.appendChild(c);
+    }
+    document.body.insertBefore(bg, document.body.firstChild);
+})();
+</script>
+<style>/* A logo: no circles */
+html body svg :is(circle.lg-r,circle.lg-r2,circle.tb-ring,circle.dl-ring,circle[cx="24"][cy="30"][r="1.100"],circle[cx="24"][cy="30"][r="1.1"]){display:none !important}
+</style>
+<!-- Premium script page: dashboard under the code window -->
+<style>
+#akDeck{width:100%;margin-top:16px;display:grid;gap:12px;grid-template-columns:repeat(3,1fr);font-family:'Plus Jakarta Sans',sans-serif;color:#fff;text-align:left}
+#akDeck .bx{position:relative;overflow:hidden;min-width:0;padding:16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#17171a,#08080a)}
+#akDeck .bx::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.09) 50%,transparent 62%);translate:-100% 0;animation:akDk 4.5s ease-in-out infinite}
+#akDeck .bx:nth-child(2)::after{animation-delay:.3s}#akDeck .bx:nth-child(3)::after{animation-delay:.6s}
+@keyframes akDk{45%,100%{translate:100% 0}}
+#akDeck small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:#8d8d95;margin-bottom:6px}
+#akDeck b.v{display:block;font-size:20px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#akDeck .wide{grid-column:1/-1}
+#akDeck .term{font:600 12px/22px 'Fira Code',monospace;height:122px;color:#cfcfd4}
+#akDeck .term p{margin:0;white-space:nowrap;overflow:hidden;width:0;animation:akType .7s steps(34) forwards}
+#akDeck .term p:nth-of-type(2){animation-delay:.7s}#akDeck .term p:nth-of-type(3){animation-delay:1.4s}#akDeck .term p:nth-of-type(4){animation-delay:2.1s}
+@keyframes akType{to{width:100%}}
+#akDeck .eq{display:flex;align-items:flex-end;gap:3px;height:38px}
+#akDeck .eq i{flex:1;height:100%;background:linear-gradient(0deg,#444,#fff);transform-origin:bottom;animation:akEq 1.2s ease-in-out infinite alternate}
+@keyframes akEq{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+html body #akDeck button{padding:14px;border:1px solid rgba(255,255,255,.22);background:#101013 !important;color:#fff !important;-webkit-text-fill-color:#fff;font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+html body #akDeck button:hover{background:#fff !important;color:#000 !important;-webkit-text-fill-color:#000}
+#akDeck .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#osWinP[hidden] + #akDeck{display:none}
+@media(max-width:560px){#akDeck{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#akDeck *,#akDeck *::after{animation:none !important}#akDeck .term p{width:100%}}
+</style>
+<script>
+(function () {
+    function start() {
+        var win = document.getElementById('osWinP'); if (!win) return;
+        var d = document.createElement('div'); d.id = 'akDeck';
+        var eq = ''; for (var i = 0; i < 28; i++) eq += '<i style="animation-delay:-' + (Math.random() * 1.2).toFixed(2) + 's;animation-duration:' + (0.7 + Math.random()).toFixed(2) + 's"></i>';
+        d.innerHTML = '<div class="bx"><small>PLAN</small><b class="v" data-k="plan"></b></div>'
+            + '<div class="bx"><small>TIME LEFT</small><b class="v" data-k="left"></b></div>'
+            + '<div class="bx"><small>SIGNAL</small><div class="eq" aria-hidden="true">' + eq + '</div></div>'
+            + '<div class="bx wide term"><small>AKARI TERMINAL</small><p>&gt; key accepted</p><p>&gt; premium script unlocked</p><p>&gt; step 1: press COPY</p><p>&gt; step 2: join a map and run it _</p></div>'
+            + '<div class="acts"><button type="button">Supported maps</button><button type="button">My keys</button></div>';
+        win.parentNode.insertBefore(d, win.nextSibling);
+        d.querySelectorAll('.bx, button').forEach(function (e) { e.style.setProperty('border-radius', '18px', 'important'); });
+        var btn = d.querySelectorAll('button');
+        btn[0].onclick = function () { closeOurScript(); document.getElementById('universalBtn').click(); };
+        btn[1].onclick = function (e) { e.stopPropagation(); closeOurScript(); openBackpack(); };
+        function put(k, v) { var el = d.querySelector('[data-k="' + k + '"]'); if (el.textContent !== v) el.textContent = v; }
+        function tick() {
+            if (win.hidden || !win.offsetParent) return;
+            var key = osSavedKey(), it = bkItems().find(function (x) { return x.key === key; });
+            if (!it) { put('plan', 'Premium'); put('left', '--'); return; }
+            if (!it.days) { put('plan', 'Lifetime'); put('left', '\u221e Forever'); return; }
+            var s = Math.max(0, Math.floor((it.ts + it.days * 86400000 - Date.now()) / 1000));
+            put('plan', Math.round(it.days) + ' Days');
+            put('left', Math.floor(s / 86400) + 'd ' + [s / 3600 % 24, s / 60 % 60, s % 60].map(function (n) { return ('0' + Math.floor(n)).slice(-2); }).join(':'));
+        }
+        setInterval(tick, 1000); new MutationObserver(tick).observe(win, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<style>/* logo click: no square frame */
+html body #topNav .tn-brand.tn-brand::after,html body #topNav .tn-brand.tn-brand.tb-hit::after{content:none !important;display:none !important;animation:none !important}
+html body #topNav .tn-brand{outline:none !important;-webkit-tap-highlight-color:transparent}
+html body #topNav .tn-brand:focus-visible{text-decoration:underline}
+</style>
+<!-- Coin: binary burst on redeem + new cooldown panel -->
+<style>
+@media(max-width:560px){html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39) .cd-tx{align-items:center;text-align:center;flex:0 0 100%}}
+@property --akc{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes akcSpin{to{--akc:360deg}}
+html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39):not([hidden]){position:relative;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 24px;padding:22px 20px !important;border:2px solid transparent !important;border-radius:30px !important;background:linear-gradient(#060607,#060607) padding-box,conic-gradient(from var(--akc),#222,#fff,#222,#222,#fff,#222) border-box !important;box-shadow:0 0 40px rgba(255,255,255,.16) !important;color:#fff !important;animation:akcSpin 3s linear infinite}
+html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39).slam{animation:cdSlam .7s cubic-bezier(.2,.9,.3,1.2),akcSpin 3s linear infinite}
+html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39) .cd-tx b{background:none !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:0 0 18px rgba(255,255,255,.8),3px 0 rgba(255,255,255,.18),-3px 0 rgba(255,255,255,.18) !important}
+html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39) .cd-tx>span,html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39) .cd-tx i{color:#b9b9c0 !important;-webkit-text-fill-color:#b9b9c0 !important}
+html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39) .cd-tx em{background:#fff !important;color:#000 !important;-webkit-text-fill-color:#000 !important}
+html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39) .cd-ring{animation:akcPulse 1s ease-in-out infinite}
+@keyframes akcPulse{50%{scale:1.05;filter:drop-shadow(0 0 14px rgba(255,255,255,.7))}}
+#cnCd .akc-bits{position:absolute;inset:8px 0 auto;font:700 12px/17px 'Fira Code',monospace;letter-spacing:.4em;white-space:pre;overflow:hidden;color:#fff;-webkit-text-fill-color:#fff;opacity:.11;pointer-events:none;font-style:normal;text-align:center;height:calc(100% - 16px)}
+#cnCd .akc-bar{position:relative;flex:0 0 100%;display:flex;gap:3px;height:14px}
+#cnCd .akc-bar i{flex:1;transform:skewX(-20deg);background:#232327}
+#cnCd .akc-bar i.on{background:#fff;box-shadow:0 0 8px #fff}
+#cnCd .akc-bar i.now{background:#fff;animation:akcBlink .5s steps(2) infinite}
+@keyframes akcBlink{50%{opacity:.15}}
+#cnCd .akc-pct{position:relative;flex:0 0 100%;text-align:center;font:800 11px 'Fira Code',monospace;letter-spacing:.24em;color:#fff;-webkit-text-fill-color:#fff}
+.akc-fly{position:fixed;z-index:2147483600;pointer-events:none;font:800 18px 'Fira Code',monospace;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 12px #fff}
+.akc-big{position:fixed;z-index:2147483600;left:50%;top:42%;translate:-50% -50%;pointer-events:none;white-space:nowrap;font:900 52px 'Plus Jakarta Sans',sans-serif;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 30px #fff,0 4px 20px #000}
+@media(prefers-reduced-motion:reduce){P,html body #coinModal #cnCd:not(#_q0):not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5):not(#_q6):not(#_q7):not(#_q8):not(#_q9):not(#_q10):not(#_q11):not(#_q12):not(#_q13):not(#_q14):not(#_q15):not(#_q16):not(#_q17):not(#_q18):not(#_q19):not(#_q20):not(#_q21):not(#_q22):not(#_q23):not(#_q24):not(#_q25):not(#_q26):not(#_q27):not(#_q28):not(#_q29):not(#_q30):not(#_q31):not(#_q32):not(#_q33):not(#_q34):not(#_q35):not(#_q36):not(#_q37):not(#_q38):not(#_q39) .cd-ring,#cnCd .akc-bar i{animation:none}}
+</style>
+<script>
+(function () {
+    var N = 30;
+    function bits(n) { var t = ''; while (n--) t += Math.random() < 0.5 ? '0' : '1'; return t; }
+    function start() {
+        var panel = document.getElementById('cnCd'); if (!panel) return;
+        var rain = document.createElement('i'), bar = document.createElement('span'), pct = document.createElement('span');
+        rain.className = 'akc-bits'; bar.className = 'akc-bar'; pct.className = 'akc-pct';
+        for (var i = 0; i < N; i++) bar.appendChild(document.createElement('i'));
+        panel.insertBefore(rain, panel.firstChild); panel.appendChild(bar); panel.appendChild(pct);
+        setInterval(function () {
+            if (panel.hidden || !panel.offsetParent) return;
+            var lines = []; for (var r = 0; r < 14; r++) lines.push(bits(60)); rain.textContent = lines.join('\n');
+            var done = Math.max(0, Math.min(1, 1 - (coinCdEnd() - Date.now()) / COIN_CD)), at = Math.floor(done * N);
+            Array.prototype.forEach.call(bar.children, function (c, i) { c.className = i < at ? 'on' : (i === at ? 'now' : ''); });
+            pct.textContent = 'RECHARGING ' + Math.floor(done * 100) + '%';
+        }, 160);
+        var redeem = window.coinRedeem;
+        window.coinRedeem = function (e) {
+            var before = coinCdEnd(), had = coinGet(), r = redeem.apply(this, arguments);
+            if (coinCdEnd() > before && coinGet() > had) burst(coinGet() - had);
+            return r;
+        };
+    }
+    function burst(amount) {
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var cx = innerWidth / 2, cy = innerHeight * 0.42;
+        for (var i = 0; i < 70; i++) {
+            var el = document.createElement('span'); el.className = 'akc-fly'; el.textContent = bits(1); el.style.left = cx + 'px'; el.style.top = cy + 'px';
+            document.body.appendChild(el);
+            var a = Math.random() * 6.283, d = 90 + Math.random() * Math.max(innerWidth, innerHeight) * 0.45;
+            el.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d + 'px) scale(' + (0.8 + Math.random()) + ') rotate(' + (Math.random() * 360 - 180) + 'deg)', opacity: 0 }],
+                { duration: 900 + Math.random() * 700, easing: 'cubic-bezier(.15,.8,.3,1)', fill: 'forwards' }).onfinish = function () { this.effect.target.remove(); };
+        }
+        var big = document.createElement('div'); big.className = 'akc-big'; big.textContent = '+' + amount + ' COIN'; document.body.appendChild(big);
+        big.animate([{ scale: '.3', opacity: 0 }, { scale: '1.15', opacity: 1, offset: 0.25 }, { scale: '1', opacity: 1, offset: 0.7 }, { scale: '1.3', opacity: 0 }], { duration: 1700, fill: 'forwards' }).onfinish = function () { big.remove(); };
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<!-- top menu scrolls sideways when the window is narrow -->
+<style>
+@media (max-width:1180px){
+html body #topNav .tn-items:not(#_n0):not(#_n1):not(#_n2):not(#_n3):not(#_n4):not(#_n5):not(#_n6):not(#_n7):not(#_n8):not(#_n9):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24):not(#_n25):not(#_n26):not(#_n27):not(#_n28):not(#_n29):not(#_n30):not(#_n31):not(#_n32):not(#_n33):not(#_n34):not(#_n35):not(#_n36):not(#_n37):not(#_n38):not(#_n39){flex:1 1 0 !important;min-width:0 !important;width:auto !important;overflow:hidden !important}
+html body #topNav .tn-links:not(#_n0):not(#_n1):not(#_n2):not(#_n3):not(#_n4):not(#_n5):not(#_n6):not(#_n7):not(#_n8):not(#_n9):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24):not(#_n25):not(#_n26):not(#_n27):not(#_n28):not(#_n29):not(#_n30):not(#_n31):not(#_n32):not(#_n33):not(#_n34):not(#_n35):not(#_n36):not(#_n37):not(#_n38):not(#_n39){position:relative !important;left:auto !important;right:auto !important;top:auto !important;transform:none !important;translate:none !important;margin:0 !important;width:100% !important;max-width:100% !important;min-width:0 !important;display:flex;flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto !important;overflow-y:hidden !important;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab}
+html body #topNav .tn-links:not(#_n0):not(#_n1):not(#_n2):not(#_n3):not(#_n4):not(#_n5):not(#_n6):not(#_n7):not(#_n8):not(#_n9):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24):not(#_n25):not(#_n26):not(#_n27):not(#_n28):not(#_n29):not(#_n30):not(#_n31):not(#_n32):not(#_n33):not(#_n34):not(#_n35):not(#_n36):not(#_n37):not(#_n38):not(#_n39)::-webkit-scrollbar{display:none}
+html body #topNav .tn-links:not(#_n0):not(#_n1):not(#_n2):not(#_n3):not(#_n4):not(#_n5):not(#_n6):not(#_n7):not(#_n8):not(#_n9):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24):not(#_n25):not(#_n26):not(#_n27):not(#_n28):not(#_n29):not(#_n30):not(#_n31):not(#_n32):not(#_n33):not(#_n34):not(#_n35):not(#_n36):not(#_n37):not(#_n38):not(#_n39) > button{flex:0 0 auto !important}
+html body #topNav .tn-links.more-r:not(#_n0):not(#_n1):not(#_n2):not(#_n3):not(#_n4):not(#_n5):not(#_n6):not(#_n7):not(#_n8):not(#_n9):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24):not(#_n25):not(#_n26):not(#_n27):not(#_n28):not(#_n29):not(#_n30):not(#_n31):not(#_n32):not(#_n33):not(#_n34):not(#_n35):not(#_n36):not(#_n37):not(#_n38):not(#_n39){-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+html body #topNav .tn-links.more-l:not(#_n0):not(#_n1):not(#_n2):not(#_n3):not(#_n4):not(#_n5):not(#_n6):not(#_n7):not(#_n8):not(#_n9):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24):not(#_n25):not(#_n26):not(#_n27):not(#_n28):not(#_n29):not(#_n30):not(#_n31):not(#_n32):not(#_n33):not(#_n34):not(#_n35):not(#_n36):not(#_n37):not(#_n38):not(#_n39){-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%);mask-image:linear-gradient(90deg,transparent,#000 15%)}
+html body #topNav .tn-links.more-l.more-r:not(#_n0):not(#_n1):not(#_n2):not(#_n3):not(#_n4):not(#_n5):not(#_n6):not(#_n7):not(#_n8):not(#_n9):not(#_n10):not(#_n11):not(#_n12):not(#_n13):not(#_n14):not(#_n15):not(#_n16):not(#_n17):not(#_n18):not(#_n19):not(#_n20):not(#_n21):not(#_n22):not(#_n23):not(#_n24):not(#_n25):not(#_n26):not(#_n27):not(#_n28):not(#_n29):not(#_n30):not(#_n31):not(#_n32):not(#_n33):not(#_n34):not(#_n35):not(#_n36):not(#_n37):not(#_n38):not(#_n39){-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+}
+</style>
+<script>
+(function () {
+    var L = document.querySelector('#topNav .tn-links'); if (!L) return;
+    function edges() { L.classList.toggle('more-l', L.scrollLeft > 2); L.classList.toggle('more-r', L.scrollLeft < L.scrollWidth - L.clientWidth - 2); }
+    L.addEventListener('scroll', edges); window.addEventListener('resize', edges); window.addEventListener('load', edges); setTimeout(edges, 800);
+    L.addEventListener('wheel', function (e) {
+        if (L.scrollWidth <= L.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        e.preventDefault(); L.scrollLeft += e.deltaY;
+    }, { passive: false });
+    var x0 = null, s0 = 0, moved = false;
+    L.addEventListener('pointerdown', function (e) { moved = false; if (e.pointerType === 'mouse' && e.button === 0) { x0 = e.clientX; s0 = L.scrollLeft; } });
+    window.addEventListener('pointermove', function (e) { if (x0 === null) return; if (Math.abs(e.clientX - x0) > 5) moved = true; if (moved) L.scrollLeft = s0 - (e.clientX - x0); });
+    window.addEventListener('pointerup', function () { x0 = null; });
+    L.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    edges();
+})();
+</script>
+<style>
+html body .hp-reviews .rv-del:not(#_d0):not(#_d1):not(#_d2):not(#_d3):not(#_d4):not(#_d5):not(#_d6):not(#_d7):not(#_d8):not(#_d9):not(#_d10):not(#_d11):not(#_d12):not(#_d13):not(#_d14):not(#_d15):not(#_d16):not(#_d17):not(#_d18):not(#_d19):not(#_d20):not(#_d21):not(#_d22):not(#_d23):not(#_d24):not(#_d25):not(#_d26):not(#_d27):not(#_d28):not(#_d29):not(#_d30):not(#_d31):not(#_d32):not(#_d33):not(#_d34):not(#_d35):not(#_d36):not(#_d37):not(#_d38):not(#_d39){display:inline-flex;margin-top:10px;padding:7px 16px;border:1px solid rgba(255,255,255,.28) !important;border-radius:999px !important;background:transparent !important;color:#cfcfd4 !important;-webkit-text-fill-color:#cfcfd4;font:700 11px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;cursor:pointer}
+html body .hp-reviews .rv-del:not(#_d0):not(#_d1):not(#_d2):not(#_d3):not(#_d4):not(#_d5):not(#_d6):not(#_d7):not(#_d8):not(#_d9):not(#_d10):not(#_d11):not(#_d12):not(#_d13):not(#_d14):not(#_d15):not(#_d16):not(#_d17):not(#_d18):not(#_d19):not(#_d20):not(#_d21):not(#_d22):not(#_d23):not(#_d24):not(#_d25):not(#_d26):not(#_d27):not(#_d28):not(#_d29):not(#_d30):not(#_d31):not(#_d32):not(#_d33):not(#_d34):not(#_d35):not(#_d36):not(#_d37):not(#_d38):not(#_d39):hover,html body .hp-reviews .rv-del.sure:not(#_d0):not(#_d1):not(#_d2):not(#_d3):not(#_d4):not(#_d5):not(#_d6):not(#_d7):not(#_d8):not(#_d9):not(#_d10):not(#_d11):not(#_d12):not(#_d13):not(#_d14):not(#_d15):not(#_d16):not(#_d17):not(#_d18):not(#_d19):not(#_d20):not(#_d21):not(#_d22):not(#_d23):not(#_d24):not(#_d25):not(#_d26):not(#_d27):not(#_d28):not(#_d29):not(#_d30):not(#_d31):not(#_d32):not(#_d33):not(#_d34):not(#_d35):not(#_d36):not(#_d37):not(#_d38):not(#_d39){background:#fff !important;color:#000 !important;-webkit-text-fill-color:#000}
+html body .hp-reviews .rv-card small{display:block}
+</style>
+<style>/* tab icons follow the label colour, so they stay visible on the white pill */
+html body #osTabs button svg:not(#_t0):not(#_t1):not(#_t2):not(#_t3):not(#_t4):not(#_t5):not(#_t6):not(#_t7):not(#_t8):not(#_t9):not(#_t10):not(#_t11):not(#_t12):not(#_t13):not(#_t14):not(#_t15):not(#_t16):not(#_t17):not(#_t18):not(#_t19):not(#_t20):not(#_t21):not(#_t22):not(#_t23):not(#_t24):not(#_t25):not(#_t26):not(#_t27):not(#_t28):not(#_t29):not(#_t30):not(#_t31):not(#_t32):not(#_t33):not(#_t34):not(#_t35):not(#_t36):not(#_t37):not(#_t38):not(#_t39),html body #osTabs button svg *:not(#_t0):not(#_t1):not(#_t2):not(#_t3):not(#_t4):not(#_t5):not(#_t6):not(#_t7):not(#_t8):not(#_t9):not(#_t10):not(#_t11):not(#_t12):not(#_t13):not(#_t14):not(#_t15):not(#_t16):not(#_t17):not(#_t18):not(#_t19):not(#_t20):not(#_t21):not(#_t22):not(#_t23):not(#_t24):not(#_t25):not(#_t26):not(#_t27):not(#_t28):not(#_t29):not(#_t30):not(#_t31):not(#_t32):not(#_t33):not(#_t34):not(#_t35):not(#_t36):not(#_t37):not(#_t38):not(#_t39){color:#8f8f96 !important;stroke:#8f8f96 !important;filter:none !important;opacity:1 !important}
+html body #osTabs button.active svg:not(#_t0):not(#_t1):not(#_t2):not(#_t3):not(#_t4):not(#_t5):not(#_t6):not(#_t7):not(#_t8):not(#_t9):not(#_t10):not(#_t11):not(#_t12):not(#_t13):not(#_t14):not(#_t15):not(#_t16):not(#_t17):not(#_t18):not(#_t19):not(#_t20):not(#_t21):not(#_t22):not(#_t23):not(#_t24):not(#_t25):not(#_t26):not(#_t27):not(#_t28):not(#_t29):not(#_t30):not(#_t31):not(#_t32):not(#_t33):not(#_t34):not(#_t35):not(#_t36):not(#_t37):not(#_t38):not(#_t39),html body #osTabs button.active svg *:not(#_t0):not(#_t1):not(#_t2):not(#_t3):not(#_t4):not(#_t5):not(#_t6):not(#_t7):not(#_t8):not(#_t9):not(#_t10):not(#_t11):not(#_t12):not(#_t13):not(#_t14):not(#_t15):not(#_t16):not(#_t17):not(#_t18):not(#_t19):not(#_t20):not(#_t21):not(#_t22):not(#_t23):not(#_t24):not(#_t25):not(#_t26):not(#_t27):not(#_t28):not(#_t29):not(#_t30):not(#_t31):not(#_t32):not(#_t33):not(#_t34):not(#_t35):not(#_t36):not(#_t37):not(#_t38):not(#_t39){color:#0a0a0a !important;stroke:#0a0a0a !important}
+</style>
+<!-- Coin input: the 0 1 digits move -->
+<style>
+html body #coinModal .cn-in input.akw-on:not(#_w0):not(#_w1):not(#_w2):not(#_w3):not(#_w4):not(#_w5):not(#_w6):not(#_w7):not(#_w8):not(#_w9):not(#_w10):not(#_w11):not(#_w12):not(#_w13):not(#_w14):not(#_w15):not(#_w16):not(#_w17):not(#_w18):not(#_w19):not(#_w20):not(#_w21):not(#_w22):not(#_w23):not(#_w24):not(#_w25):not(#_w26):not(#_w27):not(#_w28):not(#_w29):not(#_w30):not(#_w31):not(#_w32):not(#_w33):not(#_w34):not(#_w35):not(#_w36):not(#_w37):not(#_w38):not(#_w39){font:700 19px 'Fira Code',ui-monospace,monospace !important;letter-spacing:.22em !important}
+html body #coinModal .cn-in input.akw-on:not(#_w0):not(#_w1):not(#_w2):not(#_w3):not(#_w4):not(#_w5):not(#_w6):not(#_w7):not(#_w8):not(#_w9):not(#_w10):not(#_w11):not(#_w12):not(#_w13):not(#_w14):not(#_w15):not(#_w16):not(#_w17):not(#_w18):not(#_w19):not(#_w20):not(#_w21):not(#_w22):not(#_w23):not(#_w24):not(#_w25):not(#_w26):not(#_w27):not(#_w28):not(#_w29):not(#_w30):not(#_w31):not(#_w32):not(#_w33):not(#_w34):not(#_w35):not(#_w36):not(#_w37):not(#_w38):not(#_w39),html body #coinModal .cn-in input.akw-on:focus:not(#_w0):not(#_w1):not(#_w2):not(#_w3):not(#_w4):not(#_w5):not(#_w6):not(#_w7):not(#_w8):not(#_w9):not(#_w10):not(#_w11):not(#_w12):not(#_w13):not(#_w14):not(#_w15):not(#_w16):not(#_w17):not(#_w18):not(#_w19):not(#_w20):not(#_w21):not(#_w22):not(#_w23):not(#_w24):not(#_w25):not(#_w26):not(#_w27):not(#_w28):not(#_w29):not(#_w30):not(#_w31):not(#_w32):not(#_w33):not(#_w34):not(#_w35):not(#_w36):not(#_w37):not(#_w38):not(#_w39){color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;caret-color:#fff !important}
+#coinModal .akw{position:absolute;overflow:hidden;pointer-events:none;z-index:3}
+#coinModal .akw>span{display:flex;align-items:center;height:100%;width:max-content;white-space:pre}
+#coinModal .akw b{display:inline-block;color:#fff;-webkit-text-fill-color:#fff;font:inherit !important;letter-spacing:inherit !important;transition:none;animation:akwWave 1.1s ease-in-out infinite}
+#coinModal .akw b.z{color:#8a8a92;-webkit-text-fill-color:#8a8a92}
+#coinModal .akw b.new{animation:akwPop .45s cubic-bezier(.2,1.6,.4,1),akwWave 1.1s ease-in-out .45s infinite}
+#coinModal .akw b.hot{color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 8px #fff,0 0 18px #fff}
+@keyframes akwWave{0%,60%,100%{translate:0 0}30%{translate:0 -6px;text-shadow:0 0 12px #fff}}
+@keyframes akwPop{0%{scale:3;opacity:0;rotate:90deg}100%{scale:1;opacity:1;rotate:0deg}}
+@media(prefers-reduced-motion:reduce){#coinModal .akw b{animation:none !important}}
+</style>
+<script>
+(function () {
+    var layer, row, timer, frame;
+    function sync() {
+        var inp = document.getElementById('cnInput');
+        if (!inp || !layer || layer.hidden) { frame = null; return; }
+        var c = getComputedStyle(inp);
+        layer.style.left = (inp.offsetLeft + parseFloat(c.paddingLeft) + inp.clientLeft) + 'px';
+        layer.style.top = (inp.offsetTop - 8) + 'px';
+        layer.style.width = (inp.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) + 'px';
+        layer.style.height = (inp.offsetHeight + 16) + 'px';
+        row.style.font = c.font; row.style.letterSpacing = c.letterSpacing;
+        row.style.transform = 'translateX(' + -inp.scrollLeft + 'px)';
+        frame = requestAnimationFrame(sync);
+    }
+    function paint(bits) {
+        var inp = document.getElementById('cnInput'); if (!inp) return;
+        if (!layer) {
+            layer = document.createElement('span'); layer.className = 'akw'; layer.setAttribute('aria-hidden', 'true');
+            row = document.createElement('span'); layer.appendChild(row); inp.parentNode.appendChild(layer);
+        }
+        var had = row.children.length;
+        while (row.children.length > bits.length) row.lastChild.remove();
+        for (var i = 0; i < bits.length; i++) {
+            var b = row.children[i];
+            if (!b) { b = document.createElement('b'); b.className = 'new'; b.style.animationDelay = bits.length - had > 1 ? (i * 0.025) + 's,' + (0.45 + i * 0.07) + 's' : '0s,.45s'; row.appendChild(b); }
+            b.textContent = bits[i]; b.classList.toggle('z', bits[i] === '0');
+        }
+        layer.hidden = !bits; inp.classList.toggle('akw-on', !!bits);
+        clearInterval(timer);
+        if (!bits) return;
+        /* a few digits flash and flip on screen; the real value is untouched */
+        timer = setInterval(function () {
+            if (!layer.offsetParent) return;
+            var b = row.children[Math.floor(Math.random() * row.children.length)]; if (!b) return;
+            var was = b.textContent; b.textContent = was === '1' ? '0' : '1'; b.classList.add('hot');
+            setTimeout(function () { b.textContent = was; b.classList.remove('hot'); }, 180);
+        }, 90);
+        if (!frame) frame = requestAnimationFrame(sync);
+    }
+    function start() {
+        var fx = window.cnFx;
+        window.cnFx = function (bits) { if (fx) fx(bits); paint(bits); };
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<style>/* balance is shown in the Sign In panel, not on the Coin tab */
+html body #cnChip:not(#_c0):not(#_c1):not(#_c2):not(#_c3):not(#_c4):not(#_c5):not(#_c6):not(#_c7):not(#_c8):not(#_c9):not(#_c10):not(#_c11):not(#_c12):not(#_c13):not(#_c14):not(#_c15):not(#_c16):not(#_c17):not(#_c18):not(#_c19):not(#_c20):not(#_c21):not(#_c22):not(#_c23):not(#_c24):not(#_c25):not(#_c26):not(#_c27):not(#_c28):not(#_c29):not(#_c30):not(#_c31):not(#_c32):not(#_c33):not(#_c34):not(#_c35):not(#_c36):not(#_c37):not(#_c38):not(#_c39){display:none !important}
 </style>
 </body>
 </html>
